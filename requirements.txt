@@ -1,0 +1,11 @@
+# Direct dependencies only. pip installs their own sub-dependencies automatically.
+# Versions are pinned so the project behaves the same on every machine.
+
+firecrawl-py==4.60.0     # Firecrawl SDK: scrape / search / AI extraction
+python-dotenv==1.2.4     # loads secrets from the .env file
+pydantic==2.14.4         # validates config and extracted job data
+requests==2.34.2         # downloads robots.txt files
+apscheduler==3.11.3      # runs the job search on a timer (Phase 6)
+fastapi==0.168.4         # the website
+jinja2==3.1.6            # the website's page templates
+uvicorn==0.58.0          # runs the website on this computer

@@ -1,0 +1,13 @@
+# Never upload these when deploying from this computer.
+# The leading "/" matters: "data" without it would also drop web/data, which
+# holds the list of openings the website shows.
+.env
+.env.*
+/.venv
+/data
+/logs
+/tests
+/docs
+/.github
+.pytest_cache
+__pycache__

@@ -1,0 +1,4 @@
+# Tools needed only while developing (not to run the app).
+-r requirements.txt
+pytest==9.2.0
+httpx2==2.18.2     # lets the tests send requests to the website

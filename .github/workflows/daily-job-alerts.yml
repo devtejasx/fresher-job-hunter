@@ -1,0 +1,78 @@
+# Your own email alerts, once a day on GitHub's computers. The website does not
+# need this. Setup steps: docs/DEPLOYMENT.md.
+#
+# It is OFF until you add a repository variable EMAIL_ALERTS with the value on
+# (repo -> Settings -> Secrets and variables -> Actions -> Variables), so a
+# repository without the secrets below does not fail every day.
+#
+# Secrets (repo -> Settings -> Secrets and variables -> Actions):
+#   FIRECRAWL_API_KEY, GMAIL_ADDRESS, GMAIL_APP_PASSWORD, ALERT_TO (optional)
+name: Daily job alerts
+
+on:
+  schedule:
+    - cron: "30 14 * * *"        # 14:30 UTC = 20:00 IST, every day
+  workflow_dispatch:             # adds a "Run workflow" button on the Actions tab
+    inputs:
+      dry_run:
+        description: "Preview emails only (do not send)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read                 # the workflow can read the code, nothing more
+
+concurrency:
+  group: daily-job-alerts        # never two runs at once (they share the database)
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    if: vars.EMAIL_ALERTS == 'on' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # The SQLite database is not in git. It is kept between runs in GitHub's
+      # cache: restore the newest copy, use it, then save a new copy.
+      - name: Restore job database
+        uses: actions/cache/restore@v6
+        with:
+          path: data/jobs.db
+          key: jobs-db-${{ github.run_id }}
+          restore-keys: jobs-db-
+
+      - name: Find, store and email new jobs + daily digest
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python main.py daily ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save job database
+        if: always() && hashFiles('data/jobs.db') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: data/jobs.db
+          key: jobs-db-${{ github.run_id }}
+
+      - name: Keep the log for 7 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-log-${{ github.run_id }}
+          # Not data/outbox/: previews contain your email address, and in a
+          # public repository anyone can download artifacts.
+          path: logs/app.log
+          retention-days: 7
+          if-no-files-found: ignore

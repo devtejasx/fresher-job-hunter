@@ -1,0 +1,70 @@
+# Rules that decide whether a job is a fresher SDE job for you.
+# Edit freely - no Python changes needed. Matching ignores upper/lower case and
+# matches whole words only ("lead" does NOT match "leading").
+#
+# Every job gets one of three verdicts:
+#   eligible  - right role, right place, and the page confirms freshers can apply
+#   unknown   - right role and place, but the page does not state the experience
+#   rejected  - fails at least one rule (the reason is always shown)
+
+[roles]
+# The job title must contain at least one of these phrases...
+include = [
+    "software engineer", "software engineering", "software development engineer",
+    "sde", "swe",
+    "software developer", "backend", "back end", "full stack", "fullstack",
+    "python developer", "java developer", "developer", "programmer",
+    "graduate engineer trainee", "engineer trainee", "associate software",
+    "junior software", "member of technical staff", "mts", "platform engineer",
+    "application engineer",
+]
+# ...and none of these (non-engineering jobs that can still contain "engineer").
+exclude = [
+    "sales", "presales", "pre sales", "recruiter", "recruitment", "talent acquisition",
+    "hr", "human resources", "marketing", "content", "business development",
+    "business developer",
+    "account manager", "customer success", "support engineer", "solutions engineer",
+    "solution engineer", "designer",
+]
+# Titles with these words are senior positions.
+seniority = [
+    "senior", "sr", "lead", "principal", "staff engineer", "staff software",
+    "manager", "director", "head", "architect", "vp", "vice president",
+    "ii", "iii", "iv", "sde 2", "sde 3", "sde2", "sde3", "engineer 2", "engineer 3",
+    "experienced",
+]
+
+[location]
+# A job passes if its location mentions any of these...
+accept = [
+    "india", "bengaluru", "bangalore", "hyderabad", "pune", "mumbai", "chennai",
+    "noida", "gurugram", "gurgaon", "delhi", "ncr",
+]
+# ...or is remote. Plain "Remote" may mean "remote anywhere in the world".
+remote = ["remote", "work from home", "wfh"]
+accept_remote_without_country = true
+
+[experience]
+# Highest MINIMUM experience you accept.
+#   0 -> "0-2 years" passes, "1-3 years" is rejected   (strict fresher)
+#   1 -> "1-3 years" also passes                       (stretch roles)
+max_min_years = 0
+# Phrases that confirm a job is open to freshers.
+fresher_phrases = [
+    "fresher", "freshers", "new grad", "new graduate", "recent graduate",
+    "entry level", "campus hire", "university graduate", "no prior experience",
+    "no experience required", "graduate trainee", "intern", "internship", "trainee",
+]
+
+[education]
+# true = reject jobs that state a minimum CGPA / percentage.
+reject_cgpa_cutoff = true
+
+[skills]
+# Your skills. Jobs are not rejected on skills; matches are shown and used for ranking.
+target = [
+    "python", "java", "c++", "javascript", "typescript", "sql", "data structures",
+    "algorithms", "dsa", "oop", "rest api", "restful", "django", "flask", "fastapi",
+    "spring", "spring boot", "node.js", "react", "git", "linux", "docker", "aws",
+    "postgresql", "mysql", "mongodb",
+]

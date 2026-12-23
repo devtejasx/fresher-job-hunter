@@ -1,0 +1,53 @@
+# Companies whose career pages the job hunter checks.
+#
+# Add a company:    copy a [[companies]] block and change the values.
+# Remove a company: delete its block, or set  enabled = false  to pause it.
+#
+# Fields
+#   name         (required) company name shown in alerts
+#   careers_url  (optional) page that LISTS the openings. If you leave it out,
+#                the app uses Firecrawl Search to find the careers page.
+#   enabled      (optional, default true)
+#   wait_for_ms  (optional) extra milliseconds to let JavaScript-heavy pages load
+#
+# Every site below was checked on 2026-12-06: public page, robots.txt allows it,
+# and it had openings in India. Greenhouse and Lever are "ATS" (applicant
+# tracking system) job boards used by many companies, so their pages are
+# simple and reliable to read.
+
+[[companies]]
+name = "Groww"
+careers_url = "https://job-boards.greenhouse.io/groww"
+
+[[companies]]
+name = "HackerRank"
+careers_url = "https://job-boards.greenhouse.io/hackerrank"
+
+[[companies]]
+name = "Druva"
+careers_url = "https://job-boards.greenhouse.io/druva"
+
+[[companies]]
+name = "CRED"
+careers_url = "https://jobs.lever.co/cred"
+
+[[companies]]
+name = "Zeta"
+careers_url = "https://jobs.lever.co/zeta"
+
+[[companies]]
+name = "Meesho"
+careers_url = "https://jobs.lever.co/meesho"
+
+# Example of discovery: no careers_url, so Firecrawl Search finds the page.
+# Disabled by default because search results change over time; enable it to try.
+[[companies]]
+name = "Razorpay"
+enabled = false
+
+# Rubrik's board answered "403 Forbidden" on 2026-12-06. A 403 means the site
+# restricts automated access, so we respect that and do not scrape it.
+[[companies]]
+name = "Rubrik"
+careers_url = "https://job-boards.greenhouse.io/rubrik"
+enabled = false

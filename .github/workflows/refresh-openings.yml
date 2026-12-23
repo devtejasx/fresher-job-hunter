@@ -1,0 +1,64 @@
+# Keeps the website's openings fresh. Runs every morning on GitHub's computers.
+# It needs no secrets, no Firecrawl credits and no setup: once this repository
+# is on GitHub and connected to Vercel, the site updates itself every day.
+name: Refresh openings
+
+on:
+  schedule:
+    - cron: "30 0 * * *"         # 00:30 UTC = 06:00 IST, every day
+  workflow_dispatch:             # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write                # saves the new list in this repository
+
+concurrency:
+  group: refresh-openings        # never two refreshes at once
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: python -m pip install -r requirements.txt
+
+      # Job texts read on earlier days. Without them the refresh still works, it
+      # just takes ~8 minutes instead of ~3.
+      - name: Restore saved job texts
+        uses: actions/cache/restore@v6
+        with:
+          path: data/job_texts.json.gz
+          key: job-texts-${{ github.run_id }}
+          restore-keys: job-texts-
+
+      - name: Read the job boards
+        run: python main.py openings
+
+      - name: Keep the job texts for tomorrow
+        if: always() && hashFiles('data/job_texts.json.gz') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: data/job_texts.json.gz
+          key: job-texts-${{ github.run_id }}
+
+      # Vercel's free plan only publishes commits made by the owner of the
+      # repository, so this commit is made in the owner's name.
+      - name: Publish the new list
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
+          git add web/data/openings.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Refresh openings (automatic)"
+          git pull --rebase
+          git push
