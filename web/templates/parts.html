@@ -1,0 +1,99 @@
+{# Pieces used on both the start page and the results page. #}
+
+{% macro circle(name, value, label, on) %}
+<label class="circle"><input type="checkbox" name="{{ name }}" value="{{ value }}"{% if on %} checked{% endif %}><span>{{ label }}</span></label>
+{% endmacro %}
+
+{% macro oval(name, value, label, on) %}
+<label class="oval"><input type="radio" name="{{ name }}" value="{{ value }}"{% if on %} checked{% endif %}><span>{{ label }}</span></label>
+{% endmacro %}
+
+{% macro names(items, most) %}
+{{ items[:most] | join(", ") }}{% if items | length > most %} and {{ items | length - most }} more{% endif %}
+{% endmacro %}
+
+{# The questions. "steps" is one at a time with the script, all together without it. #}
+{% macro questions(form, choices, folded) %}
+<div class="step">
+  <fieldset>
+    <legend>Year you graduate</legend>
+    <div class="ovals">
+      {% for year in choices.grad_years %}{{ oval("grad_year", year, year, form.grad_year == year | string) }}{% endfor %}
+      {{ oval("grad_year", "other", "Other", form.grad_year == "other") }}
+    </div>
+    {% if form.errors.grad_year %}<p class="error">{{ form.errors.grad_year }}</p>{% endif %}
+  </fieldset>
+</div>
+<div class="step">
+  <fieldset>
+    <legend>Work experience</legend>
+    <div class="ovals">
+      {% for value, label in [("0", "Fresher"), ("1", "1 year"), ("2", "2 years"), ("3", "3 years"), ("4", "4 years"), ("5", "5 or more")] %}{{ oval("years", value, label, form.years == value) }}{% endfor %}
+      {% if form.years not in ["0", "1", "2", "3", "4", "5"] and not form.errors.years %}{{ oval("years", form.years, form.years ~ " years", true) }}{% endif %}
+    </div>
+    {% if form.errors.years %}<p class="error">{{ form.errors.years }}</p>{% endif %}
+  </fieldset>
+  <fieldset>
+    <legend><label for="cgpa">CGPA</label></legend>
+    <div>
+      <input id="cgpa" name="cgpa" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="{{ form.cgpa }}" aria-describedby="cgpa-note"{% if form.errors.cgpa %} aria-invalid="true"{% endif %}>
+      <span class="after">out of 10</span>
+      {% if form.errors.cgpa %}<p class="error" id="cgpa-note">{{ form.errors.cgpa }}</p>
+      {% else %}<p class="note" id="cgpa-note">Only used to leave out jobs with a higher cutoff. You can skip it.</p>{% endif %}
+    </div>
+  </fieldset>
+</div>
+<div class="step">
+  <fieldset>
+    <legend>Looking for</legend>
+    <div class="circles">{% for key, label in choices.kinds.items() %}{{ circle("kinds", key, label, key in form.kinds) }}{% endfor %}</div>
+  </fieldset>
+  <fieldset>
+    <legend>Kind of work <span>Leave empty for any</span></legend>
+    <div class="circles">{% for key, label in choices.roles.items() %}{{ circle("roles", key, label, key in form.roles) }}{% endfor %}</div>
+  </fieldset>
+</div>
+<div class="step">
+  <fieldset>
+    <legend>Skills you have</legend>
+    <div>
+      {% for heading, skills in choices.skill_groups %}
+      {% set mine = skills | select("in", form.skills) | list | length %}
+      <details class="skill-group"{% if not folded or mine %} open{% endif %}>
+        <summary>{{ heading }}{% if mine %} <b>{{ mine }}</b>{% endif %}</summary>
+        <div class="circles">{% for skill in skills %}{{ circle("skills", skill, skill, skill in form.skills) }}{% endfor %}</div>
+      </details>
+      {% endfor %}
+      <label class="more" for="more-skills">Something else you know</label>
+      <input id="more-skills" name="more_skills" type="text" autocomplete="off" placeholder="Type skills, separated by commas">
+      {% if form.unknown_skills %}<p class="note">Not in our list, so not used: {{ form.unknown_skills | join(", ") }}.</p>{% endif %}
+    </div>
+  </fieldset>
+</div>
+<div class="step">
+  <fieldset>
+    <legend>Where you can work <span>Leave empty for anywhere</span></legend>
+    <div class="circles">
+      {% for city in choices.cities %}{{ circle("cities", city, city, city in form.cities) }}{% endfor %}
+      {{ circle("remote", "yes", "Remote", form.remote) }}
+    </div>
+  </fieldset>
+</div>
+{% endmacro %}
+
+{% macro opening(m, today) %}
+{% set o = m.opening %}
+<li class="opening" data-seen="{{ [o.first_seen, o.posted or o.first_seen] | min }}">
+  <p class="who"><span class="initial t{{ tone(o.company) }}" aria-hidden="true">{{ o.company[0] | upper }}</span><b>{{ o.company }}</b><span class="when">{% if o.posted %}{{ ago(o.posted, today) }}{% else %}found {{ ago(o.first_seen, today) }}{% endif %}</span></p>
+  <h3><a href="{{ o.url }}" target="_blank" rel="noopener noreferrer">{{ o.title }}<span class="sr"> (opens {{ o.company }}'s page in a new tab)</span></a></h3>
+  <p class="where">{{ m.place }}<span>{{ kind_labels[o.kind] }}</span>{% if o.deadline %}<span>Apply by {{ o.deadline.strftime("%d %b") }}</span>{% endif %}</p>
+  {% if m.have or m.missing %}
+  <p class="skills">{% if m.have %}<span class="sr">You have </span>{% for s in m.have[:6] %}<span class="have">{{ s }}</span> {% endfor %}{% endif %}{% set room = [6 - m.have[:6] | length, 2] | max %}{% if m.missing %}<span class="sr">It also mentions </span>{% for s in m.missing[:room] %}<span>{{ s }}</span> {% endfor %}{% if m.missing | length > room %}<span class="rest">+{{ m.missing | length - room }}</span>{% endif %}{% endif %}</p>
+  {% endif %}
+  <ul class="checks">
+    {% for c in m.checks %}
+    <li class="{{ c.state.value }}"><span class="sr">{{ {"met": "You meet this:", "ask": "Check this:", "near": "Just short:"}[c.state.value] }} </span>{{ c.text }}</li>
+    {% endfor %}
+  </ul>
+</li>
+{% endmacro %}

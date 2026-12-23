@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+
+{% block nav %}
+<nav aria-label="Sections"><a href="#newest">Newest openings</a><a href="#decides">How it decides</a></nav>
+{% endblock %}
+
+{% block source %}Openings are read every day from the public job boards of {{ companies }} companies. {% endblock %}
+
+{% block main %}
+<main id="main" tabindex="-1" data-state="start">
+  <section class="hero">
+    <h1>Which openings are you eligible for?</h1>
+    <p class="lead">Tell us about yourself once. We check it against {{ "{:,}".format(total) }} software openings at {{ companies }} companies in India.</p>
+
+    <form id="details" class="box" method="post" action="/" novalidate>
+      <div class="modes" role="group" aria-label="How do you want to answer?">
+        <button type="button" data-mode="describe" aria-pressed="true">Describe yourself</button>
+        <button type="button" data-mode="questions" aria-pressed="false">Answer questions</button>
+      </div>
+
+      <div class="describe">
+        <label class="sr" for="about">Describe yourself: graduation year, skills, CGPA and cities</label>
+        <textarea id="about" name="about" rows="3" autocomplete="off" placeholder="I graduate in 2027 with 7.8 CGPA. I know Python, React and SQL, and I can work in Bengaluru or remote."{% if form.errors.about %} aria-invalid="true" aria-describedby="about-note"{% endif %}>{{ form.about }}</textarea>
+        {% if form.errors.about %}<p class="error" id="about-note">{{ form.errors.about }}</p>{% endif %}
+        <p class="found" aria-live="polite"></p>
+      </div>
+
+      <div class="questions">{{ parts.questions(form, choices, false) }}</div>
+
+      <div class="box-foot">
+        <label class="upload"><input type="file" accept="application/pdf,.pdf" data-limit="{{ max_resume_bytes }}" data-too-large="{{ resume_too_large }}"><span>Use my resume (PDF)</span></label>
+        <button type="button" class="quiet back" hidden>Back</button>
+        <p class="live" role="status">{{ so_far }} openings for freshers</p>
+        <button type="button" class="main next" hidden>Next</button>
+        <button type="submit" class="main show">Show my openings</button>
+      </div>
+      <ol class="dots" aria-hidden="true">{% for n in range(5) %}<li></li>{% endfor %}</ol>
+    </form>
+
+    <div class="examples"><p>Try one</p>{% for example in examples %}<button type="button" class="example">{{ example }}</button>{% endfor %}</div>
+    <div class="skyline" aria-hidden="true"></div>
+  </section>
+
+  {% if newest %}
+  <section class="band" id="newest" aria-labelledby="newest-title">
+    <h2 id="newest-title">Newest openings for freshers</h2>
+    <p class="intro">No experience asked. Straight from the companies' own job boards, checked {{ checked }}.</p>
+    <ol class="openings">{% for m in newest %}{{ parts.opening(m, today) }}{% endfor %}</ol>
+  </section>
+  {% endif %}
+
+  <section class="band tinted" id="decides" aria-labelledby="decides-title">
+    <h2 id="decides-title">How it decides</h2>
+    <p class="intro">Every opening gets a circle for each thing the company asks. You always see why it is on your list.</p>
+    <ul class="states">
+      <li><i class="big met"></i><h3>You can apply</h3><p>You meet the experience, graduation year and marks the company asks for.</p></li>
+      <li><i class="big ask"></i><h3>Check first</h3><p>Nothing rules you out, but something is left open, like how much experience they want.</p></li>
+      <li><i class="big near"></i><h3>One year short</h3><p>They ask for one more year than you have. Worth a try when the rest fits.</p></li>
+    </ul>
+    <p class="after-states">Everything else stays off your list, and we tell you how many and why.</p>
+  </section>
+</main>
+{% endblock %}

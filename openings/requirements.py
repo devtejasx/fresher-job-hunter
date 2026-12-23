@@ -111,7 +111,7 @@ _TITLE_LEVELS: list[tuple[re.Pattern[str], float]] = [
 ]
 
 
-def _digits(text: str) -> str:
+def digits(text: str) -> str:
     """"three (3) years" -> "3 years", so one set of patterns is enough."""
     def replace(match: re.Match[str]) -> str:
         return _WORD_NUMBERS[match.group(1).casefold()] + match.group(3)
@@ -120,7 +120,7 @@ def _digits(text: str) -> str:
     return re.sub(r"\(\s*(\d{1,2})\s*\)(?=\s*\+?\s*(?:years?|yrs?))", r"\1", text)
 
 
-def _mentions(line: str) -> list[tuple[int, float, float | None, str]]:
+def find_years(line: str) -> list[tuple[int, float, float | None, str]]:
     """Every number of years in a line that could be a requirement."""
     found: dict[int, tuple[int, float, float | None, str]] = {}
     for pattern in _MENTIONS:
@@ -191,7 +191,7 @@ def read_experience(title: str, description: str, internship: bool = False) -> E
     Order of trust: years in the title, then required years in the text, then
     explicit words such as "freshers", then what the title implies.
     """
-    in_title = _mentions(_digits(title))
+    in_title = find_years(digits(title))
     if in_title:
         _, low, high, quote = in_title[0]
         return Experience(low, high, STATED, quote)
@@ -201,10 +201,10 @@ def read_experience(title: str, description: str, internship: bool = False) -> E
     required: list[tuple[float, float | None, str]] = []
     preferred: list[tuple[float, float | None, str]] = []
     fresher_quote: str | None = None
-    for sentence, optional_section in _lines(_digits(description)):
+    for sentence, optional_section in _lines(digits(description)):
         if _ABOUT_COMPANY.search(sentence) and not _CANDIDATE.search(sentence):
             continue
-        for start, low, high, quote in _mentions(sentence):
+        for start, low, high, quote in find_years(sentence):
             optional = optional_section or _years_are_preferred(sentence, start, quote)
             (preferred if optional else required).append((low, high, quote))
         if fresher_quote is None and len(sentence) < 400:
@@ -306,7 +306,7 @@ def read_college(description: str) -> str | None:
 
 # ------------------------------------------------------------ minimum marks
 
-_CGPA = re.compile(
+CGPA = re.compile(
     r"(?<![\d.])(\d(?:\.\d{1,2})?)\s*(?:\+|/\s*10(?:\.0)?|and above|or above|or higher)?\s*(?:c\.?g\.?p\.?a|g\.?p\.?a)\b|"
     r"\b(?:c\.?g\.?p\.?a|g\.?p\.?a)\.?\s*(?:score\s*)?(?:of|:|>=?|≥|-|–|is|should be|must be|above|at least|minimum|min\.?|greater than)*\s*"
     r"(?:of\s*|at least\s*)?(\d(?:\.\d{1,2})?)(?![\d%])", re.I)
@@ -328,7 +328,7 @@ def read_marks(description: str) -> Marks | None:
     for sentence, optional_section in _lines(description):
         if optional_section or _PREFERRED_LINE.search(sentence) or len(sentence) > 400:
             continue
-        match = _CGPA.search(sentence)
+        match = CGPA.search(sentence)
         if match:
             value = float(match.group(1) or match.group(2))
             # 3.0 or 3.5 is the American 4-point scale; it cannot be compared.

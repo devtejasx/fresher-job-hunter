@@ -9,8 +9,9 @@ from pathlib import Path, PurePosixPath
 from config.settings import PROJECT_ROOT
 
 # Files the live website cannot work without.
-NEEDED = ["web/app.py", "web/data/openings.json", "web/templates/page.html", "web/static/site.css",
-          "web/static/fonts/archivo.woff2", "config/skills.toml", "matching/matcher.py", "pyproject.toml"]
+NEEDED = ["web/app.py", "web/data/openings.json", "web/templates/start.html", "web/static/site.css",
+          "web/static/fonts/archivo.woff2", "web/static/skyline.svg", "config/skills.toml",
+          "matching/matcher.py", "matching/describe.py", "web/resume.py", "pyproject.toml"]
 
 
 def ignored(path: str, patterns: list[str]) -> bool:
@@ -63,8 +64,8 @@ def test_website_loads_without_the_job_reading_packages():
 
 
 def test_every_file_the_page_asks_for_exists():
-    page = (PROJECT_ROOT / "web/templates/page.html").read_text(encoding="utf-8")
+    pages = "".join(p.read_text(encoding="utf-8") for p in (PROJECT_ROOT / "web/templates").glob("*.html"))
     styles = (PROJECT_ROOT / "web/static/site.css").read_text(encoding="utf-8")
-    files = re.findall(r'"/static/([\w./-]+)', page) + re.findall(r"url\(([\w./-]+)\)", styles)
-    assert len(files) >= 4
+    files = re.findall(r'"/static/([\w./-]+)', pages) + re.findall(r"url\(([\w./-]+)\)", styles)
+    assert {"site.css", "site.js", "early.js", "icon.svg", "fonts/archivo.woff2", "skyline.svg"} <= set(files)
     assert [f for f in files if not (Path(PROJECT_ROOT) / "web/static" / f).exists()] == []

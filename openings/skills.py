@@ -19,6 +19,12 @@ DEFAULT_SKILLS_FILE: Path = PROJECT_ROOT / "config" / "skills.toml"
 
 _GAPS = re.compile(r"[\s-]+")
 _INPUT_SEPARATORS = re.compile(r"[,;/|\n\t•·]+")
+_WORDS = re.compile(r"[A-Za-z0-9+#.]+")
+# Skill names that are also everyday words; inside a sentence they need their
+# usual spelling ("Golang", "Spring Boot") to count.
+_EVERYDAY = frozenset(("go", "express", "spring", "rest", "rag", "swift", "=js", "networking", "statistics"))
+SENTENCE = 600            # characters; a longer text is a document, not a sentence
+MAX_ENTRIES = 400         # between commas; a long resume has about 150
 
 
 @dataclass(frozen=True)
@@ -93,7 +99,7 @@ class SkillBook:
         """
         found = self.find(text)
         unknown: list[str] = []
-        for entry in _INPUT_SEPARATORS.split(text or ""):
+        for entry in _INPUT_SEPARATORS.split(text or "", MAX_ENTRIES)[:MAX_ENTRIES]:
             entry = _GAPS.sub(" ", entry).strip(" .()")
             if not entry or len(entry) > 30 or len(entry.split()) > 3:
                 continue  # part of a sentence, not a skill entry
@@ -102,7 +108,20 @@ class SkillBook:
                 found.append(name)
             elif not self.find(entry):
                 unknown.append(entry)
+        if text and len(text) <= SENTENCE:
+            found += self._named_in(text)
         return list(dict.fromkeys(found)), list(dict.fromkeys(unknown))
+
+    def _named_in(self, sentence: str) -> list[str]:
+        """Skills written loosely in a short sentence: "i know react and c"."""
+        words = [word.strip(".").casefold() for word in _WORDS.findall(sentence)]
+        found = []
+        for size in (3, 2, 1):
+            for start in range(len(words) - size + 1):
+                phrase = " ".join(words[start: start + size])
+                if phrase in self._typed and phrase not in _EVERYDAY:
+                    found.append(self._typed[phrase])
+        return found
 
     def canonical(self, names: Iterable[str]) -> list[str]:
         """Keep only known skill names, once each, with the right capitals."""

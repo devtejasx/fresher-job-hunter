@@ -56,6 +56,10 @@ vercel --prod
 `link` creates the project (accept the suggested answers), `git connect` makes Vercel update the
 site whenever GitHub changes, and `--prod` publishes it and prints its address.
 
+**Without the command line:** open <https://vercel.com/new>, choose the repository, press *Deploy*.
+Vercel may first ask for a code that it sends to your email. All settings are already in the
+project (`pyproject.toml`, `vercel.json`), so there is nothing to fill in.
+
 ### 4. Check the daily refresh
 
 ```powershell
@@ -63,8 +67,8 @@ gh workflow run "Refresh openings"
 gh run watch
 ```
 
-After a few minutes the repository has a new commit "Refresh openings (automatic)" and the site
-says "Checked today". From now on this happens every morning by itself.
+After a few minutes the repository has a new commit "Refresh openings (automatic)" and the start
+page says "checked today" above the newest openings. From now on this happens every morning by itself.
 
 ### Good to know
 

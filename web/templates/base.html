@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-today="{{ today }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<meta name="description" content="Describe yourself or drop in your resume. See the software jobs and internships in India whose requirements you meet, straight from company career pages.">
+<meta name="theme-color" content="#a9d6ff">
+{% if site_url %}
+<link rel="canonical" href="{{ site_url }}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site_url }}/">
+<meta property="og:title" content="Which openings are you eligible for?">
+<meta property="og:description" content="Describe yourself once and see the software jobs and internships in India you can apply to.">
+<meta property="og:image" content="{{ site_url }}/static/share.png">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css?v={{ version }}">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<script src="/static/early.js?v={{ version }}"></script>
+<script src="/static/site.js?v={{ version }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="/"><img src="/static/icon.svg" alt="" width="30" height="30">{{ site_name }}</a>
+  {% block nav %}{% endblock %}
+</header>
+{% block main %}{% endblock %}
+<footer>
+  <p>{% block source %}{% endblock %}Requirements are picked out of each posting automatically and can be wrong, so the company's own page always decides.</p>
+  <p>We use your answers to find openings and do not keep them. Only your own browser remembers them.</p>
+  <p>{{ site_name }} links to the company's page. It never applies for you and is not connected to these companies.</p>
+</footer>
+</body>
+</html>

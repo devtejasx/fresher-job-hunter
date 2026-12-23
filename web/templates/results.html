@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+
+{% block title %}Your openings - {{ site_name }}{% endblock %}
+{% block source %}Openings are read every day from the public job boards of {{ companies }} companies. {% endblock %}
+
+{% macro group(id, heading, note, found) %}
+{% if found %}
+<section class="group" aria-labelledby="{{ id }}">
+  <h2 id="{{ id }}"><span class="number">{{ found | length }}</span> {{ heading }}</h2>
+  <p class="intro">{{ note }}</p>
+  <ol class="openings">
+    {% for m in found[:form.limit] %}{{ parts.opening(m, today) }}{% endfor %}
+  </ol>
+  {% if found | length > form.limit %}
+  <button class="quiet" form="details" name="limit" value="{{ form.limit + more }}">Show more ({{ found | length - form.limit }} left)</button>
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% block main %}
+<main id="main" tabindex="-1" data-state="result">
+  <section class="summary" id="summary">
+    {# Enter in a text field presses the FIRST button of the form. This one only
+       updates the list; without it Enter would remove an answer. #}
+    <button class="sr" form="details" tabindex="-1" aria-hidden="true">Update</button>
+    <h1>{% if result.fit %}{{ result.fit | length }} opening{{ "" if result.fit | length == 1 else "s" }} fit{{ "s" if result.fit | length == 1 else "" }} you
+      {%- elif result.shown %}{{ result.shown }} opening{{ "" if result.shown == 1 else "s" }} worth a look
+      {%- else %}Nothing matches all of this today{% endif %}</h1>
+    {% if result.fit and result.check %}
+    <p class="lead">{{ result.check | length }} more could fit, but leave{{ "s" if result.check | length == 1 else "" }} something open.</p>
+    {% elif not result.fit and result.shown %}
+    <p class="lead">Each one leaves something open or asks for a little more, so read its page before you apply.</p>
+    {% elif not result.shown %}
+    <p class="lead">Openings change every day. Remove one of your answers, or come back tomorrow.</p>
+    {% endif %}
+    <ul class="chips" aria-label="Your answers">
+      {% for chip in chips %}
+      <li>{% if chip.drop %}<button form="details" name="drop" value="{{ chip.drop }}">{{ chip.label }}<span class="sr">, remove</span></button>{% else %}<span>{{ chip.label }}</span>{% endif %}</li>
+      {% endfor %}
+      <li class="again"><a href="/">Start over</a></li>
+    </ul>
+    {% if result.suggestions %}
+    <div class="wider">
+      <p id="wider-label">See more by adding</p>
+      <div role="group" aria-labelledby="wider-label">
+        {% for s in result.suggestions %}
+        <button class="add" form="details" name="add" value="{{ s.field }}:{{ s.value }}">{{ s.label }} <b>+{{ s.count }}</b></button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <div class="layout">
+    <details class="filters" open>
+      <summary>Your answers</summary>
+      <form id="details" method="post" action="/" novalidate>
+        {{ parts.questions(form, choices, true) }}
+        <button class="main" type="submit">Update my openings</button>
+      </form>
+    </details>
+
+    <div id="results" data-shown="{{ result.shown }}">
+      {% if [result.fit, result.check, result.near] | select | list | length > 1 %}
+      <nav class="jump" aria-label="Groups">
+        {% if result.fit %}<a href="#fit"><i class="met"></i>{{ result.fit | length }} you can apply to</a>{% endif %}
+        {% if result.check %}<a href="#check"><i class="ask"></i>{{ result.check | length }} to check first</a>{% endif %}
+        {% if result.near %}<a href="#near"><i class="near"></i>{{ result.near | length }} one year short</a>{% endif %}
+      </nav>
+      {% endif %}
+      {{ group("fit", "You can apply to these", "You meet the experience, graduation year and marks they ask for. Compare the skills yourself.", result.fit) }}
+      {{ group("check", "Check these before you apply", "Nothing rules you out, but each one leaves something open. The half-filled circle says what.", result.check) }}
+      {{ group("near", "One year short", "They ask for up to a year more than you have.", result.near) }}
+      {% set h = result.hidden %}
+      {% if h %}
+      <p class="hidden-note">Not shown:
+        {% set reasons = [] %}
+        {% if h.experience %}{% set _ = reasons.append("{:,} ask for different experience".format(h.experience)) %}{% endif %}
+        {% if h.batch %}{% set _ = reasons.append("{:,} are for other graduation years".format(h.batch)) %}{% endif %}
+        {% if h.marks %}{% set _ = reasons.append("{:,} have a CGPA cutoff above yours".format(h.marks)) %}{% endif %}
+        {% if h.wishes %}{% set _ = reasons.append("{:,} are other kinds of work or other cities".format(h.wishes)) %}{% endif %}
+        {{ reasons | join(", ") }}.</p>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

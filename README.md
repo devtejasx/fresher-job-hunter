@@ -2,11 +2,13 @@
 
 **A website that answers one question: "Which software openings am I eligible for?"**
 
-A visitor fills in their graduation year, experience, CGPA, skills and cities. The site
-compares that with what ~270 companies ask for and shows the software jobs and internships
-in India they can apply to, with the reason for each one.
+![The start page](docs/start.png)
 
-There is no sign-up, and nothing a visitor types is stored.
+A visitor describes themselves in a sentence, uploads their resume, or answers five short
+steps. The site compares that with what ~270 companies ask for and shows the software jobs
+and internships in India they can apply to, with the reason for each one.
+
+There is no sign-up, and nothing a visitor types or uploads is stored.
 
 The project also has a second part: **email alerts for one person** (you), which use
 Firecrawl to read company career pages. The two parts share code but work separately.
@@ -72,9 +74,17 @@ not to be indexed, and job aggregators.
 The rules were tuned on ~3,000 real openings. They keep the exact words they found and never
 guess: if a job does not state its experience, the site says "Experience not stated".
 
-### 3. Match (`matching/`)
+### 3. Understand the visitor, then match (`matching/`)
 
-Openings are sorted into three groups:
+`describe.py` turns *"Final year, 7.8 CGPA. Python and React. Bengaluru or remote"* into answers:
+class of 2027, CGPA 7.8, two skills, one city, remote. It is not AI. It uses the same word lists
+as the job reader, so it is instant, free and predictable, and the page always shows what was
+understood. From a resume it only takes the year, marks and skills: a city there is an address,
+not a wish.
+
+`matcher.py` then sorts the openings into three groups:
+
+![The results](docs/results.png)
 
 | Group | Meaning |
 |---|---|
@@ -87,11 +97,21 @@ one wish, it becomes a suggestion: *"See more by adding Pune +8"*.
 
 ### 4. Show (`web/`)
 
-FastAPI and Jinja2 templates. The page works without JavaScript; the small script adds the
-live count and remembers answers in the visitor's own browser.
+FastAPI and Jinja2 templates. The pages work without JavaScript; one small script adds the
+live count, the step-by-step questions, filters that update the list as you tap, and the resume
+upload. It remembers answers in the visitor's own browser.
 
-**Privacy:** the form is sent as POST, used once and forgotten. It is never stored, logged or
-put in a web address. There are no cookies, no trackers and no third-party files.
+| File | What it does |
+|---|---|
+| `app.py` | the pages and their addresses |
+| `form.py` | reads the answers, whichever way they were given |
+| `resume.py` | gets the text out of a PDF, in memory |
+| `site.py` | the openings and the choices on the form |
+| `templates/` | `start.html`, `results.html`, and the pieces they share in `parts.html` |
+| `static/` | styles, script, font and the skyline drawing |
+
+**Privacy:** answers and resumes are sent as POST, used once and forgotten. They are never stored,
+logged or put in a web address. There are no cookies, no trackers and no third-party files.
 
 ## Change things without touching Python
 
@@ -128,8 +148,8 @@ The step-by-step scripts from the learning phases are still in `scripts/`.
 main.py           every command
 config/           boards.toml, skills.toml (website) - filters.toml, companies.toml (alerts), settings
 openings/         collect openings from job boards and read their facts
-matching/         compare one visitor with every opening
-web/              the website: app.py, form.py, templates/, static/, data/openings.json
+matching/         understand one visitor and compare them with every opening
+web/              the website: app.py, form.py, resume.py, templates/, static/, data/openings.json
 scraper/ extraction/ discovery/ filters/ pipeline/     the Firecrawl pipeline
 database/ notifications/     SQLite storage, Gmail alerts and digest
 scheduler/        the tasks and the timer
@@ -146,8 +166,9 @@ python -m pytest            # about 10 seconds
 
 They cover the traps found in real postings ("Indianapolis, Indiana" is not in India, "15 years
 of full time education" is not work experience, "5+ years, preferably in fintech" does need 5
-years), the daily refresh, every matching rule, the pages, safety (HTML injection, oversized
-requests, nothing logged) and mistakes that would only show after going online.
+years), the daily refresh, visitors' sentences and resumes, every matching rule, the pages, safety
+(HTML injection, oversized requests, nothing logged) and mistakes that would only show after going
+online.
 
 ## Being a good guest
 
