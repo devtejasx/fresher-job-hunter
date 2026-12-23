@@ -2,6 +2,8 @@
 
 **A website that answers one question: "Which software openings am I eligible for?"**
 
+**Open it: <https://fresher-job-hunter.vercel.app>**
+
 ![The start page](docs/start.png)
 
 A visitor describes themselves in a sentence, uploads their resume, or answers five short
@@ -20,7 +22,7 @@ Firecrawl to read company career pages. The two parts share code but work separa
 | Filters by | what each visitor fills in | `config/filters.toml` |
 | Needs | nothing | Firecrawl key, Gmail App Password |
 
-**Put it online: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (free, about 10 minutes).
+**Put your own copy online: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (free, about 10 minutes).
 
 ## Try it on your computer
 
