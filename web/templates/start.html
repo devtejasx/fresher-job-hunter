@@ -3,11 +3,10 @@
 {% import "icons.html" as icons %}
 
 {% block scripts %}<script src="/static/site.js?v={{ version }}" defer></script>{% endblock %}
-{% block source %}Openings are read every day from the public job boards of {{ hiring }} companies. The quick check forgets your answers; only your own browser remembers them. {% endblock %}
 
 {% block main %}
 <main id="main" tabindex="-1" data-state="start">
-  <section class="hero">
+  <section class="hero" id="home">
     <h1>Which openings are you eligible for?</h1>
     <p class="lead">Tell us about yourself once. We check it against {{ "{:,}".format(total) }} software openings at {{ hiring }} companies in India.</p>
 

@@ -35,7 +35,7 @@ from web.world_pages import MAIN_GROUPS, tiles, world
 router = APIRouter()
 
 NEWEST_SHOWN = 9
-COMPANIES_SHOWN = 21
+COMPANIES_SHOWN = 24            # full rows with 8, 6, 4 or 3 next to each other
 ROLES_SHOWN = 12
 CITIES_SHOWN = 9
 EXAMPLES = (

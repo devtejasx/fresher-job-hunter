@@ -3,7 +3,6 @@
 
 {% block title %}Your openings - {{ site_name }}{% endblock %}
 {% block scripts %}<script src="/static/site.js?v={{ version }}" defer></script>{% endblock %}
-{% block source %}Openings are read every day from the public job boards of {{ hiring }} companies. The quick check forgets your answers; only your own browser remembers them. {% endblock %}
 
 {% macro group(id, heading, note, found) %}
 {% if found %}

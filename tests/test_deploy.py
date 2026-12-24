@@ -11,7 +11,7 @@ from config.settings import PROJECT_ROOT
 # Files the live website cannot work without.
 NEEDED = ["web/app.py", "web/data/openings.json", "web/templates/start.html", "web/static/site.css",
           "web/static/portal.css", "web/static/portal.js", "web/static/fonts/archivo.woff2",
-          "web/static/skyline.svg", "config/skills.toml", "config/company_facts.toml",
+          "web/static/skyline-morning.svg", "config/skills.toml", "config/company_facts.toml",
           "matching/matcher.py", "matching/describe.py", "web/resume.py", "accounts/database.py",
           "pyproject.toml"]
 
@@ -71,5 +71,5 @@ def test_every_file_the_page_asks_for_exists():
     styles = "".join(p.read_text(encoding="utf-8") for p in (PROJECT_ROOT / "web/static").glob("*.css"))
     files = re.findall(r'"/static/([\w./-]+)', pages) + re.findall(r"url\(([\w./-]+)\)", styles)
     assert {"site.css", "portal.css", "site.js", "portal.js", "early.js", "icon.svg", "fonts/archivo.woff2",
-            "skyline.svg"} <= set(files)
+            "skyline-morning.svg", "skyline-evening.svg", "clouds.svg", "icon-180.png"} <= set(files)
     assert [f for f in files if not (Path(PROJECT_ROOT) / "web/static" / f).exists()] == []

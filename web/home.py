@@ -57,7 +57,7 @@ def dashboard(request: Request, me: Visitor) -> Response:
     return render(
         request, "dashboard.html", me, result=result, circles=circles, found=found, slugs=site.slugs,
         fit_companies=states[State.MET], check_companies=states[State.ASK], near_companies=states[State.NEAR],
-        hiring=site.hiring, known=len(site.companies),
+        hiring=site.hiring,
         best=suitable[:BEST_SHOWN], new=[m for m in suitable if is_new(m, me)][:NEW_SHOWN],
         best_companies=best_companies[:COMPANIES_SHOWN],
         percent=percent_complete(me.profile), missing=missing(me.profile),

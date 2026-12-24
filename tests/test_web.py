@@ -53,6 +53,22 @@ def test_start_page_shows_the_form_and_new_openings(site):
     assert 'value="Pune"' not in page.text                     # only 1: not offered
 
 
+def test_home_is_in_every_menu_and_marked_on_the_first_page(site):
+    page = site.get("/").text
+    assert page.count('<a href="/#home" aria-current="page">') == 2      # the menu at the top, and the one on phones
+    assert 'id="home"' in page
+    other = site.get("/jobs").text
+    assert other.count('<a href="/#home">') == 3 and '<a href="/#home" aria-current' not in other      # and the footer
+
+
+def test_every_page_ends_with_the_policies(site):
+    for address in ("/", "/jobs", "/companies", "/company-list", "/privacy", "/not-a-page"):
+        page = site.get(address).text
+        assert "Our policies" in page and "Who it is for" in page, address
+        assert re.search(r"public job boards of \d+ companies", page), address
+    assert "Wikidata" in site.get("/company-list").text.split("Our policies")[1]      # where that list comes from
+
+
 def test_results_are_grouped_and_explained(site):
     page = site.post("/", data={"years": "0", "cities": ["Bengaluru"], "skills": ["Python"]})
     text = page.text

@@ -173,7 +173,7 @@
       event.preventDefault();
       $(".filters").open = false;
       $("#results").scrollIntoView();
-    } else if (button.closest(".again") || button.matches(".name")) memory.forget(ANSWERS);
+    } else if (button.closest(".again")) memory.forget(ANSWERS);
   });
 
   // Enter sends the sentence, like in a chat. Shift+Enter is a new line.
@@ -275,7 +275,7 @@
     if (button) button.textContent = shown ? `See ${openings(shown)}` : "Nothing matches this";
   }
 
-  // Back from the results: the start page, without running the search again.
+  // Back from the results, or "Home": the start page, without running the search again.
   addEventListener("popstate", () => {
     if (location.hash === "#openings" || onStart()) return;
     memory.forget(ANSWERS);
@@ -288,7 +288,7 @@
   setUp();
   dress();
   const saved = memory.get(ANSWERS);
-  if (Array.isArray(saved) && saved.length && form() && onStart()) {
+  if (Array.isArray(saved) && saved.length && form() && onStart() && location.hash !== "#home") {
     for (const input of $$("input[type=radio]:checked", form())) input.checked = false;
     send(saved);
   }

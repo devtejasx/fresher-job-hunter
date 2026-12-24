@@ -74,7 +74,7 @@ accounts = find_database()
 
 # Changes whenever a design file changes, so browsers never keep an old one.
 ASSET_VERSION = hashlib.sha256(
-    b"".join(path.read_bytes() for path in sorted((WEB_DIR / "static").glob("*.*s")))
+    b"".join(path.read_bytes() for path in sorted((WEB_DIR / "static").iterdir()) if path.suffix in (".css", ".js", ".svg"))
 ).hexdigest()[:10]
 
 
@@ -231,6 +231,7 @@ def render(request: Request, template: str, visitor: Visitor | None = None, *,
         "accounts_on": accounts is not None,
         "accounts_down": getattr(request.state, "accounts_down", False),
         "path": request.url.path,
+        "boards": len(store.current().companies),       # for the policies at the end of every page
         "note": note,
         **context,
     }, status_code=status)

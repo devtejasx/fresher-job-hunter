@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}{{ site_name }}{% endblock %}</title>
 <meta name="description" content="Create one profile and see which software jobs and internships in India you can apply to, at 280 companies, straight from their own career pages.">
-<meta name="theme-color" content="#a9d6ff">
+<meta name="theme-color" content="#b4d3ff">
 {% if site_url %}
 <link rel="canonical" href="{{ site_url }}{{ path }}">
 <meta property="og:type" content="website">
@@ -19,7 +19,8 @@
 <link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/site.css?v={{ version }}">
 <link rel="stylesheet" href="/static/portal.css?v={{ version }}">
-<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icon.svg?v={{ version }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
 <script src="/static/early.js?v={{ version }}"></script>
 <script src="/static/portal.js?v={{ version }}" defer></script>
 {% block scripts %}{% endblock %}
@@ -27,9 +28,11 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {% macro here(start) %}{% if path == start or path.startswith(start ~ "/") %} aria-current="page"{% endif %}{% endmacro %}
+{# "/#home" and not "/": the first page brings back your last results by itself, and "#home" tells it not to. #}
 <header class="top">
-  <a class="name" href="/"><img src="/static/icon.svg" alt="" width="30" height="30">{{ site_name }}</a>
+  <a class="name" href="/#home"><img src="/static/icon.svg?v={{ version }}" alt="" width="36" height="36">{{ site_name }}</a>
   <nav class="sections" aria-label="Main">
+    <a href="/#home"{% if path == "/" %} aria-current="page"{% endif %}>Home</a>
     <a href="/jobs"{{ here("/jobs") }}>Openings</a>
     <a href="/companies"{{ here("/companies") }}>Hiring now</a>
     <a href="/company-list"{{ here("/company-list") }}>Company list</a>
@@ -59,16 +62,29 @@
 {% block main %}{% endblock %}
 <footer>
   <div class="foot-links">
-    <p class="name"><img src="/static/icon.svg" alt="" width="30" height="30">{{ site_name }}</p>
+    <div class="about">
+      <p class="name"><img src="/static/icon.svg?v={{ version }}" alt="" width="36" height="36">{{ site_name }}</p>
+      <p>Software jobs and internships in India, checked against what you can do.</p>
+    </div>
     <nav aria-label="Openings"><b>Openings</b><a href="/jobs?years=0">For freshers</a><a href="/jobs?type=internship">Internships</a><a href="/jobs?city=remote">Remote</a><a href="/jobs">All openings</a></nav>
     <nav aria-label="Companies"><b>Companies</b><a href="/companies">Hiring now</a><a href="/company-list?field=finance">Finance</a><a href="/company-list?field=it-service">Service-based IT</a><a href="/company-list?field=it-product">Product-based IT</a><a href="/company-list">Whole list</a></nav>
-    <nav aria-label="About this site"><b>This site</b><a href="/">{{ "My page" if visitor else "Quick check" }}</a>{% if visitor %}<a href="/profile">Profile</a><a href="/settings">Settings</a>{% elif accounts_on %}<a href="/signup">Create profile</a><a href="/login">Log in</a>{% endif %}<a href="/privacy">Privacy</a><a href="{{ source_code }}" rel="noopener noreferrer">Source code</a></nav>
+    <nav aria-label="About this site"><b>This site</b><a href="/#home">Home</a>{% if visitor %}<a href="/profile">Profile</a><a href="/settings">Settings</a>{% elif accounts_on %}<a href="/signup">Create profile</a><a href="/login">Log in</a>{% endif %}<a href="/privacy">Privacy</a><a href="{{ source_code }}" rel="noopener noreferrer">Source code</a></nav>
   </div>
-  <p>{% block source %}{% endblock %}Requirements are picked out of each posting automatically and can be wrong, so the company's own page always decides.</p>
-  <p>{{ site_name }} links to the company's page. It never applies for you and is not connected to these companies. Names and logos belong to them.</p>
+  <section class="policies" aria-labelledby="policies-title">
+    <h2 id="policies-title">Our policies</h2>
+    <dl>
+      <div><dt>What this site does</dt><dd>Every day {{ site_name }} reads the public job boards of {{ boards }} companies. It compares each opening with your details and shows you which ones you can apply to, and why.</dd></div>
+      <div><dt>Who it is for</dt><dd>Final-year students, recent graduates and people in their first years of work who want a software job or internship in India.{% if accounts_on %} Profiles are for people aged 18 and over.{% endif %}</dd></div>
+      <div><dt>Free for job seekers</dt><dd>You never pay for anything here, and companies cannot pay to be listed first. If someone asks you for money in our name, it is not us.</dd></div>
+      <div><dt>You apply yourself</dt><dd>We send you to the company's own page and never apply for you. We are not connected to these companies. Their names and logos belong to them.</dd></div>
+      <div><dt>Check before you apply</dt><dd>Requirements are picked out of each posting automatically. They can be wrong or out of date, so the company's own page always decides.</dd></div>
+      <div><dt>Your details stay yours</dt><dd>The check on the first page forgets your answers; only your own browser remembers them.{% if accounts_on %} No company or other visitor sees your profile, we never sell it, and you can delete it at any time.{% endif %} <a href="/privacy">Read about privacy</a></dd></div>
+    </dl>
+    {% if self.source() | trim %}<p>{% block source %}{% endblock %}</p>{% endif %}
+  </section>
 </footer>
 <nav class="tabs" aria-label="Main">
-  <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>{{ icons.home() }}Home</a>
+  <a href="/#home"{% if path == "/" %} aria-current="page"{% endif %}>{{ icons.home() }}Home</a>
   <a href="/jobs"{{ here("/jobs") }}>{{ icons.briefcase() }}Openings</a>
   <a href="/companies"{% if path.startswith(("/companies", "/company-list")) %} aria-current="page"{% endif %}>{{ icons.building() }}Companies</a>
   {% if visitor %}

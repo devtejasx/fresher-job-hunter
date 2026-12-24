@@ -2,13 +2,12 @@
 {% import "parts.html" as parts with context %}
 {% import "icons.html" as icons %}
 {% block title %}Your companies and openings - {{ site_name }}{% endblock %}
-{% block source %}Openings are read every day from the public job boards of {{ known }} companies. {% endblock %}
 
 {% macro companies(count) %}{{ count }} compan{{ "y" if count == 1 else "ies" }}{% endmacro %}
 
 {% block main %}
 <main id="main" tabindex="-1" data-state="dashboard">
-  <section class="summary">
+  <section class="summary" id="home">
     <p class="hello">Hello {{ visitor.user.first_name }}</p>
     <h1>{% if fit_companies %}{{ companies(fit_companies) }} {{ "has" if fit_companies == 1 else "have" }} an opening for you{% elif check_companies %}{{ companies(check_companies) }} {{ "is" if check_companies == 1 else "are" }} worth a look{% else %}No company fits all your wishes today{% endif %}</h1>
     <p class="lead">
