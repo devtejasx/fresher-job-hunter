@@ -24,6 +24,7 @@
   </section>
 
   <div class="plain-layout" id="results">
+    {{ parts.sections("hiring") }}
     <div class="bar">
       <nav class="tabs-row" aria-label="Which companies">
         {% for key, label in shows.items() %}<a href="{{ link(show="" if key == "all" else key, page="") }}"{% if show == key %} aria-current="page"{% endif %}>{{ label }} <b>{{ counts[key] }}</b></a>{% endfor %}

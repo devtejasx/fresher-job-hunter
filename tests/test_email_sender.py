@@ -19,7 +19,7 @@ def settings(**overrides) -> EmailSettings:
 
 
 def message():
-    return build_message(RenderedEmail("[Fresher Jobs] hi", "plain body", "<p>html body</p>"),
+    return build_message(RenderedEmail("[Job Hunter] hi", "plain body", "<p>html body</p>"),
                          settings(), NOW)
 
 
@@ -94,5 +94,5 @@ def test_outbox_saves_eml_and_html(tmp_path):
     outbox = OutboxSender(tmp_path)
     outbox.send(message())
     eml = outbox.saved[0]
-    assert eml.suffix == ".eml" and "fresher-jobs-hi" in eml.name
+    assert eml.suffix == ".eml" and "job-hunter-hi" in eml.name
     assert "html body" in eml.with_suffix(".html").read_text(encoding="utf-8")

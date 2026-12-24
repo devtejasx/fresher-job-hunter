@@ -6,7 +6,8 @@ Where things are
 ----------------
 * ``home.py``           the first page: quick check, or "your day" when logged in
 * ``quick.py``          the quick check without an account
-* ``browse.py``         openings, companies, saved jobs
+* ``browse.py``         openings, hiring companies, saved jobs
+* ``world_pages.py``    the list of companies all over the world
 * ``account.py``        sign up, log in, log out, settings
 * ``profile_pages.py``  the profile
 * ``pages.py``          what they all share
@@ -25,12 +26,12 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from accounts.database import DatabaseDown
-from web import account, browse, home, pages, profile_pages, quick
+from web import account, browse, home, pages, profile_pages, quick, world_pages
 from web.pages import LoginNeeded, Visitor, current_visitor, go, go_to_login, render
 
 app = FastAPI(title=pages.SITE_NAME, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=pages.WEB_DIR / "static"), name="static")
-for part in (home, quick, account, profile_pages, browse):
+for part in (home, quick, account, profile_pages, browse, world_pages):
     app.include_router(part.router)
 
 SECURITY_HEADERS = {
@@ -87,7 +88,8 @@ def accounts_status() -> str:
 @app.get("/robots.txt")
 def robots() -> PlainTextResponse:
     """Search engines may read the openings and companies, not every filter combination."""
-    lines = ["User-agent: *", "Disallow: /jobs?", "Disallow: /companies?", "Disallow: /login", "Disallow: /signup",
+    lines = ["User-agent: *", "Disallow: /jobs?", "Disallow: /companies?", "Disallow: /company-list?",
+             "Disallow: /login", "Disallow: /signup",
              "Disallow: /forgot", "Disallow: /settings", "Disallow: /profile", "Disallow: /my-jobs"]
     return PlainTextResponse("\n".join(lines) + "\n", headers={"Cache-Control": "public, max-age=86400"})
 

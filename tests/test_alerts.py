@@ -56,7 +56,7 @@ def test_alert_email_content(repo):
     add(repo, 1, experience_text="0-1 years", summary="Build APIs.")
     add(repo, 2, title="Backend Developer")
     email = render_alert(repo.pending_alerts())
-    assert email.subject == "[Fresher Jobs] 2 new jobs: Software Engineer @ ACME and 1 more"
+    assert email.subject == "[Job Hunter] 2 new jobs: Software Engineer @ ACME and 1 more"
     assert "https://jobs.lever.co/acme/1" in email.text and "0-1 years" in email.text
     assert "+ experience: mentions 'fresher'" in email.text
     assert 'href="https://jobs.lever.co/acme/2"' in email.html
@@ -75,7 +75,7 @@ def test_empty_digest_warns_when_nothing_ran():
     counts = {"total": 0, "eligible": 0, "unknown": 0}
     stats = {"runs": 0, "failed": 0, "credits": 0, "new_jobs": 0}
     email = render_digest([], T0 - timedelta(days=1), T0, counts, stats)
-    assert email.subject == "[Fresher Jobs] Daily digest 06 Dec 2026: no new jobs"
+    assert email.subject == "[Job Hunter] Daily digest 06 Dec 2026: no new jobs"
     assert "is the scheduler running?" in email.text
 
 

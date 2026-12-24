@@ -30,7 +30,7 @@ from scraper.robots import RobotsChecker
 
 logger = logging.getLogger(__name__)
 
-ROBOTS_NAME = "fresher-job-hunter"   # the name we look for in robots.txt
+ROBOTS_NAME = "job-hunter"   # the name we look for in robots.txt
 USER_AGENT = f"{ROBOTS_NAME}/0.3 (job openings for freshers; reads public job boards)"
 DEFAULT_GAP_SECONDS = 0.3
 TIMEOUT_SECONDS = 30

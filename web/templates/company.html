@@ -6,11 +6,11 @@
 {% block main %}
 <main id="main" tabindex="-1" data-state="company">
   <section class="summary short">
-    <p class="who">{{ parts.initial(company.name, true) }}{% if company.field %}<a href="/companies?field={{ company.field | urlencode }}">{{ company.field }}</a>{% endif %}</p>
-    <h1>{{ company.name }}</h1>
+    <div class="title-row">{{ parts.initial(company.name, true) }}<div><h1>{{ company.name }}</h1>{% if company.field %}<p class="field-name"><a href="/companies?field={{ company.field | urlencode }}">{{ company.field }}</a></p>{% endif %}</div></div>
     {% if company.about %}<p class="lead">{{ company.about }}</p>{% endif %}
     <div class="actions">
       {% if accounts_on %}<form class="follow" method="post" action="/companies/{{ company.slug }}/follow">{% if following %}<input type="hidden" name="stop" value="yes">{% endif %}<button class="{{ "quiet" if following else "main" }}">{{ "Following" if following else "Follow" }}</button></form>{% endif %}
+      {% if company.site %}<a class="quiet" href="https://{{ company.site }}/" target="_blank" rel="noopener noreferrer">Website<span class="sr"> (opens in a new tab)</span></a>{% endif %}
       {% if company.page %}<a class="quiet" href="{{ company.page }}" target="_blank" rel="noopener noreferrer">Their own jobs page<span class="sr"> (opens in a new tab)</span></a>{% endif %}
     </div>
   </section>
@@ -27,7 +27,7 @@
           {% endfor %}
         </ul>
         {% endif %}
-        <ol class="openings">{% for m in cards %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
+        <ol class="openings rows">{% for m in cards %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
       </section>
       {% else %}
       <div class="empty">
@@ -62,7 +62,7 @@
       {% if alike %}
       <section class="panel">
         <h2>More in {{ company.field }}</h2>
-        <ul class="links">{% for other in alike %}<li><a href="/companies/{{ other.slug }}">{{ other.name }}</a> <span>{{ other.openings | length }}</span></li>{% endfor %}</ul>
+        <ul class="links">{% for other in alike %}<li><a class="with-face" href="/companies/{{ other.slug }}">{{ parts.initial(other.name) }}{{ other.name }}</a> <span>{{ other.openings | length }}</span></li>{% endfor %}</ul>
       </section>
       {% endif %}
     </aside>

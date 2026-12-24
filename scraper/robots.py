@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 # Firecrawl fetches the page for us, so we check the rules that apply to it.
 # Sites rarely name it, so in practice the generic "User-agent: *" rules apply.
 ROBOTS_USER_AGENT = "FirecrawlAgent"
-HTTP_USER_AGENT = "fresher-job-hunter/0.2 (personal job-alert tool)"
+HTTP_USER_AGENT = "job-hunter/0.2 (personal job-alert tool)"
 
 # A function that downloads a URL and returns (status_code, body_text).
 # Tests pass in a fake one so they never touch the network.

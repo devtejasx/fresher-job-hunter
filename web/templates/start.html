@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "parts.html" as parts with context %}
+{% import "icons.html" as icons %}
 
 {% block scripts %}<script src="/static/site.js?v={{ version }}" defer></script>{% endblock %}
 {% block source %}Openings are read every day from the public job boards of {{ hiring }} companies. The quick check forgets your answers; only your own browser remembers them. {% endblock %}
@@ -39,15 +40,49 @@
     <div class="skyline" aria-hidden="true"></div>
   </section>
 
-  {% if some_companies %}
-  <section class="band" aria-labelledby="companies-title">
+  {% if browse %}
+  <section class="band" aria-labelledby="browse-title">
+    <div class="heading">
+      <h2 id="browse-title">Or just look around</h2>
+      <a class="quiet" href="/jobs">All {{ "{:,}".format(total) }} openings</a>
+    </div>
+    <ul class="work-tiles">
+      {% for key, name, count in browse.roles %}<li><a href="/jobs?role={{ key }}"><span class="badge t{{ loop.index0 % 6 }}">{{ icons.named(key) }}</span><span><b>{{ name }}</b><small>{{ count }} openings</small></span></a></li>{% endfor %}
+    </ul>
+    <ul class="chips-list">
+      <li><a class="strong" href="/jobs?years=0">Freshers can apply <b>{{ browse.freshers }}</b></a></li>
+      <li><a class="strong" href="/jobs?type=internship">Internships <b>{{ browse.internships }}</b></a></li>
+      <li><a href="/jobs?city=remote">Remote <b>{{ browse.remote }}</b></a></li>
+      {% for city, count in browse.cities %}<li><a href="/jobs?city={{ city | urlencode }}">{{ city }} <b>{{ count }}</b></a></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="band mist" aria-labelledby="companies-title">
     <div class="heading">
       <h2 id="companies-title">{{ hiring }} companies are hiring today</h2>
       <a class="quiet" href="/companies">Look them all up</a>
     </div>
-    <p class="intro">From chip makers to game studios. Each one has a page with what it does, what it asks for and every opening.</p>
-    <ul class="name-wall">
-      {% for c in some_companies %}<li><a href="/companies/{{ c.slug }}">{{ parts.initial(c.name) }}{{ c.name }}</a></li>{% endfor %}
+    <ul class="logo-wall">
+      {% for c in some_companies %}<li><a href="/companies/{{ c.slug }}">{{ parts.initial(c.name) }}<b>{{ c.name }}</b><small>{{ c.openings | length }} opening{{ "" if c.openings | length == 1 else "s" }}</small></a></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="world-title">
+    <div class="heading">
+      <h2 id="world-title">{{ "{:,}".format(world_total) }} companies, sorted by what they do</h2>
+      <a class="quiet" href="/company-list">Open the company list</a>
+    </div>
+    <p class="intro">From all over the world, not only the ones hiring here. Find out who is out there before you apply.</p>
+    <ul class="fields-main">
+      {% for t in world_tiles %}
+      <li class="field-tile {{ t.group.key }}">
+        <span class="badge">{{ icons.group(t.group.key) }}</span>
+        <h3><a href="/company-list?field={{ t.group.key }}">{{ t.group.name }}</a></h3>
+        <p>{{ t.group.about }}</p>
+        <p class="amount"><b>{{ "{:,}".format(t.count) }}</b> companies</p>
+        <p class="faces">{% for c in t.known[:8] %}{{ parts.face(c.name, world_logo(c.site, c.slug)) }}{% endfor %}<span class="sr">For example {{ t.known[:4] | map(attribute="name") | join(", ") }}</span></p>
+      </li>
+      {% endfor %}
     </ul>
   </section>
   {% endif %}
@@ -57,20 +92,25 @@
     <div class="pitch">
       <div>
         <h2 id="profile-title">With a profile, it keeps going</h2>
-        <p class="intro">Fill in your details once. From then on the site works for you every day.</p>
+        <p class="intro">Fill in your details once, or let your resume do it. From then on you see every day which companies have an opening for you.</p>
+        <ul class="ticks">
+          <li>One circle for every company that is hiring</li>
+          <li>Save openings and track where you applied</li>
+          <li>Marks, links and phone number, one tap to copy</li>
+        </ul>
         <a class="main" href="/signup">Create your profile</a>
       </div>
-      <dl>
-        <div><dt>Your companies</dt><dd>See how many companies have an opening for you, and which ones are new today.</dd></div>
-        <div><dt>Your list</dt><dd>Save openings, and keep track of where you applied and what came of it.</dd></div>
-        <div><dt>Your details, ready to paste</dt><dd>Marks, links and phone number, one tap to copy into the company's form.</dd></div>
-      </dl>
+      <div class="sheet-card sample" aria-hidden="true">
+        <p><b>19 companies</b> have an opening for you</p>
+        <div class="sheet">{% for n in range(150) %}<i{% if n < 19 %} class="met"{% elif n < 50 %} class="ask"{% elif n < 62 %} class="near"{% endif %}></i>{% endfor %}</div>
+        <ul class="legend"><li><i class="met"></i>you can apply</li><li><i class="ask"></i>check first</li><li><i class="near"></i>one year short</li></ul>
+      </div>
     </div>
   </section>
   {% endif %}
 
   {% if newest %}
-  <section class="band" id="newest" aria-labelledby="newest-title">
+  <section class="band mist" id="newest" aria-labelledby="newest-title">
     <div class="heading">
       <h2 id="newest-title">Newest openings for freshers</h2>
       <a class="quiet" href="/jobs?years=0">See all for freshers</a>
@@ -80,7 +120,7 @@
   </section>
   {% endif %}
 
-  <section class="band tinted" id="decides" aria-labelledby="decides-title">
+  <section class="band" id="decides" aria-labelledby="decides-title">
     <h2 id="decides-title">How it decides</h2>
     <p class="intro">Every opening gets a circle for each thing the company asks. You always see why it is on your list.</p>
     <ul class="states">

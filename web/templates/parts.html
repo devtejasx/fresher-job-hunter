@@ -82,7 +82,20 @@
 </div>
 {% endmacro %}
 
-{% macro initial(name, big=false) %}<span class="initial t{{ tone(name) }}{% if big %} big{% endif %}" aria-hidden="true">{{ name[0] | upper }}</span>{% endmacro %}
+{# A company's logo, or a coloured tile with its first letter. The name always stands next to it. #}
+{% macro face(name, picture, big=false) -%}
+{% if picture %}<img class="initial{% if big %} big{% endif %}" src="{{ picture }}" alt="" width="96" height="96" loading="lazy" decoding="async">
+{%- else %}<span class="initial t{{ tone(name) }}{% if big %} big{% endif %}" aria-hidden="true">{{ name[0] | upper }}</span>{% endif %}
+{%- endmacro %}
+{% macro initial(name, big=false) %}{{ face(name, logo(name), big) }}{% endmacro %}
+
+{# The two lists of companies. #}
+{% macro sections(here) %}
+<nav class="tabs-row two-lists" aria-label="Which companies">
+  <a href="/companies"{% if here == "hiring" %} aria-current="page"{% endif %}>Hiring now</a>
+  <a href="/company-list"{% if here == "list" %} aria-current="page"{% endif %}>All over the world</a>
+</nav>
+{% endmacro %}
 
 {# "Save" on a card. Without the script it is a normal form. #}
 {% macro keep(o) %}
@@ -99,14 +112,17 @@
 {% macro opening(m, today, new=false, facts="") %}
 {% set o = m.opening %}
 <li class="opening" data-seen="{{ [o.first_seen, o.posted or o.first_seen] | min }}">
-  <p class="who">{{ initial(o.company) }}<a href="/companies/{{ slugs[o.company] }}">{{ o.company }}</a><span class="when">{% if new %}<span class="new">New</span>{% endif %}{% if o.posted %}{{ ago(o.posted, today) }}{% else %}found {{ ago(o.first_seen, today) }}{% endif %}</span></p>
+  {{ initial(o.company) }}
+  <div class="job">
   <h3><a href="/jobs/{{ o.id }}">{{ o.title }}</a></h3>
-  <p class="where">{{ m.place }}<span>{{ kind_labels[o.kind] }}</span>{% if o.deadline %}<span>Apply by {{ o.deadline.strftime("%d %b") }}</span>{% endif %}</p>
+  <p class="where"><a href="/companies/{{ slugs[o.company] }}">{{ o.company }}</a><span>{{ m.place }}</span><span>{{ kind_labels[o.kind] }}</span>{% if o.deadline %}<span>Apply by {{ o.deadline.strftime("%d %b") }}</span>{% endif %}</p>
   {% if m.have or m.missing %}
   <p class="skills">{% if m.have %}<span class="sr">You have </span>{% for s in m.have[:6] %}<span class="have">{{ s }}</span> {% endfor %}{% endif %}{% set room = [6 - m.have[:6] | length, 2] | max %}{% if m.missing %}<span class="sr">{% if m.have %}It also mentions {% else %}It mentions {% endif %}</span>{% for s in m.missing[:room] %}<span>{{ s }}</span> {% endfor %}{% if m.missing | length > room %}<span class="rest">+{{ m.missing | length - room }}</span>{% endif %}{% endif %}</p>
   {% endif %}
+  </div>
   <div class="last">
     {% if facts %}<p class="asks">{{ facts }}</p>{% else %}{{ checks(m.checks) }}{% endif %}
+    <p class="when">{% if new %}<span class="new">New</span>{% endif %}{% if o.posted %}{{ ago(o.posted, today) }}{% else %}found {{ ago(o.first_seen, today) }}{% endif %}</p>
     {{ keep(o) }}
   </div>
 </li>
@@ -123,8 +139,7 @@
 {# One company. "one" says how many of its openings suit the visitor. #}
 {% macro company(c, one=none, personal=false) %}
 <li class="company">
-  <p class="who">{{ initial(c.name) }}<span class="field-name">{{ c.field }}</span></p>
-  <h3><a href="/companies/{{ c.slug }}">{{ c.name }}</a></h3>
+  <div class="who">{{ initial(c.name) }}<div><h3><a href="/companies/{{ c.slug }}">{{ c.name }}</a></h3><p class="field-name">{{ c.field }}</p></div></div>
   {% if c.about %}<p class="about">{{ c.about }}</p>{% endif %}
   <p class="where">{% if c.openings %}{{ names(c.cities, 2) if c.cities else ("Remote" if c.remote else "India") }}{% endif %}</p>
   <ul class="checks">

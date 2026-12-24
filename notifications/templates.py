@@ -21,10 +21,10 @@ from database.repository import StoredJob
 from filters.job_filter import Verdict
 from utils.clock import IST
 
-SUBJECT_PREFIX = "[Fresher Jobs]"
+SUBJECT_PREFIX = "[Job Hunter]"
 MAX_SUBJECT_CHARS = 150
 MAX_SUMMARY_CHARS = 400
-FOOTER = ("Sent by fresher-job-hunter, your personal job-alert tool. It never applies "
+FOOTER = ("Sent by Job Hunter, your personal job-alert tool. It never applies "
           "for you: always check the details on the company's own page before applying.")
 
 
@@ -196,7 +196,7 @@ def render_digest(
 
 def render_test(now: datetime) -> RenderedEmail:
     """A tiny email that proves the Gmail settings work."""
-    text = (f"Your fresher-job-hunter email settings work.\nSent at {ist(now)}.\n\n"
+    text = (f"Your Job Hunter email settings work.\nSent at {ist(now)}.\n\n"
             "You will get job alerts at this address.")
     return RenderedEmail(_subject("Test email - settings work"), f"{text}\n\n{FOOTER}",
                          _page("Email settings work", f"<p>{esc(text)}</p>".replace("\n", "<br>")))

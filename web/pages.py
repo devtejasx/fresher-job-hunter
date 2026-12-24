@@ -31,11 +31,12 @@ from accounts.profile import FullProfile, read_profile
 from accounts.users import SESSION_DAYS, User, find_session
 from matching.matcher import KIND_LABELS
 from utils.clock import ago, today_in_india
+from web.logos import logo
 from web.site import SiteStore
 
 logger = logging.getLogger(__name__)
 
-SITE_NAME = "Fresher Job Hunter"
+SITE_NAME = "Job Hunter"
 SOURCE_CODE = "https://github.com/devtejasx/fresher-job-hunter"
 # Vercel tells us our own address; WhatsApp and LinkedIn need it for a preview.
 SITE_URL = f"https://{host}" if (host := os.getenv("VERCEL_PROJECT_PRODUCTION_URL")) else ""
@@ -82,7 +83,7 @@ def tone(company: str) -> int:
     return hashlib.sha256(company.encode()).digest()[0] % TONES
 
 
-templates.env.globals.update(site_name=SITE_NAME, site_url=SITE_URL, source_code=SOURCE_CODE, tone=tone, ago=ago,
+templates.env.globals.update(site_name=SITE_NAME, site_url=SITE_URL, source_code=SOURCE_CODE, tone=tone, logo=logo, ago=ago,
                              kind_labels=KIND_LABELS, version=ASSET_VERSION)
 
 

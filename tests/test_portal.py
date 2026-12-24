@@ -641,4 +641,5 @@ def test_addresses_of_forms_lead_to_their_page(site):
 
 def test_search_engines_stay_out_of_personal_pages(site):
     text = site.get("/robots.txt").text
+    assert "Disallow: /company-list?" in text
     assert "Disallow: /profile" in text and "Disallow: /companies?" in text and "Disallow: /companies\n" not in text

@@ -39,7 +39,7 @@ Look at the list: `.env`, `data\jobs.db` and `logs\app.log` must **not** be in i
 this too). `web/data/openings.json` **must** be in it. Then:
 
 ```powershell
-git commit -m "Fresher Job Hunter"
+git commit -m "Job Hunter"
 gh repo create fresher-job-hunter --public --source . --push
 ```
 
@@ -105,6 +105,8 @@ page says "checked today" above the newest openings. From now on this happens ev
   computer they are in `data\accounts.db`; delete that file to start again with none.
 * **Changing the site later:** run `git pull` first, because GitHub adds a commit every day. If you
   also refreshed on your computer, drop that copy first: `git checkout web/data/openings.json`.
+* **The company list** does not change by itself. Build it again once or twice a year: `python main.py world --fresh`,
+  then commit `web/data/world.sqlite` (20 MB).
 * A refresh that can read fewer than half of the boards keeps yesterday's list and shows as failed
   on the Actions tab.
 
@@ -136,7 +138,7 @@ Gmail does **not** accept your normal password from programs. You need an *App P
    python -m scripts.phase5_send_alerts --test-email
    ```
 
-   You should get an email titled `[Fresher Jobs] Test email - settings work`.
+   You should get an email titled `[Job Hunter] Test email - settings work`.
    Check the Spam folder the first time and mark it "Not spam".
 
 To preview any email **without sending**, add `--dry-run`. The email is saved to

@@ -53,7 +53,7 @@ def build_message(rendered: RenderedEmail, settings: EmailSettings, now: datetim
     """Wrap a rendered email in proper headers, with text and HTML versions."""
     message = EmailMessage()
     message["Subject"] = rendered.subject
-    message["From"] = f"Fresher Job Hunter <{settings.sender}>"
+    message["From"] = f"Job Hunter <{settings.sender}>"
     message["To"] = settings.recipient
     message["Date"] = format_datetime(now)
     # Use the sender's domain so the ID does not reveal this computer's name.

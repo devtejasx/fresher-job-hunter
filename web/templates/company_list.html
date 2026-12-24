@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% import "icons.html" as icons %}
+{% macro title() %}
+{%- if overview %}Companies all over the world
+{%- elif field and group.fields | length > 1 %}{{ field.name }}
+{%- elif group %}{{ group.name }}
+{%- else %}Companies{% endif %}
+{%- if country %} in {{ countries[country][0] }}{% endif %}
+{% endmacro %}
+{% block title %}{{ title() | trim }} - {{ site_name }}{% endblock %}
+{% block shared_title %}{{ "{:,}".format(everything) }} companies, sorted by what they do{% endblock %}
+{% block source %}The company list comes from Wikidata and Wikipedia, collected on {{ collected.strftime("%d %B %Y") }}, with additions of our own. {% endblock %}
+
+{% macro number_of(count) %}{{ "{:,}".format(count) }} compan{{ "y" if count == 1 else "ies" }}{% endmacro %}
+
+{% set most_fields = tiles | selectattr("group.key", "in", main_groups) | map(attribute="fields") | map("length") | max %}
+{% block main %}
+{% set most_fields = most_fields %}
+<main id="main" tabindex="-1" data-state="company-list">
+  <section class="summary short" id="summary">
+    <h1>{{ title() | trim }}</h1>
+    <p class="lead">{% if overview %}{{ "{:,}".format(everything) }} companies in {{ countries | length }} countries and territories, sorted by what they do.{% elif group %}{{ group.about }}{% else %}Every company we know, sorted by what it does.{% endif %}</p>
+    <form id="search" class="search" method="get" action="/company-list" role="search" data-live>
+      <label class="sr" for="q">Search the company list</label>
+      {{ icons.search() }}<input id="q" name="q" type="search" value="{{ text }}" maxlength="80" placeholder="Name, city or what they do" autocomplete="off" enterkeyhint="search">
+      <label class="sr" for="field">Field</label>
+      <select id="field" name="field">
+        <option value="">Every field</option>
+        {% for g in groups %}
+        {% if g.fields | length == 1 %}<option value="{{ g.key }}"{% if group == g %} selected{% endif %}>{{ g.name }}</option>
+        {% else %}<optgroup label="{{ g.name }}"><option value="{{ g.key }}"{% if chosen == g.key %} selected{% endif %}>All of {{ g.name }}</option>{% for f in g.fields %}<option value="{{ f.key }}"{% if chosen == f.key %} selected{% endif %}>{{ f.name }}</option>{% endfor %}</optgroup>{% endif %}
+        {% endfor %}
+      </select>
+      <label class="sr" for="country">Country</label>
+      <select id="country" name="country"><option value="">Every country</option>{% for code, (name, count) in countries.items() | sort(attribute="1.0") %}<option value="{{ code }}"{% if code == country %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      {% if hiring_only %}<input type="hidden" name="show" value="hiring">{% endif %}
+      {% if by_name %}<input type="hidden" name="sort" value="name">{% endif %}
+      <button class="main">Search</button>
+    </form>
+  </section>
+
+  {% if overview %}
+  <div class="plain-layout" id="results">
+    {{ parts.sections("list") }}
+    <ul class="fields-main">
+      {% for t in tiles if t.group.key in main_groups %}
+      <li class="field-tile {{ t.group.key }}">
+        <span class="badge">{{ icons.group(t.group.key) }}</span>
+        <h2><a href="/company-list?field={{ t.group.key }}">{{ t.group.name }}</a></h2>
+        <p>{{ t.group.about }}</p>
+        <p class="amount"><b>{{ "{:,}".format(t.count) }}</b> companies</p>
+        <p class="faces">{% for c in t.known[:8] %}{{ parts.face(c.name, world_logo(c.site, c.slug)) }}{% endfor %}<span class="sr">For example {{ t.known[:4] | map(attribute="name") | join(", ") }}</span></p>
+        <ul class="sub">{% for key, name, count in t.fields %}<li><a href="/company-list?field={{ key }}">{{ name }}</a> <span>{{ "{:,}".format(count) }}</span></li>{% endfor %}</ul>
+        {% set room = most_fields - t.fields | length - 1 %}
+        {% if room > 1 %}<ul class="sub others" aria-label="Some of them">{% for c in t.known[8:8 + room] %}<li class="with-face">{{ parts.face(c.name, world_logo(c.site, c.slug)) }}{{ c.name }}</li>{% endfor %}</ul>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <h2 class="next-title">Every other field</h2>
+    <ul class="fields-more">
+      {% for t in tiles if t.group.key not in main_groups %}
+      <li><a href="/company-list?field={{ t.group.key }}"><span class="badge t{{ loop.index0 % 6 }}">{{ icons.group(t.group.key) }}</span><span><b>{{ t.group.name }}</b><small>{{ "{:,}".format(t.count) }}{% if t.group.key != "not-stated" %}, like {{ t.known[:2] | map(attribute="name") | join(" and ") }}{% endif %}</small></span></a></li>
+      {% endfor %}
+    </ul>
+    <h2 class="next-title">By country</h2>
+    <ul class="chips-list">
+      <li><a class="strong" href="/company-list?country={{ home }}">{{ countries[home][0] }} <b>{{ "{:,}".format(countries[home][1]) }}</b></a></li>
+      {% for code, (name, count) in some_countries if code != home %}<li><a href="/company-list?country={{ code }}">{{ name }} <b>{{ "{:,}".format(count) }}</b></a></li>{% endfor %}
+    </ul>
+    <p class="hidden-note">Nobody has a list of every company on earth: there are hundreds of millions, most of them tiny. This one holds the companies that Wikidata, the open database behind Wikipedia, knows with a website of their own, plus the ones we added for India. Fields are sorted by a program, so a few are in the wrong place.</p>
+  </div>
+
+  {% else %}
+  <div class="plain-layout" id="results">
+    <p class="crumbs"><a href="/company-list">Company list</a>{% if group and field and group.fields | length > 1 %} <span aria-hidden="true">/</span> <a href="{{ link(field=group.key, page="") }}">{{ group.name }}</a>{% endif %}</p>
+    {% if group and group.fields | length > 1 %}
+    <nav class="chips-list picks" aria-label="Fields in {{ group.name }}">
+      <a href="{{ link(field=group.key, page="") }}"{% if not field %} aria-current="page"{% endif %}>All <b>{{ "{:,}".format(group_count) }}</b></a>
+      {% for f in group.fields if field_counts[f.key] %}<a href="{{ link(field=f.key, page="") }}"{% if field == f %} aria-current="page"{% endif %}>{{ f.name }} <b>{{ "{:,}".format(field_counts[f.key]) }}</b></a>{% endfor %}
+    </nav>
+    {% endif %}
+    <div class="bar">
+      <nav class="tabs-row" aria-label="Where">
+        <a href="{{ link(country="", show="", page="") }}"{% if not country and not hiring_only %} aria-current="page"{% endif %}>Worldwide</a>
+        <a href="{{ link(country=home, show="", page="") }}"{% if country == home and not hiring_only %} aria-current="page"{% endif %}>{{ countries[home][0] }}</a>
+        <a href="{{ link(show="hiring", country="", page="") }}"{% if hiring_only %} aria-current="page"{% endif %}>Hiring here</a>
+      </nav>
+      <p class="how-many">{{ number_of(total) }}{% if text %} for “{{ text }}”{% endif %}</p>
+      <nav class="tabs-row sort" aria-label="Order">
+        <a href="{{ link(sort="", page="") }}"{% if not by_name %} aria-current="page"{% endif %}>Best known first</a>
+        <a href="{{ link(sort="name", page="") }}"{% if by_name %} aria-current="page"{% endif %}>A to Z</a>
+      </nav>
+    </div>
+    {% if companies %}
+    <ol class="firms">
+      {% for c in companies %}
+      {% set jobs = openings.get(c.slug, 0) if c.slug else 0 %}
+      <li class="firm">
+        {{ parts.face(c.name, world_logo(c.site, c.slug)) }}
+        <div>
+          <h3>{{ c.name }}</h3>
+          {% if c.about %}<p class="about">{{ c.about }}</p>{% endif %}
+          <p class="where">{% if not field and c.field != other %}<span>{{ fields[c.field].name }}</span>{% endif %}{% if c.city or c.country %}<span>{{ [c.city, countries[c.country][0] if c.country else ""] | select | unique | join(", ") }}</span>{% endif %}{% if people(c.staff) %}<span>{{ people(c.staff) }}</span>{% endif %}{% if c.founded %}<span>since {{ c.founded }}</span>{% endif %}</p>
+        </div>
+        <p class="ways">
+          {% if jobs %}<a class="have-jobs" href="/companies/{{ c.slug }}">{{ jobs }} opening{{ "" if jobs == 1 else "s" }} here</a>
+          {% else %}<a href="{{ job_search(c) }}" target="_blank" rel="noopener noreferrer nofollow">Find jobs<span class="sr"> at {{ c.name }} with a web search (opens in a new tab)</span></a>{% endif %}
+          {% if c.site %}<a href="{{ c.site }}" target="_blank" rel="noopener noreferrer nofollow">Website<span class="sr"> of {{ c.name }} (opens in a new tab)</span></a>{% endif %}
+        </p>
+      </li>
+      {% endfor %}
+    </ol>
+    {{ parts.turning(number, last, link) }}
+    <p class="hidden-note">Names, places and websites come from Wikidata and can be out of date. Before you type anything personal on a website, check that it really is the company's.</p>
+    {% else %}
+    <div class="empty">
+      <h2>No company found</h2>
+      <p>Try a shorter name, or look in every field and country.</p>
+      <p><a class="quiet" href="/company-list{% if text %}?q={{ text | urlencode }}{% endif %}">Look everywhere</a></p>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -331,7 +331,7 @@ def my_data(me: Visitor = Depends(member)) -> Response:
     with database().open() as db:
         data = lists.everything_about(db, me.user.id)
     return Response(json.dumps(data, indent=2, ensure_ascii=False), media_type="application/json", headers={
-        "Content-Disposition": 'attachment; filename="my-fresher-job-hunter-data.json"',
+        "Content-Disposition": 'attachment; filename="my-job-hunter-data.json"',
         "Cache-Control": "no-store"})
 
 

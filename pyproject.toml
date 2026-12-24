@@ -2,8 +2,8 @@
 # WEBSITE needs (requirements.txt lists everything, including the job readers).
 # tests/test_deploy.py checks that both files ask for the same versions.
 [project]
-name = "fresher-job-hunter"
-version = "0.5.0"
+name = "job-hunter"
+version = "0.6.0"
 description = "Shows Indian freshers the software openings and companies they can apply to"
 requires-python = ">=3.12"
 dependencies = [

@@ -9,6 +9,8 @@ an access log.
 from __future__ import annotations
 
 import asyncio
+from collections import Counter
+from dataclasses import dataclass
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
@@ -19,18 +21,23 @@ from matching.profile import Profile
 from openings.companies import Company
 from openings.places import CITIES
 from openings.roles import ROLES
+from openings.search import Search, search
 from openings.skills import load_skills
 from utils.clock import IST, ago, today_in_india
 from web import pages
 from web.form import MORE, FormValues, as_pairs, chips, read_form
+from web.logos import logo, world_logo
 from web.pages import Posted, Visitor, current_visitor, posted, read_bytes, render
 from web.resume import MAX_RESUME_BYTES, RESUME_SECONDS, TOO_LARGE, ResumeError, text_from_pdf
 from web.site import SiteData
+from web.world_pages import MAIN_GROUPS, tiles, world
 
 router = APIRouter()
 
 NEWEST_SHOWN = 9
-COMPANIES_SHOWN = 24
+COMPANIES_SHOWN = 21
+ROLES_SHOWN = 12
+CITIES_SHOWN = 9
 EXAMPLES = (
     "Final year, Java and SQL, Bengaluru",
     "2026 graduate, React and Node.js, remote",
@@ -51,8 +58,32 @@ def _well_mixed(companies: tuple[Company, ...]) -> list[Company]:
     for company in companies:
         if company.openings and company.field:
             fields.setdefault(company.field, []).append(company)
+    for group in fields.values():
+        group.sort(key=lambda company: logo(company.name) is None)      # real logos first
     mixed = [group[at] for at in range(3) for group in fields.values() if at < len(group)]
     return mixed[:COMPANIES_SHOWN]
+
+
+@dataclass(frozen=True)
+class Browse:
+    """The numbers under "Or just look around"."""
+
+    roles: list[tuple[str, str, int]]          # key, name, openings
+    cities: list[tuple[str, int]]
+    freshers: int
+    internships: int
+    remote: int
+
+
+def browse_numbers(site: SiteData) -> Browse:
+    openings = site.snapshot.openings
+    roles, cities = Counter(job.role for job in openings), Counter(city for job in openings for city in job.cities)
+    return Browse(
+        roles=[(key, ROLES[key], count) for key, count in roles.most_common(ROLES_SHOWN)],
+        cities=cities.most_common(CITIES_SHOWN),
+        # The same rules as on the openings page, so the numbers agree.
+        freshers=len(search(site.entries, Search(years="0"), today_in_india())),
+        internships=sum(job.kind == "internship" for job in openings), remote=sum(job.remote for job in openings))
 
 
 def quick_page(request: Request, form: FormValues, result: MatchResult | None,
@@ -86,6 +117,9 @@ def quick_page(request: Request, form: FormValues, result: MatchResult | None,
         form=form, result=result, chips=chips(form.profile) if form.profile else [], examples=EXAMPLES,
         max_resume_bytes=MAX_RESUME_BYTES, resume_too_large=TOO_LARGE, newest=newest, so_far=so_far, more=MORE,
         some_companies=_well_mixed(site.companies) if result is None else [], slugs=site.slugs,
+        browse=browse_numbers(site) if result is None and site.snapshot.openings else None,
+        world_tiles=[tile for tile in tiles() if tile.group.key in MAIN_GROUPS] if result is None else [],
+        world_total=world.total, world_logo=world_logo,
         matching_companies=len(result.by_company()) if result else 0)
 
 

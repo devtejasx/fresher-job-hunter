@@ -2,3 +2,4 @@
 -r requirements.txt
 pytest==9.2.0
 httpx2==2.18.2     # lets the tests send requests to the website
+Pillow==12.3.0     # makes the small logo pictures (scripts/fetch_logos.py)

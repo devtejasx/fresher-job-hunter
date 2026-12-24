@@ -1,4 +1,4 @@
-# Fresher Job Hunter
+# Job Hunter
 
 **A website that answers one question: "Which software openings am I eligible for?"**
 
@@ -11,7 +11,9 @@ site compares it with what about 280 companies ask for, and shows **how many com
 opening for you**, which ones, and why. It is a job portal for software freshers in India:
 
 * **Your companies**: one circle per company that is hiring. Filled means you can apply today.
-* **Company database**: what each company does, where it is, what it asks for and every opening.
+* **Hiring now**: what each of these companies does, where it is, what it asks for and every opening.
+* **Company list**: 122,000 companies in 212 countries and territories, sorted into finance,
+  service-based IT, product-based IT and 17 other groups.
 * **Search**: all openings, by role, skill, company, city, experience and date.
 * **My jobs**: save openings, mark where you applied, keep notes, follow companies.
 * **Ready to paste**: marks, links and phone number, one tap to copy into a company's form.
@@ -39,6 +41,7 @@ cd C:\PROJECT\asd\fresher-job-hunter
 .\.venv\Scripts\Activate.ps1
 python main.py web              # then open http://127.0.0.1:8000
 python main.py openings         # refresh the list of openings (~3 minutes, free)
+python main.py world            # build the company list again (once or twice a year, free)
 ```
 
 First time on a new computer:
@@ -115,7 +118,23 @@ each company does, in one plain line, and its field) and `openings.json` (what i
 today). `openings/search.py` is the search box: it knows that "reactjs" is React, "bangalore" is
 Bengaluru, and that a developer, an engineer and an SDE are the same job.
 
-### 5. Accounts (`accounts/`)
+### 5. The company list (`world/`)
+
+![The company list](docs/company-list.png)
+
+| File | What it does |
+|---|---|
+| `sources.py` | asks Wikidata, the free database behind Wikipedia, which companies have a website and an article |
+| `fields.py` | decides what each one does: its type, industry, description, products and name all vote |
+| `build.py` | corrects and completes it with `config/company_list.toml`, and writes `web/data/world.sqlite` |
+| `store.py` | the searches the website does in that file |
+
+There is no complete list of every company on earth; this one has the companies Wikidata knows, plus
+about 150 Indian ones added by hand. Is a company in the wrong field or missing? Change
+`config/company_list.toml` and run `python main.py world` (2 to 4 minutes, no internet needed within a month
+of the last time). `python -m scripts.fetch_logos --world` fetches the logos of the best known ones.
+
+### 6. Accounts (`accounts/`)
 
 | File | What it does |
 |---|---|
@@ -133,7 +152,7 @@ On your computer everything is in `data/accounts.db` (git-ignored). Six tables: 
 The site sends no email. So instead of a "forgot password" email, everyone gets a **recovery code**
 once, when they sign up. It works one time and is then replaced by a new one.
 
-### 6. Show (`web/`)
+### 7. Show (`web/`)
 
 FastAPI and Jinja2 templates. Every page works without JavaScript; the scripts add live filters,
 saving without leaving the page, copy buttons and the resume upload.
@@ -145,7 +164,8 @@ saving without leaving the page, copy buttons and the resume upload.
 | `quick.py`, `form.py` | the quick check without an account |
 | `account.py` | sign up, log in, log out, forgotten password, settings |
 | `profile_pages.py`, `profile_form.py` | the profile, step by step |
-| `browse.py` | search, openings, companies, My jobs |
+| `browse.py` | search, openings, hiring companies, My jobs |
+| `world_pages.py`, `logos.py` | the company list, and which companies have a logo |
 | `pages.py` | what all pages share: who is visiting, forms, messages |
 | `templates/`, `static/` | the pages, styles, scripts, font and drawings |
 

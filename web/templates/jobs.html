@@ -71,7 +71,7 @@
         </nav>
       </div>
       {% if cards %}
-      <ol class="openings">{% for m in cards %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
+      <ol class="openings rows">{% for m in cards %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
       {{ parts.turning(number, last, link) }}
       {% else %}
       <div class="empty">

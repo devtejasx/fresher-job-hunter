@@ -20,6 +20,7 @@ from config.settings import PROJECT_ROOT, ConfigError
 from openings.models import Opening, Snapshot
 
 FACTS_FILE: Path = PROJECT_ROOT / "config" / "company_facts.toml"
+SITES_FILE: Path = PROJECT_ROOT / "config" / "company_sites.toml"
 JUNIOR_YEARS = 1              # "for freshers": asks for less than this
 TOP_SKILLS = 10
 
@@ -36,6 +37,7 @@ class Company:
     name: str
     field: str                       # "Cybersecurity", or "" if we have no line about it
     about: str
+    site: str                        # "stripe.com", or "" when we do not know it
     page: str                        # its own list of openings
     openings: tuple[Opening, ...]    # newest first
     cities: tuple[str, ...]          # busiest first
@@ -60,6 +62,15 @@ def load_facts(path: Path = FACTS_FILE) -> dict[str, tuple[str, str]]:
     except tomllib.TOMLDecodeError as exc:
         raise ConfigError(f"{path.name} is not valid TOML: {exc}") from None
     return {name: (field, about) for field, companies in fields.items() for name, about in companies.items()}
+
+
+@lru_cache(maxsize=2)
+def load_sites(path: Path = SITES_FILE) -> dict[str, str]:
+    """Company name -> its website."""
+    try:
+        return dict(tomllib.loads(path.read_text(encoding="utf-8"))["sites"])
+    except (FileNotFoundError, KeyError, tomllib.TOMLDecodeError) as exc:
+        raise ConfigError(f"{path.name} is missing or damaged: {exc}") from None
 
 
 def slug_of(name: str) -> str:
@@ -96,7 +107,7 @@ def build_companies(snapshot: Snapshot) -> tuple[Company, ...]:
             slug += "-2"
         used.add(slug)
         companies.append(Company(
-            slug=slug, name=name, field=field, about=about, page=pages.get(name, ""), openings=tuple(found),
+            slug=slug, name=name, field=field, about=about, site=load_sites().get(name, ""), page=pages.get(name, ""), openings=tuple(found),
             cities=tuple(city for city, _ in cities.most_common()),
             remote=any(job.remote for job in found),
             skills=tuple(skill for skill, _ in skills.most_common(TOP_SKILLS)),

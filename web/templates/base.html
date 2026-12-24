@@ -31,7 +31,8 @@
   <a class="name" href="/"><img src="/static/icon.svg" alt="" width="30" height="30">{{ site_name }}</a>
   <nav class="sections" aria-label="Main">
     <a href="/jobs"{{ here("/jobs") }}>Openings</a>
-    <a href="/companies"{{ here("/companies") }}>Companies</a>
+    <a href="/companies"{{ here("/companies") }}>Hiring now</a>
+    <a href="/company-list"{{ here("/company-list") }}>Company list</a>
     {% if visitor %}<a href="/my-jobs"{{ here("/my-jobs") }}>My jobs</a>{% endif %}
   </nav>
   <div class="account">
@@ -57,16 +58,19 @@
 {% if accounts_down %}<p class="toast bad" role="status">We cannot reach your account right now. Openings and companies still work.</p>{% endif %}
 {% block main %}{% endblock %}
 <footer>
-  <nav aria-label="More">
-    <a href="/jobs">Openings</a><a href="/companies">Companies</a><a href="/privacy">Privacy</a><a href="{{ source_code }}" rel="noopener noreferrer">Source code</a>
-  </nav>
+  <div class="foot-links">
+    <p class="name"><img src="/static/icon.svg" alt="" width="30" height="30">{{ site_name }}</p>
+    <nav aria-label="Openings"><b>Openings</b><a href="/jobs?years=0">For freshers</a><a href="/jobs?type=internship">Internships</a><a href="/jobs?city=remote">Remote</a><a href="/jobs">All openings</a></nav>
+    <nav aria-label="Companies"><b>Companies</b><a href="/companies">Hiring now</a><a href="/company-list?field=finance">Finance</a><a href="/company-list?field=it-service">Service-based IT</a><a href="/company-list?field=it-product">Product-based IT</a><a href="/company-list">Whole list</a></nav>
+    <nav aria-label="About this site"><b>This site</b><a href="/">{{ "My page" if visitor else "Quick check" }}</a>{% if visitor %}<a href="/profile">Profile</a><a href="/settings">Settings</a>{% elif accounts_on %}<a href="/signup">Create profile</a><a href="/login">Log in</a>{% endif %}<a href="/privacy">Privacy</a><a href="{{ source_code }}" rel="noopener noreferrer">Source code</a></nav>
+  </div>
   <p>{% block source %}{% endblock %}Requirements are picked out of each posting automatically and can be wrong, so the company's own page always decides.</p>
-  <p>{{ site_name }} links to the company's page. It never applies for you and is not connected to these companies.</p>
+  <p>{{ site_name }} links to the company's page. It never applies for you and is not connected to these companies. Names and logos belong to them.</p>
 </footer>
 <nav class="tabs" aria-label="Main">
   <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>{{ icons.home() }}Home</a>
   <a href="/jobs"{{ here("/jobs") }}>{{ icons.briefcase() }}Openings</a>
-  <a href="/companies"{{ here("/companies") }}>{{ icons.building() }}Companies</a>
+  <a href="/companies"{% if path.startswith(("/companies", "/company-list")) %} aria-current="page"{% endif %}>{{ icons.building() }}Companies</a>
   {% if visitor %}
   <a href="/my-jobs"{{ here("/my-jobs") }}>{{ icons.bookmark() }}My jobs</a>
   <a href="/profile"{{ here("/profile") }}>{{ icons.person() }}Profile</a>

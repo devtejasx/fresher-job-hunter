@@ -35,3 +35,7 @@ data/*.json
 
 # --- Vercel project link (made by the Vercel command line) ---
 .vercel
+
+# --- Answers of Wikidata and Wikipedia (python main.py world) ---
+data/world/
+web/data/*.new

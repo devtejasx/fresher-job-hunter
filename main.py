@@ -1,9 +1,11 @@
-"""Fresher Job Hunter: the one command you run day to day.
+"""Job Hunter: the one command you run day to day.
 
 The website:
 
     python main.py openings    refresh the list of openings (free, no credits)
     python main.py web         open the website on this computer
+    python main.py world       build the list of companies all over the world again
+                               (once or twice a year; --fresh asks Wikidata again)
 
 Your own email alerts:
 
@@ -72,6 +74,8 @@ def build_parser() -> argparse.ArgumentParser:
     digest.add_argument("--force", action="store_true", help="send even if one went out today")
     commands.add_parser("status", help="show what is stored")
     commands.add_parser("openings", help="refresh the website's openings (0 credits)")
+    world = commands.add_parser("world", help="build the website's list of companies all over the world")
+    world.add_argument("--fresh", action="store_true", help="ask Wikidata and Wikipedia again (12 minutes)")
     web = commands.add_parser("web", help="run the website on this computer")
     web.add_argument("--port", type=int, default=8000, help="default 8000")
     return parser
@@ -107,6 +111,27 @@ def show_status() -> bool:
                   f"{row['source']:4}  {row['status']:7}  new jobs {row['new_jobs']}, "
                   f"credits {row['credits_used']}"
                   + (f"  ({row['error']})" if row["error"] else ""))
+    return True
+
+
+def build_world(fresh: bool) -> bool:
+    """Write web/data/world.sqlite, the "Company list" of the website."""
+    from world import build, sources  # only this command needs them
+
+    logger.info("Building the company list. The first time takes about 12 minutes, because "
+                "Wikipedia wants us to go slowly.")
+    try:
+        found = sources.collect(ask_again=fresh)
+        countries = sources.country_names(ask_again=fresh)
+    except sources.SourceError as exc:
+        logger.error("%s. The list on the website stays as it is.", exc)
+        return False
+    try:
+        build.write(build.build(found), countries)
+    except build.FileInUse as exc:
+        logger.error("%s.", exc)
+        return False
+    logger.info("Saved in %s", build.WORLD_FILE)
     return True
 
 
@@ -152,6 +177,8 @@ def main(argv: list[str] | None = None) -> int:
             ok = show_status()
         elif args.command == "openings":
             ok = task_openings()
+        elif args.command == "world":
+            ok = build_world(args.fresh)
         elif args.command == "web":
             ok = run_website(args.port)
         else:  # schedule

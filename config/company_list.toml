@@ -1,0 +1,361 @@
+# The hand-made part of the "Company list" (companies all over the world).
+#
+# Nearly all of the list comes from Wikidata: python main.py world
+# This file adds what is missing there and corrects what is sorted wrongly.
+# After changing it, run the command again. tests/test_world.py checks this file.
+
+# ---------------------------------------------------------------- not companies
+# Products, websites and offices that Wikidata files as a business.
+[drop]
+names = [
+    "Google Play", "App Store", "Gmail", "Threads", "Google Workspace", "Google Search", "Google AI", "Amazon Prime",
+    "GNU Project", "Integrated Taxonomic Information System", "Fugaku", "Dutch Charts", "EuroMillions",
+    "Head & Shoulders", "Tabasco sauce", "Paris Police Prefecture", "Presidential Executive Office",
+    "Democratic National Committee", "Greater London Authority", "Arab Maghreb Union", "Monticello",
+    "International Geographical Union", "European Science Foundation", "Road Traffic Safety Directorate",
+    "High Council for the Evaluation of Research and Higher Education", "France Université Numérique",
+    "National Forests Office", "Washington DC Open", "Tokyo International Forum", "Frankfurt Book Fair",
+    "Internet and Mobile Association of India", "Shri Ram Janmbhoomi Teerth Kshetra", "Friends of Snakes Society",
+    "Students' Educational and Cultural Movement of Ladakh", "Kerala People's Arts Club", "Hubli Sandbox",
+    "United Basketball Alliance of India", "Mussoorie Dehradun Development Authority", "Bhagidari System",
+    "Narmada Valley Development Authority", "Development Dialogue", "RuPay", "Amazon.in", "Movistar Arena",
+    "DragonFly BSD", "CATIA", "Google Arts & Culture", "YouTube Premium", "Semantic Scholar", "Alumniportal Deutschland", "Lemmy",
+    "Tokyo Game Show", "Scooba", "Google Sites", "Google Cloud Platform", "Oracle Cloud Platform", "Google Registry",
+    "Agence nationale de la sécurité des systèmes d'information", "Information Security Forum",
+    "Centre for Strategic Communication and Information Security", "Agence bibliographique de l'enseignement supérieur",
+    "National Computer Center for Higher Education", "Instrument in Support of Trade Exchanges",
+    "Wiki-PR Wikipedia editing scandal", "General Directorate for Internal Security", "IFFHS", "Official Finnish Charts",
+    "St. Petersburg International Economic Forum", "French National Public Health Agency", "Death Grips", "Piz Daint",
+    "Sky & Telescope", "American Journal of Science", "Bitcoin", "COVAX", "EOS.IO", "InfraCERT", "Capgemini Consulting", "ICapital",
+]
+
+# -------------------------------------------------------------- companies after all
+# The rules would throw these out, because Wikidata calls them a website, a
+# non-profit or an association.
+[keep]
+names = [
+    "PayPal", "OpenAI", "Associated Press", "Visa Inc.", "Mastercard", "American Express", "Discover Financial",
+    "LinkedIn", "GitHub", "Reddit", "Mozilla Corporation",
+]
+
+# ---------------------------------------------------------------- no link
+# Old addresses that somebody else has taken over: betting sites, parked domains.
+# The company stays on the list, without a "Website" button.
+[no_link]
+sites = [
+    "ariseindialtd.com", "flyeasyindia.com", "yuplaygod.com", "mimsindia.com", "mebelkart.com", "hyderabadhouse.com",
+    "airodisha.com", "creosense.com", "landmarkonthenet.com", "midhani.com", "ruchisoya.com",
+]
+
+# ------------------------------------------------------------- the right field
+# Where people would look for them.
+[move]
+it-services = [
+    "Accenture", "Capgemini", "Cognizant", "IBM", "IBM India", "HCLTech", "Tech Mahindra", "NTT Data", "NTT DATA Spain",
+    "DXC Technology", "Unisys", "Kyndryl", "Fujitsu", "CACI", "Booz Allen Hamilton", "Leidos", "GlobalLogic", "Nagarro",
+    "Thoughtworks", "Publicis Sapient", "Virtusa", "UST", "Synechron Inc", "Luxoft", "SoftServe", "Ciklum",
+    "EPAM Systems", "Slalom Inc", "Perficient", "BearingPoint", "Ness Digital Engineering", "HTC Global Services",
+    "Cyient", "L&T Technology Services", "Tata Elxsi", "Tata Technologies", "Sasken Technologies", "Mastek", "Birlasoft",
+    "Robosoft Technologies", "Mu Sigma", "Harbinger Knowledge Products", "Mistral Solutions", "Godrej Infotech",
+    "IDBI Intech Ltd", "Melstar Information Technologies", "SoftDEL Systems", "Einfochips", "N-iX", "Auriga", "Pactera",
+    "Compasso UOL", "Tieto", "Globant", "Endava", "Infosys", "Wipro", "Tata Consultancy Services", "Samsung SDS",
+    "Persistent Systems", "Sify", "Eleks", "TMA Solutions", "GrapeCity", "Coherent Solutions", "IBM Consulting",
+    "Infosys Consulting", "Capco", "Capgemini Engineering", "Cambridge Technology Partners", "Protiviti", "Bouvet",
+    "Wavestone", "FDM Group", "Orange Business", "Softeq", "Sibers", "QArea Company", "NEC Software Solutions",
+    "Intetics", "Fluentgrid", "Octaware Technologies", "Pythian Group", "Fractal Analytics", "Collabera",
+    "Appnovation", "ENGIE IT", "Unicus", "Knowit", "Ordina",
+]
+outsourcing = [
+    "Teleperformance", "Genpact", "Concentrix", "Infosys BPM", "Conduent", "EXL Service", "Evalueserve", "WNS Global Services",
+    "R1 RCM", "Firstsource", "Capita", "Webhelp",
+]
+software = [
+    "Microsoft", "Oracle Corporation", "MathWorks", "Cadence Design Systems", "Synopsys", "Here Technologies",
+    "Tally Solutions", "Ramco Systems", "Innovaccer", "Capillary Technologies", "Oracle Financial Services Software",
+    "Rockwell Automation", "Zoho Corporation", "HackerRank", "Netcore", "Rocketium", "Genesys", "Datadog",
+    "Red Hat Czech", "Celonis", "Siemens Digital Industries Software", "Wix.com", "BlackBerry Limited",
+    "Stibo Complete", "Crowdin", "Balabit", "Blue Yonder", "AutoNavi", "Mailchimp", "Klaviyo",
+]
+internet = [
+    "Rumble",    "Google", "Alphabet Inc.", "Meta Platforms", "Tencent", "Snap Inc.", "Glance", "BharatMatrimony", "Yulu",
+    "LinkedIn", "Reddit", "Times Business Solutions Limited", "Fandom", "Drugs.com", "Doctolib", "WebMD",
+]
+online-shops = ["Amazon", "Nykaa", "Cashify", "Freecharge", "MagicBricks"]
+hardware = [
+    "Apple Inc.", "NetApp", "Nutanix", "GoPro", "NEC", "Kyocera", "Lexmark", "Motorola Solutions", "Dahua Technology",
+    "Cray", "NCR Voyix", "Avaya", "Alienware", "Razer Inc.", "KYE Systems", "Phoenix Contact", "Leica Geosystems", "Xolo",
+    "Agilent Technologies", "Barco", "Adaptec", "Tsinghua Tongfang", "Synology", "Alice & Bob", "Fitbit",
+]
+chips = [
+    "Intel", "Infineon Technologies", "Micron Technology", "NXP Semiconductors", "Lam Research", "Applied Materials",
+    "Atheros",
+]
+ai = ["OpenAI", "Hugging Face", "DeepL Translator", "Yellow.ai"]
+security = [
+    "Check Point", "OKTA", "Signicat", "Cellebrite", "Thawte",
+]
+cloud = [
+    "GoDaddy", "Netmagic Solutions", "Ionos",
+]
+games = [
+    "The Pokémon Company", "Dream11", "Nintendo European Research & Development", "EA Sports",
+]
+payments = [
+    "Visa Inc.", "Mastercard", "American Express", "PayPal", "Western Union", "MoneyGram", "Adyen", "Fiserv", "FIS",
+    "Global Payments", "Block, Inc.", "Cred", "Groww", "Zerodha", "Angel One", "Eko Bharat Ventures Private Limited",
+    "Discover Financial",
+]
+banks = [
+    "Indian Bank", "Standard Chartered", "Nordea", "KBC Group", "U.S. Bancorp", "OCBC Bank", "NatWest Group",
+    "Nomura Holdings", "Lloyds Banking Group", "Islamic Development Bank", "Asian Infrastructure Investment Bank",
+    "Royal Bank of Canada", "Caixa Econômica Federal", "Kasikornbank", "Bank of Cyprus", "Bancolombia",
+    "Siam Commercial Bank", "SEB Group", "Landesbank Baden-Württemberg", "Bayerische Landesbank",
+    "Grupo Financiero Banamex", "Barclays Investment Bank",
+]
+investing = [
+    "Fidelity Investments", "Tower Research Capital", "Optiver", "State Street Corporation", "J&F Investimentos",
+]
+consulting = [
+    "KPMG", "Deloitte", "PwC", "Ernst & Young", "Grant Thornton", "BDO Global", "Mercer", "Gartner",
+]
+hiring = ["Quess Corp"]
+telecom = [
+    "Nokia", "Ericsson", "ITI Limited", "Orange Polska", "DirecTV", "AsiaSat",
+]
+machines = [
+    "Bosch", "Bosch Rexroth", "Stihl", "KUKA", "CG Power and Industrial Solutions", "Voltas", "Blue Star",
+    "Parker Hannifin", "Xylem Inc.", "Daikin", "Mikron Group", "Legrand", "Nexans",
+]
+manufacturing = ["3M", "ITC Limited"]
+oil = ["Gazprom", "Halliburton", "Baker Hughes", "TechnipFMC"]
+aircraft = ["Rolls-Royce Holdings", "Arianespace", "Hindustan Aeronautics Limited"]
+power = ["Bharat Heavy Electricals Limited"]
+cars = ["Renault Trucks", "BelAZ", "Freightliner Trucks"]
+car-parts = [
+    "Knorr-Bremse", "Bharat Forge", "Mopar",
+]
+airlines = ["Fraport"]
+fashion = [
+    "Adidas", "Puma", "Reebok", "Umbro", "Le Coq Sportif", "Zara", "Boucheron", "Seiko", "Helly Hansen", "Tiffany & Co.",
+    "Rimowa", "Samsonite", "Breguet", "Citizen Watch", "Tanishq", "Joyalukkas", "Amrapali Jewels",
+]
+home = [
+    "Unilever", "Hindustan Unilever", "Reckitt", "Fender", "The Lego Group", "Eureka Forbes",
+    "Hawkins Cookers", "Singer Corporation", "De' Longhi", "Tomy", "Letraset",
+]
+shops = [
+    "Canadian Tire", "Sun Art Retail Group", "Decathlon", "Intersport", "Cromā", "Best Buy",
+    "Mobile World Investment Corporation",
+]
+property = ["Simon Property Group", "Klépierre", "The Trump Organization", "NoBroker"]
+defence = ["Rostec", "Saab Bofors Dynamics"]
+other-finance = ["Computershare", "Moody's Corporation"]
+chemicals = ["Hoai Chemical"]
+conglomerates = ["Virgin Group", "Samsung", "Sony", "LG", "Grasim Industries", "Reliance Industries"]
+medical = [
+    "Neuralink", "Thermo Fisher Scientific", "Baxter International",
+]
+pharma = ["Genmab", "Himalaya Wellness Company"]
+film = ["IMDb", "Bloomberg L.P.", "Fox Sports"]
+publishing = [
+    "IGN", "Politico", "Cengage Group", "ASCII Media Works", "Polygon",
+]
+travel = ["RedBus", "Thomas Cook India"]
+drinks = ["Lipton"]
+farming = ["Mahyco", "Bayer CropScience Limited"]
+learning = ["Aptech", "FIITJEE", "EduPristine", "Tata Interactive Systems"]
+
+# ------------------------------------------------------------- missing companies
+# "Name" = "website | city | what it does"        a city in India
+# "Name" = "website | US: New York | ..."         a city somewhere else
+[add.it-services]
+"Hexaware Technologies" = "hexaware.com | Navi Mumbai | IT services and automation for large companies"
+"Happiest Minds Technologies" = "happiestminds.com | Bengaluru | Digital, cloud and security projects for other companies"
+"Coforge" = "coforge.com | Noida | IT services for banks, insurers and travel companies"
+"Saksoft" = "saksoft.com | Chennai | IT services and digital projects"
+"Aspire Systems" = "aspiresys.com | Chennai | Software engineering for other companies"
+"Xoriant" = "xoriant.com | US: Sunnyvale | Software engineering for technology companies"
+"InfoBeans" = "infobeans.ai | Indore | Custom software for large companies"
+"Nitor Infotech" = "nitorinfotech.com | Pune | Builds software products for other companies"
+"Tavant" = "tavant.com | US: Santa Clara | Software and AI projects for lenders, farming and media"
+"Altimetrik" = "altimetrik.com | US: Southfield | Digital engineering for large companies"
+"ValueLabs" = "valuelabs.com | Hyderabad | Software services for companies all over the world"
+"TO THE NEW" = "tothenew.com | Noida | Builds and runs digital products for other companies"
+"Kellton" = "kellton.com | Hyderabad | Digital and IT services"
+"Talentica Software" = "talentica.com | Pune | Builds software products together with startups"
+"Tredence" = "tredence.com | US: San Jose | Data science and analytics projects"
+"LatentView Analytics" = "latentview.com | Chennai | Data analytics for large brands"
+"Quantiphi" = "quantiphi.com | US: Marlborough | AI and data projects for other companies"
+"QBurst" = "qburst.com | IN: | Software development and digital projects"
+"Experion Technologies" = "experionglobal.com | Thiruvananthapuram | Software product engineering"
+"Nous Infosystems" = "nousinfosystems.com | Bengaluru | IT services and software engineering"
+"Prodapt" = "prodapt.com | Chennai | Software and services for telecom companies"
+"Tenarai" = "tenarai.com | US: Los Gatos | Digital platforms for large companies, formerly Infogain"
+"Apexon" = "apexon.com | US: Santa Clara | Digital engineering and software testing"
+"Daffodil Software" = "daffodilsw.com | Gurugram | Custom software and apps"
+"Simform" = "simform.com | US: Orlando | Cloud and software engineering for other companies"
+"Bosch Global Software Technologies" = "bosch-softwaretechnologies.com | Bengaluru | Software and engineering arm of Bosch"
+"Stefanini" = "stefanini.com | BR: São Paulo | Brazilian IT services group"
+"Datamatics" = "datamatics.com | Mumbai | Automation, data and back-office services"
+
+[add.outsourcing]
+"Startek" = "startek.com | US: | Customer service for large brands"
+"Sutherland" = "sutherlandglobal.com | US: Rochester | Customer service and back-office work for large companies"
+"iEnergizer" = "ienergizer.com | Noida | Call centre and back-office services"
+"Vee Technologies" = "veetechnologies.com | IN: | Back-office, engineering and healthcare billing services"
+"Access Healthcare" = "accesshealthcare.com | Chennai | Billing and coding for hospitals in the United States"
+"AGS Health" = "agshealth.com | US: | Billing and coding for hospitals in the United States"
+"Alorica" = "alorica.com | US: Irvine | Call centres for large brands"
+
+[add.software]
+"Newgen Software" = "newgensoft.com | New Delhi | Document and process software for banks and government"
+"Intellect Design Arena" = "intellectdesign.com | Chennai | Software for banks and insurers"
+"Subex" = "subex.com | Bengaluru | Software that finds fraud and billing errors for telecom companies"
+"Chargebee" = "chargebee.com | Chennai | Billing software for subscription businesses"
+"BrowserStack" = "browserstack.com | Mumbai | Tests websites and apps on real phones and browsers"
+"Darwinbox" = "darwinbox.com | Hyderabad | HR software for large companies"
+"Whatfix" = "whatfix.com | Bengaluru | Step-by-step help inside business software"
+"MoEngage" = "moengage.com | Bengaluru | Messages and analytics for consumer apps"
+"WebEngage" = "webengage.com | Mumbai | Marketing automation for consumer brands"
+"LeadSquared" = "leadsquared.com | Bengaluru | Sales software for large teams"
+"Zenoti" = "zenoti.com | US: Bellevue | Software for salons and spas"
+"HighRadius" = "highradius.com | US: Houston | Finance software that automates invoices and payments"
+"Appsmith" = "appsmith.com | IN: | Open-source tool for building internal apps"
+"Atlan" = "atlan.com | IN: | Catalogue of a company's data"
+"Testsigma" = "testsigma.com | US: | Automatic testing of websites and apps"
+"Unicommerce" = "unicommerce.com | Gurugram | Software that runs the orders and stock of online shops"
+"FarEye" = "fareye.com | Noida | Delivery tracking software for retailers"
+"Vyapar" = "vyaparapp.in | Bengaluru | Billing and accounting app for small shops"
+"Tekion" = "tekion.com | US: Pleasanton | Software for car dealers"
+
+[add.security]
+"Seclore" = "seclore.com | Mumbai | Protects files wherever they are sent"
+
+[add.ai]
+"Krutrim" = "olakrutrim.com | Bengaluru | AI models and cloud from the founder of Ola"
+"Gnani.ai" = "gnani.ai | Bengaluru | Voice AI in Indian languages"
+"Haptik" = "haptik.ai | Mumbai | Chat assistants for customer service, part of Jio"
+
+[add.internet]
+"LinkedIn" = "linkedin.com | US: Sunnyvale | Network for jobs and careers, part of Microsoft"
+"Urban Company" = "urbancompany.com | Gurugram | App to book home services like cleaning and repairs"
+"Rapido (bike taxi)" = "rapido.bike | Bengaluru | Bike taxis, autos and cabs through an app"
+"ShareChat" = "sharechat.com | Bengaluru | Social network in Indian languages"
+"JioHotstar" = "hotstar.com | Mumbai | Streaming service for films, series and sport"
+"BookMyShow" = "bookmyshow.com | Mumbai | Tickets for films, concerts and events"
+"CarDekho" = "cardekho.com | Gurugram | New and used car listings, loans and insurance"
+"Spinny" = "spinny.com | Gurugram | Buys and sells used cars online"
+"Justdial" = "justdial.com | Mumbai | Local search for shops and services"
+"Practo" = "practo.com | Bengaluru | Doctor appointments and online consultations"
+"Pocket FM" = "pocketfm.com | IN: | Audio stories app"
+"Kuku FM" = "kukufm.com | Mumbai | Audio shows and books in Indian languages"
+
+[add.online-shops]
+"Zepto" = "zepto.com | Bengaluru | Groceries delivered in minutes"
+"BigBasket" = "bigbasket.com | Bengaluru | Online grocery shop, part of Tata"
+"Licious" = "licious.in | Bengaluru | Fresh meat and fish, delivered"
+"Country Delight" = "countrydelight.in | Gurugram | Milk and daily groceries, delivered"
+"Purplle" = "purplle.com | Mumbai | Online beauty shop"
+"Udaan" = "udaan.com | Bengaluru | Online wholesale market for small shops"
+"Infra.Market" = "infra.market | Thane | Building materials, sold online"
+"OfBusiness" = "ofbusiness.com | Gurugram | Raw materials and credit for manufacturers"
+"PharmEasy" = "pharmeasy.in | Mumbai | Medicines and lab tests, ordered online"
+"Tata 1mg" = "1mg.com | Gurugram | Medicines, lab tests and health information"
+
+[add.games]
+"Nazara Technologies" = "nazara.com | Mumbai | Mobile games, esports and sports media"
+
+[add.hardware]
+"boAt" = "boat-lifestyle.com | Mumbai | Headphones, speakers and smartwatches"
+"Noise (smartwatches)" = "gonoise.com | Gurugram | Smartwatches and headphones"
+"Tejas Networks" = "tejasnetworks.com | Bengaluru | Network equipment for telecom companies, part of Tata"
+
+[add.payments]
+"Pine Labs" = "pinelabs.com | Noida | Card machines and payment software for shops"
+"Upstox" = "upstox.com | Mumbai | App for buying shares and funds"
+"BharatPe" = "bharatpe.com | New Delhi | Payments and loans for shop owners"
+"Cashfree Payments" = "cashfree.com | Bengaluru | Payment tools for online businesses"
+"BillDesk" = "billdesk.com | Mumbai | Bill payments for banks and companies"
+"CCAvenue" = "ccavenue.com | Mumbai | Payment gateway for online shops"
+"Navi" = "navi.com | Bengaluru | Loans, insurance and payments in one app"
+"KreditBee" = "kreditbee.in | Bengaluru | Personal loans through an app"
+"Moneyview" = "moneyview.in | Bengaluru | Personal loans and credit scores"
+"Lendingkart" = "lendingkart.com | Ahmedabad | Loans for small businesses"
+"Perfios" = "perfios.ai | Bengaluru | Software that checks loan applications for banks"
+"M2P Fintech" = "m2pfintech.com | Chennai | Card and lending technology for banks"
+"Juspay" = "juspay.io | Bengaluru | Payment technology for large apps"
+"INDmoney" = "indmoney.com | Gurugram | App for investing in India and the United States"
+"Smallcase" = "smallcase.com | Bengaluru | Ready-made baskets of shares"
+"CoinDCX" = "coindcx.com | Mumbai | Crypto exchange"
+"CoinSwitch" = "coinswitch.co | Bengaluru | App for crypto and shares"
+"Jupiter (bank app)" = "jupiter.money | Bengaluru | Bank account and card in an app"
+"Khatabook" = "khatabook.com | Bengaluru | Digital account book for small shops"
+
+[add.insurance]
+"Digit Insurance" = "godigit.com | Bengaluru | Car, health and travel insurance, sold online"
+"Turtlemint" = "turtlemint.com | Mumbai | Software and training for insurance agents"
+
+[add.investing]
+"Jane Street" = "janestreet.com | US: New York | Trading firm that builds its own technology"
+"IMC Trading" = "imc.com | NL: Amsterdam | Trading firm that builds its own technology"
+"Graviton Research Capital" = "gravitontrading.com | Gurugram | Trading firm that uses algorithms"
+"Quadeye" = "quadeye.com | Gurugram | Trading firm that uses algorithms"
+"AlphaGrep" = "alpha-grep.com | Mumbai | Trading firm that uses algorithms"
+
+[add.learning]
+"upGrad" = "upgrad.com | Mumbai | Online degrees and courses for working people"
+"Simplilearn" = "simplilearn.com | Bengaluru | Online courses in technology and business"
+"Great Learning" = "mygreatlearning.com | Bengaluru | Online courses in data, AI and business"
+"Physics Wallah" = "pw.live | Noida | Coaching for entrance exams, online and in classrooms"
+"Scaler" = "scaler.com | Bengaluru | Courses that train software engineers"
+"Coding Ninjas" = "codingninjas.com | Gurugram | Online programming courses"
+"GeeksforGeeks" = "geeksforgeeks.org | Noida | Articles and courses on programming"
+"Masai" = "masaischool.com | Bengaluru | Programming courses for people starting a career"
+"Newton School" = "newtonschool.co | Bengaluru | Training in software engineering and data"
+"Eruditus" = "eruditus.com | Mumbai | Short courses with well-known universities"
+"Testbook" = "testbook.com | IN: | Practice tests for government exams"
+"Adda247" = "adda247.com | Gurugram | Preparation for government exams"
+"Cuemath" = "cuemath.com | Bengaluru | Maths lessons with live tutors"
+"LEAD School" = "leadschool.in | Mumbai | Teaching system for private schools"
+"Teachmint" = "teachmint.com | Bengaluru | Software for schools"
+"Classplus" = "classplusapp.com | Noida | App for coaching centres to teach online"
+"NxtWave" = "nxtwave.in | Hyderabad | Technology courses in Indian languages"
+
+[add.hiring]
+"Naukri.com" = "naukri.com | Noida | Job site, part of Info Edge"
+"foundit" = "foundit.in | IN: | Job site, formerly Monster India"
+"Apna" = "apna.co | Bengaluru | Job app for entry-level workers"
+"Internshala" = "internshala.com | Gurugram | Internships and training for students"
+"Unstop" = "unstop.com | IN: | Competitions, internships and jobs for students"
+"TeamLease" = "group.teamlease.com | Bengaluru | Staffing company"
+"CIEL HR" = "cielhr.com | Chennai | Recruiting and staffing company"
+
+[add.logistics]
+"Shiprocket" = "shiprocket.in | Gurugram | Shipping for small online shops"
+"Porter" = "porter.in | Bengaluru | Small trucks and bikes on demand"
+"Shadowfax" = "shadowfax.in | Bengaluru | Parcel delivery for online shops"
+"BlackBuck" = "blackbuck.com | Bengaluru | Online platform for truck owners"
+"Xpressbees" = "xpressbees.com | Pune | Parcel delivery for online shops"
+
+[add.property]
+"99acres" = "99acres.com | Noida | Property listings, part of Info Edge"
+
+[add.travel]
+"OYO" = "oyorooms.com | Gurugram | Budget hotels, booked through an app"
+"Cleartrip" = "cleartrip.com | Bengaluru | Flights and hotels, booked online"
+
+[add.beauty]
+"Honasa Consumer" = "honasa.in | Gurugram | Makes Mamaearth and other skin care brands"
+
+[add.machines]
+"Zetwerk" = "zetwerk.com | Bengaluru | Makes parts and products for other companies in a network of factories"
+
+[add.farming]
+"DeHaat" = "dehaat.in | Gurugram | Seeds, advice and buyers for farmers"
+"Ninjacart" = "ninjacart.com | Bengaluru | Brings vegetables and fruit from farmers to shops"
+
+[add.cars]
+"Ultraviolette" = "ultraviolette.com | Bengaluru | Electric motorcycles"
+
+[add.aircraft]
+"ideaForge" = "ideaforgetech.com | Navi Mumbai | Drones for surveying and security"
