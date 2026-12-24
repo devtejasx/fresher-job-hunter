@@ -110,6 +110,20 @@ class Connection:
         return [dict(row) for row in self._raw.execute(sql.replace("?", self._mark), values)]
 
 
+def _prefer_wal(raw: sqlite3.Connection) -> None:
+    """Lets people read while somebody saves. The file remembers it, so one switch is enough.
+
+    Unlike everything else in SQLite, this switch does not wait for its turn: when
+    several programs open a new file at once, it fails for all but one. That does no
+    harm, because the one that made it did it for all.
+    """
+    try:
+        if raw.execute("PRAGMA journal_mode").fetchone()[0] != "wal":
+            raw.execute("PRAGMA journal_mode = WAL")
+    except sqlite3.OperationalError:
+        pass
+
+
 class Database:
     """Opens connections, and creates the tables the first time."""
 
@@ -151,7 +165,7 @@ class Database:
         try:
             raw.row_factory = sqlite3.Row
             raw.execute("PRAGMA foreign_keys = ON")
-            raw.execute("PRAGMA journal_mode = WAL")
+            _prefer_wal(raw)
             raw.execute("BEGIN IMMEDIATE")
             yield Connection(raw, "?")
             raw.execute("COMMIT")
