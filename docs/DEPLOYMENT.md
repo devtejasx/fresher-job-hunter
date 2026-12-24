@@ -66,12 +66,16 @@ there, "Log in" and "Create profile" are not.
 ### 4. Give it a database for the accounts
 
 Files do not survive on Vercel, so the accounts need a database. Neon's free plan is plenty
-(0.5 GB holds tens of thousands of profiles).
+(1 GB holds tens of thousands of profiles).
 
 1. Vercel -> the project -> **Storage** -> **Create Database** -> **Neon** -> *Continue*.
-2. Read and accept the terms. Vercel shares your account ID and email address with Neon.
-3. Region: **Singapore**, the closest to India and where `vercel.json` runs the site. Plan: **Free**.
-4. Connect it to this project. Vercel then sets `DATABASE_URL` by itself; there is nothing to copy.
+2. Read and accept the terms. Vercel may share your account ID, email address and usage data
+   with Neon.
+3. Region: **Singapore**, the closest to India and where `vercel.json` runs the site. Switch
+   *Managed Better Auth* **off**: the site has its own login. Plan: **Free**.
+4. Connect it to this project, with only **Production** ticked under *Environments*. Then test
+   versions of the site can never touch real accounts. Vercel sets `DATABASE_URL` by itself; there
+   is nothing to copy.
 5. **Deployments** -> the newest one -> **...** -> **Redeploy**, because a running site does not
    notice a new setting.
 
