@@ -1,4 +1,4 @@
-"""What the website knows: the openings, and the choices offered on the form."""
+"""What the website knows: the openings, the companies, and the choices offered on the form."""
 
 from __future__ import annotations
 
@@ -8,8 +8,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from openings.models import DEFAULT_SNAPSHOT_FILE, Snapshot, load_snapshot
+from openings.companies import Company, build_companies
+from openings.models import DEFAULT_SNAPSHOT_FILE, Opening, Snapshot, load_snapshot
 from openings.places import CITIES
+from openings.search import Entry, prepare
 from openings.skills import load_skills
 
 logger = logging.getLogger(__name__)
@@ -36,9 +38,14 @@ class SiteData:
     """One loaded snapshot with everything derived from it."""
 
     snapshot: Snapshot
-    companies: int
+    companies: tuple[Company, ...]                # the company database, busiest first
+    hiring: int                                   # companies with an opening today
     cities: tuple[str, ...]                       # busiest first
     skill_groups: tuple[tuple[str, tuple[str, ...]], ...]
+    by_id: dict[str, Opening]
+    by_slug: dict[str, Company]
+    slugs: dict[str, str]                         # company name -> slug
+    entries: tuple[Entry, ...]                    # for the search box, newest first
 
 
 def _derive(snapshot: Snapshot) -> SiteData:
@@ -51,9 +58,16 @@ def _derive(snapshot: Snapshot) -> SiteData:
         common = sorted(names, key=lambda name: (name not in STUDENT_SKILLS, -skills[name], name))
         common = common[:SKILLS_PER_GROUP]
         groups.append((group, tuple(common)))
+    companies = build_companies(snapshot)
+    newest = sorted(snapshot.openings, key=lambda job: job.posted or job.first_seen, reverse=True)
     return SiteData(
         snapshot=snapshot,
-        companies=len({job.company for job in snapshot.openings}),
+        companies=companies,
+        hiring=sum(bool(company.openings) for company in companies),
+        by_id={job.id: job for job in snapshot.openings},
+        by_slug={company.slug: company for company in companies},
+        slugs={company.name: company.slug for company in companies},
+        entries=tuple(prepare(job) for job in newest),
         cities=tuple(city for city, count in cities.most_common()
                      if count >= MIN_OPENINGS_PER_CITY and city in CITIES),
         skill_groups=tuple(groups),

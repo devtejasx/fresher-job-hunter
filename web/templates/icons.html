@@ -1,0 +1,8 @@
+{# Small line drawings. They always stand next to words, so screen readers skip them. #}
+{% macro draw(path) %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{{ path }}"/></svg>{% endmacro %}
+{% macro home() %}{{ draw("M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z") }}{% endmacro %}
+{% macro briefcase() %}{{ draw("M4 8.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 8.5V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.5M4 13.5h16") }}{% endmacro %}
+{% macro building() %}{{ draw("M6 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M15 10h3a1 1 0 0 1 1 1v9M4 20h16M9 8h3M9 12h3M9 16h3") }}{% endmacro %}
+{% macro bookmark() %}{{ draw("M7 4.5h10a1 1 0 0 1 1 1V20l-6-4.2L6 20V5.5a1 1 0 0 1 1-1z") }}{% endmacro %}
+{% macro person() %}{{ draw("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.7-3.6 3.6-5.5 7.5-5.5s6.8 1.9 7.5 5.5") }}{% endmacro %}
+{% macro search() %}{{ draw("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.2 16.2 20 20") }}{% endmacro %}

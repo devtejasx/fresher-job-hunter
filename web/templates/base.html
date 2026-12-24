@@ -1,37 +1,78 @@
+{% import "icons.html" as icons %}
 <!doctype html>
 <html lang="en" data-today="{{ today }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}{{ site_name }}{% endblock %}</title>
-<meta name="description" content="Describe yourself or drop in your resume. See the software jobs and internships in India whose requirements you meet, straight from company career pages.">
+<meta name="description" content="Create one profile and see which software jobs and internships in India you can apply to, at 280 companies, straight from their own career pages.">
 <meta name="theme-color" content="#a9d6ff">
 {% if site_url %}
-<link rel="canonical" href="{{ site_url }}/">
+<link rel="canonical" href="{{ site_url }}{{ path }}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ site_url }}/">
-<meta property="og:title" content="Which openings are you eligible for?">
+<meta property="og:url" content="{{ site_url }}{{ path }}">
+<meta property="og:title" content="{% block shared_title %}Which openings are you eligible for?{% endblock %}">
 <meta property="og:description" content="Describe yourself once and see the software jobs and internships in India you can apply to.">
 <meta property="og:image" content="{{ site_url }}/static/share.png">
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}
 <link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/site.css?v={{ version }}">
+<link rel="stylesheet" href="/static/portal.css?v={{ version }}">
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <script src="/static/early.js?v={{ version }}"></script>
-<script src="/static/site.js?v={{ version }}" defer></script>
+<script src="/static/portal.js?v={{ version }}" defer></script>
+{% block scripts %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{% macro here(start) %}{% if path == start or path.startswith(start ~ "/") %} aria-current="page"{% endif %}{% endmacro %}
 <header class="top">
   <a class="name" href="/"><img src="/static/icon.svg" alt="" width="30" height="30">{{ site_name }}</a>
-  {% block nav %}{% endblock %}
+  <nav class="sections" aria-label="Main">
+    <a href="/jobs"{{ here("/jobs") }}>Openings</a>
+    <a href="/companies"{{ here("/companies") }}>Companies</a>
+    {% if visitor %}<a href="/my-jobs"{{ here("/my-jobs") }}>My jobs</a>{% endif %}
+  </nav>
+  <div class="account">
+    {% if visitor %}
+    <details class="me">
+      <summary><span class="avatar" aria-hidden="true">{{ visitor.user.initials }}</span><span class="sr">Your account</span></summary>
+      <div class="menu">
+        <p><b>{{ visitor.user.name }}</b><br>{{ visitor.user.email }}</p>
+        <a href="/profile"{{ here("/profile") }}>Profile</a>
+        <a href="/settings"{{ here("/settings") }}>Settings</a>
+        <form method="post" action="/logout"><button>Log out</button></form>
+      </div>
+    </details>
+    {% elif accounts_on and not perhaps_member %}
+    <a class="login" href="/login"{{ here("/login") }}>Log in</a>
+    <a class="main join" href="/signup">Create profile</a>
+    {% elif perhaps_member %}
+    <a class="login" href="/">My page</a>
+    {% endif %}
+  </div>
 </header>
+{% if note %}<p class="toast" role="status">{{ note }}</p>{% endif %}
+{% if accounts_down %}<p class="toast bad" role="status">We cannot reach your account right now. Openings and companies still work.</p>{% endif %}
 {% block main %}{% endblock %}
 <footer>
+  <nav aria-label="More">
+    <a href="/jobs">Openings</a><a href="/companies">Companies</a><a href="/privacy">Privacy</a><a href="{{ source_code }}" rel="noopener noreferrer">Source code</a>
+  </nav>
   <p>{% block source %}{% endblock %}Requirements are picked out of each posting automatically and can be wrong, so the company's own page always decides.</p>
-  <p>We use your answers to find openings and do not keep them. Only your own browser remembers them.</p>
   <p>{{ site_name }} links to the company's page. It never applies for you and is not connected to these companies.</p>
 </footer>
+<nav class="tabs" aria-label="Main">
+  <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>{{ icons.home() }}Home</a>
+  <a href="/jobs"{{ here("/jobs") }}>{{ icons.briefcase() }}Openings</a>
+  <a href="/companies"{{ here("/companies") }}>{{ icons.building() }}Companies</a>
+  {% if visitor %}
+  <a href="/my-jobs"{{ here("/my-jobs") }}>{{ icons.bookmark() }}My jobs</a>
+  <a href="/profile"{{ here("/profile") }}>{{ icons.person() }}Profile</a>
+  {% elif accounts_on %}
+  <a href="/signup"{{ here("/signup") }}>{{ icons.person() }}Profile</a>
+  {% endif %}
+</nav>
 </body>
 </html>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% import "icons.html" as icons %}
+{% block title %}Companies - {{ site_name }}{% endblock %}
+{% block shared_title %}{{ hiring }} companies hiring software people in India{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" data-state="companies">
+  <section class="summary short" id="summary">
+    <h1>{{ hiring }} companies are hiring</h1>
+    <p class="lead">{% if personal and fits %}{{ fits }} {{ "has" if fits == 1 else "have" }} an opening you can apply to today{% if suits > fits %}, {{ suits - fits }} more {{ "is" if suits - fits == 1 else "are" }} worth a check{% endif %}.{% elif personal and suits %}{{ suits }} {{ "is" if suits == 1 else "are" }} worth a check for you today.{% else %}What each one does, where it is, and every software opening it has in India.{% endif %}</p>
+    <form id="search" class="search" method="get" action="/companies" role="search" data-live>
+      <label class="sr" for="q">Search companies</label>
+      {{ icons.search() }}<input id="q" name="q" type="search" value="{{ text }}" maxlength="80" placeholder="Name, or what they do" autocomplete="off" enterkeyhint="search">
+      <label class="sr" for="field">Field</label>
+      <select id="field" name="field"><option value="">Every field</option>{% for name, count in fields %}<option value="{{ name }}"{% if name == field %} selected{% endif %}>{{ name }} ({{ count }})</option>{% endfor %}</select>
+      <label class="sr" for="city">City</label>
+      <select id="city" name="city"><option value="">Every city</option><option value="remote"{% if city == "remote" %} selected{% endif %}>Remote</option>{% for name in cities %}<option{% if name == city %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      {% if show != "all" %}<input type="hidden" name="show" value="{{ show }}">{% endif %}
+      {% if by_name %}<input type="hidden" name="sort" value="name">{% endif %}
+      <button class="main">Search</button>
+    </form>
+    {% if not visitor and accounts_on %}<p class="hint"><a href="/signup">Create a profile</a> to see which companies have an opening for you.</p>
+    {% elif visitor and not personal %}<p class="hint"><a href="/">Finish your profile</a> to see which companies have an opening for you.</p>{% endif %}
+  </section>
+
+  <div class="plain-layout" id="results">
+    <div class="bar">
+      <nav class="tabs-row" aria-label="Which companies">
+        {% for key, label in shows.items() %}<a href="{{ link(show="" if key == "all" else key, page="") }}"{% if show == key %} aria-current="page"{% endif %}>{{ label }} <b>{{ counts[key] }}</b></a>{% endfor %}
+      </nav>
+      <nav class="tabs-row sort" aria-label="Order">
+        <a href="{{ link(sort="", page="") }}"{% if not by_name %} aria-current="page"{% endif %}>{{ "Best first" if show == "me" else "Most openings" }}</a>
+        <a href="{{ link(sort="name", page="") }}"{% if by_name %} aria-current="page"{% endif %}>A to Z</a>
+      </nav>
+    </div>
+    {% if companies %}
+    <ul class="companies">{% for c in companies %}{{ parts.company(c, found.get(c.name), personal) }}{% endfor %}</ul>
+    {{ parts.turning(number, last, link) }}
+    {% else %}
+    <div class="empty">
+      <h2>{% if show == "following" and not counts.following and not text and not field and not city %}You follow no companies yet{% else %}No company found{% endif %}</h2>
+      <p>{% if show == "following" %}Open a company and press Follow. You then find it here, and in My jobs.{% else %}We know {{ known }} companies that publish their openings for everyone. Try another name or field.{% endif %}</p>
+      <p><a class="quiet" href="/companies">Show all companies</a></p>
+    </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

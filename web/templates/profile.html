@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block title %}Your profile - {{ site_name }}{% endblock %}
+
+{% macro row(label, text) %}{% if text %}<div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>{% endif %}{% endmacro %}
+{% macro web(label, link) %}{% if link %}<div><dt>{{ label }}</dt><dd><a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ link | replace("https://", "") | replace("www.", "") }}</a></dd></div>{% endif %}{% endmacro %}
+{% macro head(section, title) %}<div class="heading"><h2 id="{{ section }}-title">{{ title }}</h2><a class="quiet" href="/profile/edit/{{ section }}">Edit<span class="sr"> {{ title | lower }}</span></a></div>{% endmacro %}
+
+{% block main %}
+<main id="main" tabindex="-1" data-state="profile">
+  <section class="summary short">
+    <div class="person">
+      <span class="avatar big" aria-hidden="true">{{ visitor.user.initials }}</span>
+      <div>
+        <h1>{{ visitor.user.name }}</h1>
+        <p class="lead">{{ profile.headline or profile.study or "Class of " ~ profile.grad_year }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout wide-first">
+    <div class="sections-list">
+      <section class="panel" id="education" aria-labelledby="education-title">
+        {{ head("education", "Education") }}
+        <dl class="glance">
+          {{ row("Graduates", profile.grad_year) }}{{ row("Degree", profile.study) }}{{ row("College", profile.college) }}
+          {{ row("CGPA", "{:g}".format(profile.cgpa) if profile.cgpa is not none) }}
+          {{ row("Class 12", "{:g}%".format(profile.class12) if profile.class12 is not none) }}
+          {{ row("Class 10", "{:g}%".format(profile.class10) if profile.class10 is not none) }}
+          {{ row("Backlogs", backlogs[profile.backlogs] if profile.backlogs is not none) }}
+        </dl>
+      </section>
+      <section class="panel" id="skills" aria-labelledby="skills-title">
+        {{ head("skills", "Skills") }}
+        <p class="skills">{% for s in profile.skills %}<span class="have">{{ s }}</span> {% endfor %}{% for s in profile.other_skills %}<span>{{ s }}</span> {% endfor %}</p>
+      </section>
+      <section class="panel" id="experience" aria-labelledby="experience-title">
+        {{ head("experience", "Experience and projects") }}
+        <p>{% if profile.years < 1 %}Fresher{% else %}{{ "{:g}".format(profile.years) }}{{ "+" if profile.years >= 5 }} year{{ "" if profile.years == 1 else "s" }} of work experience{% endif %}</p>
+        {% for w in profile.work %}
+        <article><h3>{{ w.title or w.company }}</h3><p class="where">{% if w.title and w.company %}{{ w.company }}{% endif %}{% if w.start or w.end %}<span>{{ [w.start, w.end] | select | join(" to ") }}</span>{% endif %}</p>{% if w.details %}<p class="long">{{ w.details }}</p>{% endif %}</article>
+        {% endfor %}
+        {% for p in profile.projects %}
+        <article><h3>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener noreferrer">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>{% if p.details %}<p class="long">{{ p.details }}</p>{% endif %}</article>
+        {% endfor %}
+        {% if not profile.work and not profile.projects %}<p class="note">No internships or projects yet. One good project says more than ten skills.</p>{% endif %}
+      </section>
+      <section class="panel" id="wishes" aria-labelledby="wishes-title">
+        {{ head("wishes", "What you want") }}
+        <dl class="glance">
+          <div><dt>Looking for</dt><dd>{% if profile.kinds %}{% for kind in profile.kinds %}{{ kind_labels[kind] }}{{ ", " if not loop.last }}{% endfor %}{% else %}Any type of job{% endif %}</dd></div>
+          <div><dt>Kind of work</dt><dd>{% if profile.roles %}{% for role in profile.roles %}{{ roles[role] }}{{ ", " if not loop.last }}{% endfor %}{% else %}Any{% endif %}</dd></div>
+          <div><dt>Where</dt><dd>{{ (profile.cities | list + (["remote"] if profile.remote else [])) | join(", ") or "Anywhere in India" }}</dd></div>
+        </dl>
+      </section>
+      <section class="panel" id="contact" aria-labelledby="contact-title">
+        {{ head("contact", "Contact and links") }}
+        <dl class="glance">
+          {{ row("Email", visitor.user.email) }}{{ row("Phone", profile.phone) }}{{ row("City", profile.city) }}
+          {{ web("LinkedIn", profile.linkedin) }}{{ web("GitHub", profile.github) }}{{ web("Website", profile.website) }}{{ web("Resume", profile.resume) }}
+        </dl>
+        {% if profile.about %}<p class="long">{{ profile.about }}</p>{% endif %}
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Your profile at a glance">
+      <section class="panel">
+        <p class="percent"><b>{{ percent }}%</b> complete</p>
+        <progress max="100" value="{{ percent }}" aria-label="Profile complete">{{ percent }}%</progress>
+        {% if missing %}<ul class="todo">{% for item in missing %}<li><a href="/profile/edit/{{ item.section }}">Add {{ item.text }}</a></li>{% endfor %}</ul>{% endif %}
+        <p class="note">Only you can see this.</p>
+      </section>
+      <section class="panel">
+        <h2>Ready to paste</h2>
+        <p>Application forms ask for the same things every time. Tap a line to copy it.</p>
+        {% include "paste.html" %}
+      </section>
+    </aside>
+  </div>
+</main>
+{% endblock %}

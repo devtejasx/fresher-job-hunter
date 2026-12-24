@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% import "icons.html" as icons %}
+{% block title %}Your companies and openings - {{ site_name }}{% endblock %}
+{% block source %}Openings are read every day from the public job boards of {{ known }} companies. {% endblock %}
+
+{% macro companies(count) %}{{ count }} compan{{ "y" if count == 1 else "ies" }}{% endmacro %}
+
+{% block main %}
+<main id="main" tabindex="-1" data-state="dashboard">
+  <section class="summary">
+    <p class="hello">Hello {{ visitor.user.first_name }}</p>
+    <h1>{% if fit_companies %}{{ companies(fit_companies) }} {{ "has" if fit_companies == 1 else "have" }} an opening for you{% elif check_companies %}{{ companies(check_companies) }} {{ "is" if check_companies == 1 else "are" }} worth a look{% else %}No company fits all your wishes today{% endif %}</h1>
+    <p class="lead">
+      {%- if fit_companies and check_companies %}{{ check_companies }} more are worth a check. {% elif not fit_companies and not check_companies %}Openings change every day. Adding a city or another kind of work shows more. {% endif -%}
+      {{ hiring }} companies are hiring today, each circle is one of them.</p>
+    <div class="sheet-card">
+      <div class="sheet" aria-hidden="true">
+        {% for c, state in circles %}<a href="/companies/{{ c.slug }}" tabindex="-1" title="{{ c.name }}"{% if state %} class="{{ state.value }}"{% endif %}></a>{% endfor %}
+      </div>
+      <ul class="legend">
+        <li><i class="met"></i><b>{{ fit_companies }}</b> you can apply to</li>
+        <li><i class="ask"></i><b>{{ check_companies }}</b> to check first</li>
+        <li><i class="near"></i><b>{{ near_companies }}</b> one year short</li>
+        <li><i class="none"></i><b>{{ hiring - fit_companies - check_companies - near_companies }}</b> ask for something else</li>
+      </ul>
+    </div>
+    <p class="actions"><a class="main" href="/companies{% if fit_companies or check_companies %}?show=me{% endif %}">See your companies</a><a class="quiet" href="/jobs">See your openings</a></p>
+  </section>
+
+  <div class="layout wide-first">
+    <div>
+      {% if new %}
+      <section class="group" aria-labelledby="new-title">
+        <h2 id="new-title">New since your last visit</h2>
+        <ol class="openings">{% for m in new %}{{ parts.opening(m, today, new=true) }}{% endfor %}</ol>
+      </section>
+      {% endif %}
+      <section class="group" aria-labelledby="best-title">
+        <div class="heading"><h2 id="best-title">Best for you</h2><a class="quiet" href="/jobs">All {{ result.fit | length + result.check | length }}</a></div>
+        {% if best %}
+        <ol class="openings">{% for m in best %}{{ parts.opening(m, today) }}{% endfor %}</ol>
+        {% else %}
+        <p class="intro">Nothing matches all of your wishes today. <a href="/profile/edit/wishes">Change what you want</a>, or <a href="/jobs?show=all">look through all openings</a>.</p>
+        {% endif %}
+      </section>
+      {% if best_companies %}
+      <section class="group" aria-labelledby="companies-title">
+        <div class="heading"><h2 id="companies-title">Companies for you</h2><a class="quiet" href="/companies?show=me">All {{ fit_companies + check_companies }}</a></div>
+        <ul class="companies">{% for c in best_companies %}{{ parts.company(c, found.get(c.name), true) }}{% endfor %}</ul>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="side" aria-label="Your profile and list">
+      <section class="panel">
+        <h2>Your profile</h2>
+        <p class="percent"><b>{{ percent }}%</b> complete</p>
+        <progress max="100" value="{{ percent }}" aria-label="Profile complete">{{ percent }}%</progress>
+        {% if missing %}
+        <p>Still missing:</p>
+        <ul class="todo">{% for item in missing[:3] %}<li><a href="/profile/edit/{{ item.section }}">Add {{ item.text }}</a></li>{% endfor %}</ul>
+        {% else %}
+        <p>Everything application forms ask for is in there. <a href="/profile#paste">Copy it from here</a>.</p>
+        {% endif %}
+      </section>
+      <section class="panel">
+        <h2>My jobs</h2>
+        {% if stages %}
+        <ul class="counts">{% for key, label, count in stages %}<li><a href="/my-jobs#{{ key }}"><b>{{ count }}</b> {{ label }}</a></li>{% endfor %}</ul>
+        {% else %}
+        <p>Tap {{ icons.bookmark() }} on an opening to keep it here. Mark it when you apply, so you never lose track.</p>
+        {% endif %}
+      </section>
+      {% if result.suggestions %}
+      <section class="panel">
+        <h2>See more openings</h2>
+        <p>If you also looked at:</p>
+        <ul class="more-wishes">{% for s in result.suggestions[:4] %}<li><b>+{{ s.count }}</b> {{ s.label }}</li>{% endfor %}</ul>
+        <p><a href="/profile/edit/wishes">Change what you want</a></p>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% import "fields.html" as fields %}
+{% block title %}Settings - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" data-state="settings">
+  <section class="summary short"><h1>Settings</h1></section>
+  <div class="settings">
+    <section class="panel" aria-labelledby="name-title">
+      <div><h2 id="name-title">Name</h2><p>What you study, your skills and your wishes are in <a href="/profile">your profile</a>.</p></div>
+      <form method="post" action="/settings/name" novalidate>
+        {{ fields.text("name", "Your name", visitor.user.name, error=errors.name, auto="name", most=80, needed=true) }}
+        <button class="quiet">Save name</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="email-title">
+      <div><h2 id="email-title">Email</h2><p>You log in with it. We never send you anything.</p></div>
+      <form method="post" action="/settings/email" novalidate>
+        {{ fields.text("email", "Email", email, error=errors.email, type="email", auto="email", mode="email", most=254, needed=true) }}
+        {{ fields.password("password", "Your password", "current-password", error=errors["email-password"], id="email-password") }}
+        <button class="quiet">Change email</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="password-title">
+      <div><h2 id="password-title">Password</h2><p>Changing it logs out all your other devices.</p></div>
+      <form method="post" action="/settings/password" novalidate>
+        <input type="hidden" name="username" value="{{ visitor.user.email }}" autocomplete="username">
+        {{ fields.password("password", "Your password now", "current-password", error=errors.password) }}
+        {{ fields.password("new_password", "New password", "new-password", error=errors["new-password"], hint="At least 8 characters.") }}
+        <button class="quiet">Change password</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="recovery-title">
+      <div><h2 id="recovery-title">Recovery code</h2><p>The only way back in if you forget your password. Lost it? Make a new one; the old one then stops working.</p></div>
+      <form method="post" action="/settings/recovery" novalidate>
+        {{ fields.password("password", "Your password", "current-password", error=errors.recovery, id="recovery-password") }}
+        <button class="quiet">Make a new code</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="devices-title">
+      <div><h2 id="devices-title">Where you are logged in</h2><p>Used a computer in the college lab? Log it out from here.</p></div>
+      <div>
+        <ul class="devices">
+          {% for device in devices %}<li><b>{{ device.name }}</b><span>{% if device.here %}This one{% else %}Last used {{ ago(day_of(device.seen_at), today) }}{% endif %}</span></li>{% endfor %}
+        </ul>
+        {% if devices | length > 1 %}<form method="post" action="/settings/devices"><button class="quiet">Log out everywhere else</button></form>{% endif %}
+        <form method="post" action="/logout"><button class="quiet">Log out here</button></form>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="data-title">
+      <div><h2 id="data-title">Your data</h2><p>Everything we keep about you, in one file.</p></div>
+      <p><a class="quiet" href="/settings/data" download>Download my data</a></p>
+    </section>
+
+    <section class="panel danger" aria-labelledby="delete-title">
+      <div><h2 id="delete-title">Delete your account</h2><p>Your profile, saved openings and followed companies are gone at once and cannot be brought back.</p></div>
+      <form method="post" action="/settings/delete" novalidate>
+        {{ fields.password("password", "Your password", "current-password", error=errors.delete, id="delete-password") }}
+        <button class="quiet">Delete my account</button>
+      </form>
+    </section>
+  </div>
+</main>
+{% endblock %}

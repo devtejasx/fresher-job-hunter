@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% import "fields.html" as fields %}
+{% block title %}{{ titles[section] }} - {{ site_name }}{% endblock %}
+{% set number = steps.index(section) + 1 %}
+
+{% macro work_entry(w, at) %}
+<div class="entry">
+  <div class="two">
+    {{ fields.text("work_title", "What you were", w.title, most=100, placeholder="Backend intern", id="work-title-" ~ at) }}
+    {{ fields.text("work_company", "Company", w.company, most=100, id="work-company-" ~ at) }}
+    {{ fields.text("work_start", "From", w.start, most=20, placeholder="Jan 2026", id="work-start-" ~ at) }}
+    {{ fields.text("work_end", "To", w.end, most=20, placeholder="Jun 2026, or now", id="work-end-" ~ at) }}
+  </div>
+  {{ fields.area("work_details", "What you did", w.details, rows=3, id="work-details-" ~ at) }}
+  {% if errors["work-" ~ at] %}<p class="error">{{ errors["work-" ~ at] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% macro project_entry(p, at) %}
+<div class="entry">
+  <div class="two">
+    {{ fields.text("project_name", "Name", p.name, most=100, id="project-name-" ~ at) }}
+    {{ fields.text("project_link", "Link", p.link, placeholder="github.com/you/project", mode="url", id="project-link-" ~ at) }}
+  </div>
+  {{ fields.area("project_details", "What it does, and what you built it with", p.details, rows=3, id="project-details-" ~ at) }}
+  {% if errors["project-" ~ at] %}<p class="error">{{ errors["project-" ~ at] }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% block main %}
+<main id="main" tabindex="-1" class="door wide" data-state="profile-edit">
+  {% if setup %}
+  <p class="step-count">Step {{ number }} of {{ steps | length }}</p>
+  <ol class="dots shown" aria-hidden="true">{% for s in steps %}<li class="{{ "done" if loop.index < number }}{{ "now" if loop.index == number }}"></li>{% endfor %}</ol>
+  {% endif %}
+  <h1>{{ {"education": "Your education", "skills": "What you can do", "experience": "Experience and projects", "wishes": "What you want", "contact": "Contact and links"}[section] }}</h1>
+  <p class="lead">{{ {
+    "education": "Companies often hire one graduation year, or ask for marks. We compare that for you.",
+    "skills": "Tick everything you would answer questions about in an interview.",
+    "experience": "Internships count. No experience yet? Add a project, or leave this empty.",
+    "wishes": "Leave a question empty if you do not mind. We then show you more.",
+    "contact": "Application forms always ask for these. We keep them ready for you to copy.",
+  }[section] }}</p>
+
+  {% if setup and section == "education" %}
+  <div class="card resume-first" hidden>
+    <p><b>Have your resume as a PDF?</b> We fill in what we find. The file itself is not kept.</p>
+    <label class="upload"><input type="file" accept="application/pdf,.pdf" data-profile-resume data-limit="{{ max_resume_bytes }}" data-too-large="{{ resume_too_large }}"><span>Fill in from my resume</span></label>
+    <p class="error" role="alert" hidden></p>
+  </div>
+  {% endif %}
+
+  <form class="card" method="post" action="/profile/edit/{{ section }}" novalidate data-ask-before-leaving>
+    {# Enter in a text field presses the first button: it must save, never "add another". #}
+    <button class="sr" tabindex="-1" aria-hidden="true">Save</button>
+    {% if setup %}<input type="hidden" name="setup" value="1">{% endif %}
+
+    {% if section == "education" %}
+    <fieldset>
+      <legend>Year you graduate</legend>
+      <div class="ovals">{% for year in years %}{{ parts.oval("grad_year", year, year, values.grad_year == year) }}{% endfor %}</div>
+      {% if errors.grad_year %}<p class="error" role="alert">{{ errors.grad_year }}</p>{% endif %}
+    </fieldset>
+    <fieldset>
+      <legend>Degree</legend>
+      <div class="ovals">{% for degree in degrees %}{{ parts.oval("degree", degree, degree, values.degree == degree) }}{% endfor %}</div>
+    </fieldset>
+    <div class="two">
+      {{ fields.text("branch", "Branch", values.branch, most=80, placeholder="Computer Science") }}
+      {{ fields.text("college", "College", values.college, most=120, auto="organization") }}
+      {{ fields.text("cgpa", "CGPA, out of 10", values.cgpa, error=errors.cgpa, mode="decimal", most=5, hint="Only hides openings with a higher cutoff.") }}
+      {{ fields.text("class12", "Class 12, in percent", values.class12, error=errors.class12, mode="decimal", most=6, hint="Or your diploma.") }}
+      {{ fields.text("class10", "Class 10, in percent", values.class10, error=errors.class10, mode="decimal", most=6) }}
+    </div>
+    <fieldset>
+      <legend>Backlogs you still have</legend>
+      <div class="ovals">{% for key, label in backlogs.items() %}{{ parts.oval("backlogs", key, label, values.backlogs == key | string) }}{% endfor %}</div>
+    </fieldset>
+
+    {% elif section == "skills" %}
+    {% if errors.skills %}<p class="error" role="alert">{{ errors.skills }}</p>{% endif %}
+    {% for heading, skills in skill_groups %}
+    <fieldset>
+      <legend>{{ heading }}</legend>
+      <div class="circles">{% for skill in skills %}{{ parts.circle("skills", skill, skill, skill in values.skills) }}{% endfor %}</div>
+    </fieldset>
+    {% endfor %}
+    {% if values.other_skills %}
+    <fieldset>
+      <legend>Your own <span>Not in our list, so not compared with openings</span></legend>
+      <div class="circles">{% for skill in values.other_skills %}{{ parts.circle("other_skills", skill, skill, true) }}{% endfor %}</div>
+    </fieldset>
+    {% endif %}
+    {{ fields.text("more_skills", "Something else you know", "", most=600, placeholder="Kafka, Tableau, public speaking", hint="Separate them with commas.", auto="off") }}
+
+    {% elif section == "experience" %}
+    <fieldset>
+      <legend>Work experience <span>Full-time work, without internships</span></legend>
+      <div class="ovals">{% for key, label in experience.items() %}{{ parts.oval("years", key, label, values.years == key) }}{% endfor %}</div>
+    </fieldset>
+    <section class="entries" data-entries>
+      <h2>Internships and jobs</h2>
+      {% set work = values.work + ([{}] if not values.work or extra == "work" else []) %}
+      {% for w in work %}{{ work_entry(w, loop.index0) }}{% endfor %}
+      <button class="quiet" name="add" value="work">Add another</button>
+    </section>
+    <section class="entries" data-entries>
+      <h2>Projects</h2>
+      {% set projects = values.projects + ([{}] if not values.projects or extra == "projects" else []) %}
+      {% for p in projects %}{{ project_entry(p, loop.index0) }}{% endfor %}
+      <button class="quiet" name="add" value="projects">Add another</button>
+    </section>
+
+    {% elif section == "wishes" %}
+    <fieldset>
+      <legend>Looking for</legend>
+      <div class="circles">{% for key, label in kinds.items() %}{{ parts.circle("kinds", key, label, key in values.kinds) }}{% endfor %}</div>
+    </fieldset>
+    <fieldset>
+      <legend>Kind of work</legend>
+      <div class="circles">{% for key, label in roles.items() %}{{ parts.circle("roles", key, label, key in values.roles) }}{% endfor %}</div>
+    </fieldset>
+    <fieldset>
+      <legend>Where you can work</legend>
+      <div class="circles">{% for city in cities %}{{ parts.circle("cities", city, city, city in values.cities) }}{% endfor %}{{ parts.circle("remote", "yes", "Remote", values.remote) }}</div>
+    </fieldset>
+
+    {% else %}
+    <div class="two">
+      {{ fields.text("phone", "Phone", values.phone, error=errors.phone, type="tel", auto="tel", mode="tel", most=25, placeholder="98765 43210") }}
+      {{ fields.text("city", "City you live in", values.city, most=80, auto="address-level2") }}
+      {{ fields.text("linkedin", "LinkedIn", values.linkedin, error=errors.linkedin, most=200, placeholder="linkedin.com/in/you", auto="off") }}
+      {{ fields.text("github", "GitHub", values.github, error=errors.github, most=200, placeholder="github.com/you", auto="off") }}
+      {{ fields.text("website", "Your website", values.website, error=errors.website, mode="url", auto="url") }}
+      {{ fields.text("resume", "Link to your resume", values.resume, error=errors.resume, mode="url", hint="For example on Google Drive, open to anyone with the link.", auto="off") }}
+    </div>
+    {{ fields.text("headline", "One line about you", values.headline, most=120, placeholder="Final-year CSE student who likes building backends") }}
+    {{ fields.area("about", "About you", values.about, most=1000, rows=5, hint="Three or four sentences. Many forms ask for this.") }}
+    {% endif %}
+
+    <div class="form-foot">
+      {% if setup %}
+      {% if number > 1 %}<a class="quiet" href="/profile/edit/{{ steps[number - 2] }}?setup=1">Back</a>{% endif %}
+      {% if section in ("experience", "wishes") %}<a class="skip-step" href="/profile/edit/{{ steps[number] }}?setup=1">Skip</a>{% elif section == "contact" %}<a class="skip-step" href="/">Skip</a>{% endif %}
+      <button class="main">{{ "Show my companies" if number == steps | length else "Continue" }}</button>
+      {% else %}
+      <a class="quiet" href="/profile">Cancel</a>
+      <button class="main">Save</button>
+      {% endif %}
+    </div>
+  </form>
+</main>
+{% endblock %}

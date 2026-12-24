@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "fields.html" as fields %}
+{% block title %}Set a new password - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" class="door">
+  <h1>Set a new password</h1>
+  <p class="lead">You need the recovery code we showed when you created your profile. It looks like K7QF-2M9T-XH4R-8WPD.</p>
+  <form class="card" method="post" action="/forgot" novalidate>
+    {% if errors.form %}<p class="error" role="alert">{{ errors.form }}</p>{% endif %}
+    {{ fields.text("email", "Email", email, type="email", auto="username", mode="email", most=254, needed=true) }}
+    {{ fields.text("code", "Recovery code", code, auto="off", most=40, needed=true) }}
+    {{ fields.password("password", "New password", "new-password", error=errors.password, hint="At least 8 characters.") }}
+    <button class="main">Set new password</button>
+  </form>
+  <p class="other">Remembered it? <a href="/login">Log in</a></p>
+  <div class="skyline" aria-hidden="true"></div>
+</main>
+{% endblock %}

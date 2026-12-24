@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block title %}{{ company.name }}: openings in India - {{ site_name }}{% endblock %}
+{% block shared_title %}{{ company.name }}: software openings in India{% endblock %}
+{% set following = visitor and company.name in visitor.followed %}
+{% block main %}
+<main id="main" tabindex="-1" data-state="company">
+  <section class="summary short">
+    <p class="who">{{ parts.initial(company.name, true) }}{% if company.field %}<a href="/companies?field={{ company.field | urlencode }}">{{ company.field }}</a>{% endif %}</p>
+    <h1>{{ company.name }}</h1>
+    {% if company.about %}<p class="lead">{{ company.about }}</p>{% endif %}
+    <div class="actions">
+      {% if accounts_on %}<form class="follow" method="post" action="/companies/{{ company.slug }}/follow">{% if following %}<input type="hidden" name="stop" value="yes">{% endif %}<button class="{{ "quiet" if following else "main" }}">{{ "Following" if following else "Follow" }}</button></form>{% endif %}
+      {% if company.page %}<a class="quiet" href="{{ company.page }}" target="_blank" rel="noopener noreferrer">Their own jobs page<span class="sr"> (opens in a new tab)</span></a>{% endif %}
+    </div>
+  </section>
+
+  <div class="layout wide-first">
+    <div>
+      {% if cards %}
+      <section class="group" aria-labelledby="openings">
+        <h2 id="openings">{{ cards | length }} opening{{ "" if cards | length == 1 else "s" }} in India</h2>
+        {% if personal %}
+        <ul class="legend">
+          {% for key, label in [(state.MET, "you can apply to"), (state.ASK, "to check first"), (state.NEAR, "one year short"), (state.UNMET, "ask for something else")] if groups[key] %}
+          <li><i class="{{ key.value }}"></i><b>{{ groups[key] }}</b> {{ label }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <ol class="openings">{% for m in cards %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
+      </section>
+      {% else %}
+      <div class="empty">
+        <h2>No software openings in India today</h2>
+        <p>We look again every day.{% if accounts_on %} Follow {{ company.name }} to find it back quickly.{% endif %}</p>
+      </div>
+      {% endif %}
+    </div>
+    <aside class="side" aria-label="About {{ company.name }}">
+      {% if cards %}
+      <section class="panel">
+        <h2>At a glance</h2>
+        <dl class="glance">
+          <div><dt>Openings</dt><dd>{{ cards | length }}</dd></div>
+          <div><dt>Open to freshers</dt><dd>{{ company.junior or "None" }}</dd></div>
+          {% if company.internships %}<div><dt>Internships</dt><dd>{{ company.internships }}</dd></div>{% endif %}
+          <div><dt>Where</dt><dd>{{ parts.names(company.cities, 4) if company.cities else "" }}{% if company.remote %}{{ ", remote" if company.cities else "Remote" }}{% elif not company.cities %}India{% endif %}</dd></div>
+        </dl>
+      </section>
+      <section class="panel">
+        <h2>What they hire for</h2>
+        <ul class="counts">{% for role, count in roles[:8] %}<li><b>{{ count }}</b> {{ role }}</li>{% endfor %}</ul>
+      </section>
+      {% if company.skills %}
+      <section class="panel">
+        <h2>Skills they ask for most</h2>
+        <p class="skills">{% for s in company.skills %}<span{% if s in mine %} class="have"{% endif %}>{{ s }}</span> {% endfor %}</p>
+        {% if mine %}<p class="note">Blue ones are in your profile.</p>{% endif %}
+      </section>
+      {% endif %}
+      {% endif %}
+      {% if alike %}
+      <section class="panel">
+        <h2>More in {{ company.field }}</h2>
+        <ul class="links">{% for other in alike %}<li><a href="/companies/{{ other.slug }}">{{ other.name }}</a> <span>{{ other.openings | length }}</span></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+</main>
+{% endblock %}

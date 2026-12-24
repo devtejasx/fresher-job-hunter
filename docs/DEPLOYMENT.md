@@ -1,6 +1,6 @@
 # Putting it online
 
-* **[Part 1: the website](#part-1-the-website)**: free, about 10 minutes, no passwords or keys.
+* **[Part 1: the website](#part-1-the-website)**: free, about 15 minutes.
 * **[Part 2: your own email alerts](#part-2-your-own-email-alerts)**: optional.
 
 All commands are for Windows PowerShell, run from the project folder:
@@ -15,8 +15,8 @@ cd C:\PROJECT\asd\fresher-job-hunter
 # Part 1: the website
 
 ```
-GitHub  -- every morning at 6:00 IST: reads the job boards, saves the new list -->  Vercel
-(keeps the code)                                                          (shows the website)
+GitHub  -- every night: reads the job boards, saves the new list -->  Vercel  <-->  Neon
+(keeps the code)                                          (shows the website)   (keeps the accounts)
 ```
 
 ### 1. Check it on your computer
@@ -60,7 +60,25 @@ site whenever GitHub changes, and `--prod` publishes it and prints its address.
 Vercel may first ask for a code that it sends to your email. All settings are already in the
 project (`pyproject.toml`, `vercel.json`), so there is nothing to fill in.
 
-### 4. Check the daily refresh
+Until step 4 is done, the site works without accounts: the quick check, search and companies are
+there, "Log in" and "Create profile" are not.
+
+### 4. Give it a database for the accounts
+
+Files do not survive on Vercel, so the accounts need a database. Neon's free plan is plenty
+(0.5 GB holds tens of thousands of profiles).
+
+1. Vercel -> the project -> **Storage** -> **Create Database** -> **Neon** -> *Continue*.
+2. Read and accept the terms. Vercel shares your account ID and email address with Neon.
+3. Region: **Singapore**, the closest to India and where `vercel.json` runs the site. Plan: **Free**.
+4. Connect it to this project. Vercel then sets `DATABASE_URL` by itself; there is nothing to copy.
+5. **Deployments** -> the newest one -> **...** -> **Redeploy**, because a running site does not
+   notice a new setting.
+
+The site creates its own tables on the first visit. Check `https://<your-site>/healthz`: it must
+say `"accounts": "ok"` (`"off"` means `DATABASE_URL` is not there yet).
+
+### 5. Check the daily refresh
 
 ```powershell
 gh workflow run "Refresh openings"
@@ -68,14 +86,19 @@ gh run watch
 ```
 
 After a few minutes the repository has a new commit "Refresh openings (automatic)" and the start
-page says "checked today" above the newest openings. From now on this happens every morning by itself.
+page says "checked today" above the newest openings. From now on this happens every night by itself.
 
 ### Good to know
 
 * **Cost:** nothing. GitHub Actions and Vercel's Hobby plan are free at this size, and the refresh
   uses no Firecrawl credits. Vercel's Hobby plan is for personal, non-commercial sites.
 * **Your own domain:** Vercel -> the project -> Settings -> Domains.
-* **Is it alive?** `https://<your-site>/healthz` shows the number of openings and the last refresh.
+* **Is it alive?** `https://<your-site>/healthz` shows the number of openings, the last refresh and
+  whether the accounts database answers.
+* **You now keep other people's details.** The page `/privacy` tells visitors what is kept and where.
+  Change it when you change what the site does with their data, and never share the database address.
+* **Look at the accounts:** Vercel -> Storage -> your database -> *Open in Neon* -> Tables. On this
+  computer they are in `data\accounts.db`; delete that file to start again with none.
 * **Changing the site later:** run `git pull` first, because GitHub adds a commit every day. If you
   also refreshed on your computer, drop that copy first: `git checkout web/data/openings.json`.
 * A refresh that can read fewer than half of the boards keeps yesterday's list and shows as failed
@@ -208,7 +231,7 @@ credits a month**. That is why the default is `RUN_EVERY_HOURS=24`. Every run st
 
 | Task | How |
 |---|---|
-| Add a company to the website | add a line to `config/boards.toml`, then `python main.py openings` |
+| Add a company to the website | add a line to `config/boards.toml` and one to `config/company_facts.toml`, then `python main.py openings` |
 | Add a skill | add a line to `config/skills.toml`, then `python main.py openings` |
 | Add a company to your alerts | add a `[[companies]]` block to `config/companies.toml` |
 | See what is stored and any problems | `python main.py status` |
@@ -219,6 +242,9 @@ credits a month**. That is why the default is `RUN_EVERY_HOURS=24`. Every run st
 | What you see | What to do |
 |---|---|
 | The site shows 0 openings | `web/data/openings.json` is missing: run `python main.py openings`, commit and push it |
+| "Accounts are not open yet" | the site has no database: step 4 of part 1, and do not forget to redeploy |
+| "We cannot reach your account" | the database does not answer. Neon's free plan sleeps when nobody visits and wakes in a second or two: try again. If it stays, look at Vercel -> Storage |
+| Somebody forgot their password and lost the code | they need a new account with another address. Do not reset it for them by hand: you cannot check who is asking |
 | "Checked 3 days ago" | open the Actions tab on GitHub and look at the last "Refresh openings" run |
 | `Not read today: <company>` | one board did not answer. Normal now and then; its openings stay for 5 days |
 | The same company fails every day | it changed its board. Fix or delete its line in `config/boards.toml` |
@@ -232,10 +258,13 @@ credits a month**. That is why the default is `RUN_EVERY_HOURS=24`. Every run st
 
 # Safety checklist
 
-- [x] The website stores and logs nothing about visitors, sets no cookies and loads nothing from
-      other companies.
+- [x] The quick check stores and logs nothing. With an account only what the person typed is kept, and
+      they can download or delete it. No tracking cookies, and nothing is loaded from other companies.
+- [x] Passwords are stored as slow hashes, guessing is stopped, and forms sent from other websites are
+      refused.
 - [x] Text from job boards and from visitors is escaped, and only the site's own files may run
       (Content-Security-Policy). Oversized requests are refused.
-- [x] The website needs no secrets. Alert secrets live in `.env` (git-ignored) or GitHub Secrets.
+- [x] The only secret of the website is the database address, which Vercel keeps. Alert secrets live in
+      `.env` (git-ignored) or GitHub Secrets.
 - [x] robots.txt is respected, requests are spaced out, and companies that opt out are skipped.
 - [x] Log files uploaded by GitHub contain no email addresses, so the repository can be public.

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Your recovery code - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" class="door">
+  <h1>{% if first %}Welcome! Keep this code{% else %}Your new recovery code{% endif %}</h1>
+  <p class="lead">{% if first %}{% if saved %}"{{ saved }}" is in My jobs. {% endif %}If you ever forget your password, this code is the only way back in.{% else %}The old code no longer works. Keep this one instead.{% endif %}</p>
+  <div class="card">
+    <p class="code" id="code">{{ code }}</p>
+    <p class="note">Write it down or keep it with your passwords. We show it only once, and we cannot send it to {{ email }}.</p>
+    <div class="row">
+      <button type="button" class="quiet copy" data-copy="{{ code }}" hidden>Copy the code</button>
+      <a class="main" href="{% if first %}/profile/edit/education?setup=1{% else %}{{ onward | default("/") }}{% endif %}">{% if first %}I kept it, continue{% else %}I kept it{% endif %}</a>
+    </div>
+  </div>
+  <div class="skyline" aria-hidden="true"></div>
+</main>
+{% endblock %}

@@ -1,4 +1,4 @@
-"""The website, tested through real requests against a small list of openings."""
+"""The quick check, tested through real requests against a small list of openings."""
 
 import logging
 import re
@@ -7,12 +7,13 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from starlette.testclient import TestClient
 
-import web.app as web_app
 from openings.models import Snapshot, save_snapshot
 from openings.requirements import UNKNOWN
 from tests.test_matching import opening
 from tests.test_resume import RESUME, pdf
 from utils.clock import ago, today_in_india
+from web import pages
+from web.app import app
 from web.form import chips, read_form
 from web.resume import MAX_RESUME_BYTES
 from web.site import SiteStore
@@ -36,8 +37,8 @@ def site(tmp_path, monkeypatch):
         opening("pune", title="Pune Developer", cities=["Pune"], **fresh),
         opening("senior", title="Principal Engineer", min_years=10, max_years=None, **fresh),
     ), path)
-    monkeypatch.setattr(web_app, "store", SiteStore(path))
-    client = TestClient(web_app.app)
+    monkeypatch.setattr(pages, "store", SiteStore(path))
+    client = TestClient(app)
     client.file = path
     return client
 
@@ -61,7 +62,7 @@ def test_results_are_grouped_and_explained(site):
     assert "Pune Developer" not in text and "Principal Engineer" not in text
     assert 'value="cities:Pune"' in text and "<b>+1</b>" in text   # the suggestion
     assert "1 ask for different experience" in text
-    assert 'href="https://a.com/fit" target="_blank" rel="noopener noreferrer"' in text
+    assert f'<a href="/jobs/{opening("fit").id}">Backend Developer</a>' in text
 
 
 def test_a_suggestion_button_adds_the_city(site):
@@ -74,7 +75,10 @@ def test_a_suggestion_button_adds_the_city(site):
 def test_enter_in_a_text_field_never_removes_or_adds_an_answer(site):
     """Browsers press the first submit button that belongs to the form."""
     def buttons(page: str) -> list[str]:
-        return re.findall(r"<button(?![^>]*type=\"button\")([^>]*)>", page)
+        inside = page[page.index('<form id="details"'):].split("</form>")[0]
+        rest = page.replace(inside, "")
+        return ([b for b in re.findall(r"<button([^>]*)>", rest) if 'form="details"' in b]
+                + re.findall(r"<button(?![^>]*type=\"button\")([^>]*)>", inside))
     assert buttons(site.get("/").text) == [' type="submit" class="main show"']
     first, *others = buttons(site.post("/", data={"years": "0", "cities": ["Bengaluru"]}).text)
     assert "name=" not in first
@@ -160,8 +164,8 @@ def test_a_resume_that_does_not_work_is_explained(site, data, status, reason):
 def test_show_more(tmp_path, monkeypatch):
     path = tmp_path / "openings.json"
     save_snapshot(snapshot(*[opening(str(n), title=f"Job number {n}", posted=TODAY) for n in range(30)]), path)
-    monkeypatch.setattr(web_app, "store", SiteStore(path))
-    client = TestClient(web_app.app)
+    monkeypatch.setattr(pages, "store", SiteStore(path))
+    client = TestClient(app)
     first = client.post("/", data={"years": "0"}).text
     assert first.count('class="opening"') == 18 and "Show more (12 left)" in first
     assert client.post("/", data={"years": "0", "limit": "60"}).text.count('class="opening"') == 30
@@ -177,7 +181,7 @@ def test_a_refreshed_file_is_picked_up_without_a_restart(site):
 
 def test_a_shared_link_has_a_preview_only_when_we_know_our_address(site, monkeypatch):
     assert "og:image" not in site.get("/").text
-    monkeypatch.setitem(web_app.templates.env.globals, "site_url", "https://jobs.example")
+    monkeypatch.setitem(pages.templates.env.globals, "site_url", "https://jobs.example")
     page = site.get("/").text
     assert '<meta property="og:image" content="https://jobs.example/static/share.png">' in page
     assert site.get("/static/share.png").headers["content-type"] == "image/png"
@@ -188,8 +192,8 @@ def test_a_shared_link_has_a_preview_only_when_we_know_our_address(site, monkeyp
 def test_text_from_job_boards_cannot_become_html(tmp_path, monkeypatch):
     path = tmp_path / "openings.json"
     save_snapshot(snapshot(opening("x", title="<script>alert(1)</script>", posted=TODAY)), path)
-    monkeypatch.setattr(web_app, "store", SiteStore(path))
-    page = TestClient(web_app.app).get("/")
+    monkeypatch.setattr(pages, "store", SiteStore(path))
+    page = TestClient(app).get("/")
     assert "<script>alert" not in page.text and "&lt;script&gt;alert" in page.text
 
 

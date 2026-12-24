@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import pytest
 from pydantic import ValidationError
 
-from matching.matcher import State, match, years_text
+from matching.matcher import State, compare, match, wishes_missed, years_text
 from matching.profile import Profile
 from openings.models import Opening
 from openings.requirements import FRESHER, PREFERRED, STATED, TITLE, UNKNOWN
@@ -150,3 +150,33 @@ def test_impossible_answers_are_refused(bad):
 def test_years_text():
     assert [years_text(0, 2), years_text(3, None), years_text(1, 1), years_text(2, 2)] == \
         ["0-2 years", "3+ years", "1 year", "2 years"]
+
+
+# ---- one opening, one company ---------------------------------------------------------------------
+
+def test_every_opening_can_be_explained_even_if_it_does_not_suit():
+    job = opening("x", min_years=6, max_years=None, cities=["Pune"], batches=[2020])
+    found = compare(job, Profile(grad_year=2027, skills=("Python",), cities=("Goa",), roles=("ml",), kinds=("internship",)), TODAY)
+    assert found.state is State.UNMET and "Python" in found.have
+    assert {check.about for check in found.checks if check.state is State.UNMET} == {"experience", "batch"}
+    assert len(wishes_missed(job, Profile(cities=("Goa",), roles=("ml",), kinds=("internship",)))) == 3
+    assert wishes_missed(job, Profile()) == []
+
+
+def test_the_list_and_the_single_page_agree():
+    jobs = [opening("fit"), opening("ask", min_years=None, max_years=None, years_basis=UNKNOWN), opening("near", min_years=1),
+            opening("no", min_years=9)]
+    me = Profile(skills=("Python",))
+    result = match(me, jobs, TODAY)
+    for group, state in ((result.fit, State.MET), (result.check, State.ASK), (result.near, State.NEAR)):
+        for one in group:
+            assert compare(one.opening, me, TODAY) == one and one.state is state
+    assert compare(jobs[-1], me, TODAY).state is State.UNMET
+
+
+def test_companies_are_counted_by_their_best_opening():
+    jobs = [opening("a", company="A"), opening("b", company="A", min_years=1), opening("c", company="B", min_years=1),
+            opening("d", company="C", min_years=9)]
+    found = match(Profile(), jobs, TODAY).by_company()
+    assert {name: (one.fit, one.near, one.state) for name, one in found.items()} == {
+        "A": (1, 1, State.MET), "B": (0, 1, State.NEAR)}

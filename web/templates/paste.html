@@ -1,0 +1,5 @@
+<ul class="paste" id="paste">
+  {% for label, text in paste %}
+  <li><button type="button" class="copy" data-copy="{{ text }}"><span>{{ label }}</span><b>{{ text }}</b></button></li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% import "icons.html" as icons %}
+{% block title %}{% if wish.text %}{{ wish.text }} - {% endif %}Openings - {{ site_name }}{% endblock %}
+{% block shared_title %}Software jobs and internships in India{% endblock %}
+
+{% macro box(name, value, label, on) %}
+<label class="circle"><input type="checkbox" form="search" name="{{ name }}" value="{{ value }}"{% if on %} checked{% endif %}><span>{{ label }}</span></label>
+{% endmacro %}
+{% macro pick(name, value, label, on) %}
+<label class="oval"><input type="radio" form="search" name="{{ name }}" value="{{ value }}"{% if on %} checked{% endif %}><span>{{ label }}</span></label>
+{% endmacro %}
+
+{% block main %}
+<main id="main" tabindex="-1" data-state="jobs">
+  <section class="summary short" id="summary">
+    <h1>{% if show == "me" %}{{ "{:,}".format(counts.me) }} opening{{ "" if counts.me == 1 else "s" }} for you{% else %}{{ "{:,}".format(counts.all) }} opening{{ "" if counts.all == 1 else "s" }}{% if not wish.text and not wish.filters %} in India{% endif %}{% endif %}</h1>
+    <form id="search" class="search" method="get" action="/jobs" role="search" data-live>
+      <label class="sr" for="q">Search by role, skill or company</label>
+      {{ icons.search() }}<input id="q" name="q" type="search" value="{{ wish.text }}" maxlength="100" placeholder="Role, skill or company" autocomplete="off" enterkeyhint="search">
+      {% if personal and show == "all" %}<input type="hidden" name="show" value="all">{% endif %}
+      {% if newest %}<input type="hidden" name="sort" value="new">{% endif %}
+      <button class="main">Search</button>
+    </form>
+    {% if not visitor and accounts_on %}<p class="hint"><a href="/signup">Create a profile</a> to see which of these you can apply to.</p>
+    {% elif visitor and not personal %}<p class="hint"><a href="/">Finish your profile</a> to see which of these you can apply to.</p>{% endif %}
+  </section>
+
+  <div class="layout">
+    <details class="filters" open>
+      <summary>Filters{% if wish.filters %} <b>{{ wish.filters }}</b>{% endif %}</summary>
+      <div class="filter-list">
+        <fieldset>
+          <legend>Type</legend>
+          <div class="circles">{% for key, label in kinds.items() %}{{ box("type", key, label, key in wish.kinds) }}{% endfor %}</div>
+        </fieldset>
+        <fieldset>
+          <legend>Experience asked</legend>
+          <div class="ovals">{{ pick("years", "", "Any", not wish.years) }}{% for key, label in years.items() %}{{ pick("years", key, label, wish.years == key) }}{% endfor %}</div>
+        </fieldset>
+        <fieldset>
+          <legend>City</legend>
+          <div class="circles">{{ box("city", "remote", "Remote", wish.remote) }}{% for city in cities %}{{ box("city", city, city, city in wish.cities) }}{% endfor %}</div>
+        </fieldset>
+        <fieldset>
+          <legend>Kind of work</legend>
+          <div class="circles">{% for key, label in roles.items() %}{{ box("role", key, label, key in wish.roles) }}{% endfor %}</div>
+        </fieldset>
+        <fieldset>
+          <legend>Posted</legend>
+          <div class="ovals">{{ pick("posted", "", "Any time", not wish.posted) }}{% for key, label in posted.items() %}{{ pick("posted", key, label, wish.posted == key) }}{% endfor %}</div>
+        </fieldset>
+        <button class="main apply" form="search">Show openings</button>
+        {% if wish.filters %}<p class="clear"><a href="/jobs{% if wish.text %}?q={{ wish.text | urlencode }}{% endif %}">Clear filters</a></p>{% endif %}
+      </div>
+    </details>
+
+    <div id="results" data-shown="{{ counts[show] }}">
+      <div class="bar">
+        {% if personal %}
+        <nav class="tabs-row" aria-label="Which openings">
+          <a href="{{ link(show="", page="") }}"{% if show == "me" %} aria-current="page"{% endif %}>For me <b>{{ "{:,}".format(counts.me) }}</b></a>
+          <a href="{{ link(show="all", page="") }}"{% if show == "all" %} aria-current="page"{% endif %}>All <b>{{ "{:,}".format(counts.all) }}</b></a>
+        </nav>
+        {% endif %}
+        <nav class="tabs-row sort" aria-label="Order">
+          {% if personal or wish.text %}
+          <a href="{{ link(sort="", page="") }}"{% if not newest %} aria-current="page"{% endif %}>Best first</a>
+          <a href="{{ link(sort="new", page="") }}"{% if newest %} aria-current="page"{% endif %}>Newest first</a>
+          {% else %}<span>Newest first</span>{% endif %}
+        </nav>
+      </div>
+      {% if cards %}
+      <ol class="openings">{% for m in cards %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
+      {{ parts.turning(number, last, link) }}
+      {% else %}
+      <div class="empty">
+        <h2>Nothing found</h2>
+        <p>{% if personal and show == "me" and counts.all %}None of the {{ counts.all }} openings in this search suit your profile. <a href="{{ link(show="all", page="") }}">See them anyway</a>.{% else %}Try fewer filters, or another word. Openings change every day.{% endif %}</p>
+        <p><a class="quiet" href="/jobs">Start again</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

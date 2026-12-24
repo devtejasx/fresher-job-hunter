@@ -1,3 +1,4 @@
+{% import "icons.html" as icons %}
 {# Pieces used on both the start page and the results page. #}
 
 {% macro circle(name, value, label, on) %}
@@ -81,19 +82,68 @@
 </div>
 {% endmacro %}
 
-{% macro opening(m, today) %}
+{% macro initial(name, big=false) %}<span class="initial t{{ tone(name) }}{% if big %} big{% endif %}" aria-hidden="true">{{ name[0] | upper }}</span>{% endmacro %}
+
+{# "Save" on a card. Without the script it is a normal form. #}
+{% macro keep(o) %}
+{% if accounts_on %}
+{% set stage = visitor.stages.get(o.id) if visitor else none %}
+<form class="keep" method="post" action="/jobs/{{ o.id }}/{{ "forget" if stage == "saved" else "track" }}" data-job="{{ o.id }}">
+  {% if stage and stage != "saved" %}<a class="stage {{ stage }}" href="/my-jobs">{{ {"applied": "Applied", "interview": "Interview", "offer": "Offer", "closed": "Not selected"}[stage] }}</a>
+  {% else %}<button aria-pressed="{{ "true" if stage else "false" }}" aria-label="Save {{ o.title }} at {{ o.company }}" title="Save">{{ icons.bookmark() }}</button>{% endif %}
+</form>
+{% endif %}
+{% endmacro %}
+
+{# One opening. Without a profile there are no circles, only what the company asks. #}
+{% macro opening(m, today, new=false, facts="") %}
 {% set o = m.opening %}
 <li class="opening" data-seen="{{ [o.first_seen, o.posted or o.first_seen] | min }}">
-  <p class="who"><span class="initial t{{ tone(o.company) }}" aria-hidden="true">{{ o.company[0] | upper }}</span><b>{{ o.company }}</b><span class="when">{% if o.posted %}{{ ago(o.posted, today) }}{% else %}found {{ ago(o.first_seen, today) }}{% endif %}</span></p>
-  <h3><a href="{{ o.url }}" target="_blank" rel="noopener noreferrer">{{ o.title }}<span class="sr"> (opens {{ o.company }}'s page in a new tab)</span></a></h3>
+  <p class="who">{{ initial(o.company) }}<a href="/companies/{{ slugs[o.company] }}">{{ o.company }}</a><span class="when">{% if new %}<span class="new">New</span>{% endif %}{% if o.posted %}{{ ago(o.posted, today) }}{% else %}found {{ ago(o.first_seen, today) }}{% endif %}</span></p>
+  <h3><a href="/jobs/{{ o.id }}">{{ o.title }}</a></h3>
   <p class="where">{{ m.place }}<span>{{ kind_labels[o.kind] }}</span>{% if o.deadline %}<span>Apply by {{ o.deadline.strftime("%d %b") }}</span>{% endif %}</p>
   {% if m.have or m.missing %}
-  <p class="skills">{% if m.have %}<span class="sr">You have </span>{% for s in m.have[:6] %}<span class="have">{{ s }}</span> {% endfor %}{% endif %}{% set room = [6 - m.have[:6] | length, 2] | max %}{% if m.missing %}<span class="sr">It also mentions </span>{% for s in m.missing[:room] %}<span>{{ s }}</span> {% endfor %}{% if m.missing | length > room %}<span class="rest">+{{ m.missing | length - room }}</span>{% endif %}{% endif %}</p>
+  <p class="skills">{% if m.have %}<span class="sr">You have </span>{% for s in m.have[:6] %}<span class="have">{{ s }}</span> {% endfor %}{% endif %}{% set room = [6 - m.have[:6] | length, 2] | max %}{% if m.missing %}<span class="sr">{% if m.have %}It also mentions {% else %}It mentions {% endif %}</span>{% for s in m.missing[:room] %}<span>{{ s }}</span> {% endfor %}{% if m.missing | length > room %}<span class="rest">+{{ m.missing | length - room }}</span>{% endif %}{% endif %}</p>
   {% endif %}
+  <div class="last">
+    {% if facts %}<p class="asks">{{ facts }}</p>{% else %}{{ checks(m.checks) }}{% endif %}
+    {{ keep(o) }}
+  </div>
+</li>
+{% endmacro %}
+
+{% macro checks(items) %}
+<ul class="checks">
+  {% for c in items %}
+  <li class="{{ c.state.value }}"><span class="sr">{{ {"met": "You meet this:", "ask": "Check this:", "near": "Just short:", "unmet": "You do not meet this:"}[c.state.value] }} </span>{{ c.text }}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# One company. "one" says how many of its openings suit the visitor. #}
+{% macro company(c, one=none, personal=false) %}
+<li class="company">
+  <p class="who">{{ initial(c.name) }}<span class="field-name">{{ c.field }}</span></p>
+  <h3><a href="/companies/{{ c.slug }}">{{ c.name }}</a></h3>
+  {% if c.about %}<p class="about">{{ c.about }}</p>{% endif %}
+  <p class="where">{% if c.openings %}{{ names(c.cities, 2) if c.cities else ("Remote" if c.remote else "India") }}{% endif %}</p>
   <ul class="checks">
-    {% for c in m.checks %}
-    <li class="{{ c.state.value }}"><span class="sr">{{ {"met": "You meet this:", "ask": "Check this:", "near": "Just short:"}[c.state.value] }} </span>{{ c.text }}</li>
-    {% endfor %}
+    {% if not c.openings %}<li class="none">No openings today</li>
+    {% elif personal and one and one.fit %}<li class="met">{{ one.fit }} of {{ c.openings | length }} opening{{ "" if c.openings | length == 1 else "s" }} fit{{ "s" if one.fit == 1 else "" }} you</li>
+    {% elif personal and one and one.check %}<li class="ask">{{ one.check }} of {{ c.openings | length }} to check first</li>
+    {% elif personal and one and one.near %}<li class="near">{{ one.near }} of {{ c.openings | length }} one year short</li>
+    {% else %}<li class="none">{{ c.openings | length }} opening{{ "" if c.openings | length == 1 else "s" }}{% if not personal and c.junior %}, {{ c.junior }} open to freshers{% endif %}</li>{% endif %}
   </ul>
 </li>
+{% endmacro %}
+
+{# "Page 2 of 9" under a long list. #}
+{% macro turning(number, last, link) %}
+{% if last > 1 %}
+<nav class="turning" aria-label="Pages">
+  {% if number > 1 %}<a class="quiet" href="{{ link(page=(number - 1) | string if number > 2 else "") }}" rel="prev">Previous</a>{% else %}<span></span>{% endif %}
+  <span>Page {{ number }} of {{ last }}</span>
+  {% if number < last %}<a class="quiet" href="{{ link(page=(number + 1) | string) }}" rel="next">Next</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
 {% endmacro %}

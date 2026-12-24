@@ -1,11 +1,13 @@
-# Keeps the website's openings fresh. Runs every morning on GitHub's computers.
+# Keeps the website's openings fresh. Runs every night on GitHub's computers.
 # It needs no secrets, no Firecrawl credits and no setup: once this repository
 # is on GitHub and connected to Vercel, the site updates itself every day.
 name: Refresh openings
 
 on:
   schedule:
-    - cron: "30 0 * * *"         # 00:30 UTC = 06:00 IST, every day
+    # 21:17 UTC = 02:47 IST. GitHub can start hours late when it is busy, so this
+    # leaves room to be done by morning.
+    - cron: "17 21 * * *"
   workflow_dispatch:             # adds a "Run workflow" button on the Actions tab
 
 permissions:

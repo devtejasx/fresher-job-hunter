@@ -3,9 +3,10 @@
 import io
 
 import pytest
-from pypdf import PdfReader, PdfWriter
+from pypdf import PageObject, PdfReader, PdfWriter
+from pypdf.annotations import Link
 
-from web.resume import ResumeError, text_from_pdf
+from web.resume import ResumeError, read_pdf, text_from_pdf
 
 RESUME = ("Asha Example", "B.Tech Computer Science, Example University, 2023 - 2027", "CGPA: 8.1",
           "Skills: Python, Java, SQL, React")
@@ -42,6 +43,20 @@ def locked(data: bytes, password: str) -> bytes:
 def test_the_text_comes_out():
     text = text_from_pdf(pdf(*RESUME))
     assert all(line in text for line in RESUME)
+
+
+def test_half_characters_are_dropped(monkeypatch):
+    monkeypatch.setattr(PageObject, "extract_text", lambda self: "Asha\ud800 Rao\0, Python, SQL and many other skills for work")
+    assert read_pdf(pdf(*RESUME)).text.startswith("Asha Rao, Python")
+
+
+def test_links_behind_words_are_found_and_strange_ones_do_no_harm():
+    writer = PdfWriter(clone_from=PdfReader(io.BytesIO(pdf(*RESUME))))
+    writer.add_annotation(0, Link(rect=(0, 0, 9, 9), url="https://github.com/asha-codes"))
+    writer.add_annotation(0, Link(rect=(0, 0, 9, 9), target_page_index=0))
+    out = io.BytesIO()
+    writer.write(out)
+    assert read_pdf(out.getvalue()).links == ("https://github.com/asha-codes",)
 
 
 def test_only_opening_without_a_password_is_possible():

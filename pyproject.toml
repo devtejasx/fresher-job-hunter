@@ -3,12 +3,13 @@
 # tests/test_deploy.py checks that both files ask for the same versions.
 [project]
 name = "fresher-job-hunter"
-version = "0.4.0"
-description = "Shows Indian freshers the software openings they are eligible for"
+version = "0.5.0"
+description = "Shows Indian freshers the software openings and companies they can apply to"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi==0.168.4",
     "jinja2==3.1.6",
+    "psycopg[binary]==3.3.11",
     "pydantic==2.14.4",
     "pypdf==7.4.2",
     "python-dotenv==1.2.4",

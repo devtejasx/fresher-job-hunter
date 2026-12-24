@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "fields.html" as fields %}
+{% block title %}Log in - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" class="door">
+  <h1>Log in</h1>
+  <form class="card" method="post" action="/login" novalidate>
+    {% if error %}<p class="error" id="login-error" role="alert">{{ error }}</p>{% endif %}
+    {{ fields.text("email", "Email", email, type="email", auto="username", mode="email", most=254, needed=true) }}
+    {{ fields.password("password", "Password", "current-password") }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="hidden" name="save" value="{{ save }}">
+    <button class="main">Log in</button>
+    <p class="note"><a href="/forgot">Forgot your password?</a></p>
+  </form>
+  <p class="other">New here? <a href="/signup{% if save %}?save={{ save }}{% endif %}">Create your profile</a></p>
+  <div class="skyline" aria-hidden="true"></div>
+</main>
+{% endblock %}

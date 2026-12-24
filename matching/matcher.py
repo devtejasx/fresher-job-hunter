@@ -62,6 +62,26 @@ class Match:
     place: str
     score: float
 
+    @property
+    def state(self) -> State:
+        """The worst check decides which circle the opening gets."""
+        found = {check.state for check in self.checks}
+        return next((state for state in (State.UNMET, State.NEAR, State.ASK) if state in found), State.MET)
+
+
+@dataclass
+class CompanyMatch:
+    """How many openings of one company suit the visitor."""
+
+    fit: int = 0
+    check: int = 0
+    near: int = 0
+
+    @property
+    def state(self) -> State:
+        """Its best opening decides which circle the company gets."""
+        return State.MET if self.fit else State.ASK if self.check else State.NEAR
+
 
 @dataclass(frozen=True)
 class Suggestion:
@@ -84,6 +104,15 @@ class MatchResult:
     @property
     def shown(self) -> int:
         return len(self.fit) + len(self.check) + len(self.near)
+
+    def by_company(self) -> dict[str, CompanyMatch]:
+        """Company name -> how many of its openings suit the visitor. Companies with none are left out."""
+        found: dict[str, CompanyMatch] = {}
+        for name in ("fit", "check", "near"):
+            for one in getattr(self, name):
+                company = found.setdefault(one.opening.company, CompanyMatch())
+                setattr(company, name, getattr(company, name) + 1)
+        return found
 
 
 # ------------------------------------------------ what the job asks for
@@ -227,6 +256,43 @@ def _score(job: Opening, have: int, profile: Profile, today: date) -> float:
 
 # -------------------------------------------------------------- the matcher
 
+def _checks(job: Opening, profile: Profile, today: date) -> tuple[Check, ...]:
+    checks = [check_experience(job, profile), check_batch(job, profile), check_marks(job, profile),
+              check_start(job, profile, today), check_age(job, today)]
+    if job.college:
+        checks.append(Check("college", State.ASK, job.college))
+    return tuple(check for check in checks if check is not None)
+
+
+def _matched(job: Opening, checks: tuple[Check, ...], profile: Profile, skills: set[str], today: date) -> Match:
+    have = tuple(skill for skill in job.skills if skill in skills)
+    return Match(
+        opening=job,
+        checks=checks,
+        have=have,
+        missing=tuple(skill for skill in job.skills if skill not in skills),
+        place=describe_places(job.cities, job.remote),
+        score=_score(job, len(have), profile, today),
+    )
+
+
+def compare(job: Opening, profile: Profile, today: date) -> Match:
+    """One opening next to one visitor, whether it suits them or not."""
+    return _matched(job, _checks(job, profile, today), profile, set(profile.skills), today)
+
+
+def wishes_missed(job: Opening, profile: Profile) -> list[str]:
+    """What the visitor asked for and this opening does not offer."""
+    missed = []
+    if not _kind_wanted(job, profile):
+        missed.append("Not the type of job you chose")
+    if not _role_wanted(job, profile):
+        missed.append("Not the kind of work you chose")
+    if not _place_wanted(job, profile):
+        missed.append("Not in a city you chose")
+    return missed
+
+
 def match(profile: Profile, openings: Iterable[Opening], today: date) -> MatchResult:
     """Sort all openings for one visitor."""
     result = MatchResult()
@@ -236,12 +302,7 @@ def match(profile: Profile, openings: Iterable[Opening], today: date) -> MatchRe
     for job in openings:
         if job.deadline is not None and job.deadline < today:
             continue
-        checks = [check_experience(job, profile), check_batch(job, profile),
-                  check_marks(job, profile), check_start(job, profile, today),
-                  check_age(job, today)]
-        if job.college:
-            checks.append(Check("college", State.ASK, job.college))
-        known = tuple(c for c in checks if c is not None)
+        known = _checks(job, profile, today)
 
         unmet = next((c for c in known if c.state is State.UNMET), None)
         if unmet:
@@ -266,15 +327,7 @@ def match(profile: Profile, openings: Iterable[Opening], today: date) -> MatchRe
                         more["remote", "yes", "Remote"] += 1
             continue
 
-        have = tuple(s for s in job.skills if s in skills)
-        found = Match(
-            opening=job,
-            checks=known,
-            have=have,
-            missing=tuple(s for s in job.skills if s not in skills),
-            place=describe_places(job.cities, job.remote),
-            score=_score(job, len(have), profile, today),
-        )
+        found = _matched(job, known, profile, skills, today)
         if near:
             result.near.append(found)
         elif any(c.state is State.ASK for c in known):

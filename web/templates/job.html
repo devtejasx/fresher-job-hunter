@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% import "icons.html" as icons %}
+{% block title %}{{ job.title }} at {{ job.company }} - {{ site_name }}{% endblock %}
+{% block shared_title %}{{ job.title }} at {{ job.company }}{% endblock %}
+{% set verdicts = {
+  "met": ("You can apply", "You meet the experience, graduation year and marks they ask for."),
+  "ask": ("Check first", "Nothing rules you out, but something is left open."),
+  "near": ("One year short", "They ask for a little more experience than you have. Worth a try when the rest fits."),
+  "unmet": ("Not for you yet", "They ask for something you do not have."),
+} %}
+{% set stage = visitor.stages.get(job.id) if visitor else none %}
+
+{% block main %}
+<main id="main" tabindex="-1" data-state="job">
+  <section class="summary short">
+    <p class="who">{{ parts.initial(job.company, true) }}<a href="/companies/{{ company.slug }}">{{ job.company }}</a></p>
+    <h1>{{ job.title }}</h1>
+    <p class="lead facts">{{ card.place }}<span>{{ kind_labels[job.kind] }}</span><span>{{ role }}</span><span>{% if job.posted %}Posted {{ ago(job.posted, today) }}{% else %}Found {{ ago(job.first_seen, today) }}{% endif %}</span>{% if job.deadline %}<span>Apply by {{ job.deadline.strftime("%d %B") }}</span>{% endif %}</p>
+  </section>
+
+  <div class="layout wide-first">
+    <div>
+      {% if personal %}
+      <section class="verdict {{ card.state.value }}" aria-labelledby="verdict">
+        <i class="big {{ card.state.value }}"></i>
+        <div>
+          <h2 id="verdict">{{ verdicts[card.state.value][0] }}</h2>
+          <p>{{ verdicts[card.state.value][1] }}</p>
+          {{ parts.checks(card.checks) }}
+          {% for text in missed %}<p class="note">{{ text }}.</p>{% endfor %}
+        </div>
+      </section>
+      {% else %}
+      <section class="verdict" aria-labelledby="verdict">
+        <div>
+          <h2 id="verdict">What they ask for</h2>
+          <ul class="plain">
+            <li>{{ asks(job) }}</li>
+            {% if job.batches %}<li>For {{ job.batches | join(", ") }} graduates</li>{% endif %}
+            {% if job.cgpa is not none %}<li>{{ "{:g}".format(job.cgpa) }} CGPA or more</li>{% elif job.marks_quote %}<li>Marks: {{ job.marks_quote }}</li>{% endif %}
+            {% if job.college %}<li>{{ job.college }}</li>{% endif %}
+          </ul>
+          {% if accounts_on and not visitor %}<p><a href="/signup?save={{ job.id }}">Create your profile</a> to see whether you can apply.</p>{% elif visitor %}<p><a href="/">Finish your profile</a> to see whether you can apply.</p>{% endif %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if job.skills %}
+      <section class="group" aria-labelledby="skills">
+        <h2 id="skills">Skills they mention</h2>
+        {% if personal %}
+        {% if card.have %}<h3 class="small">You have {{ card.have | length }} of {{ job.skills | length }}</h3><p class="skills">{% for s in card.have %}<span class="have">{{ s }}</span> {% endfor %}</p>{% endif %}
+        {% if card.missing %}<h3 class="small">{% if card.have %}Not in your profile{% else %}None of these are in your profile{% endif %}</h3><p class="skills">{% for s in card.missing %}<span>{{ s }}</span> {% endfor %}</p><p class="note">Know one of them? <a href="/profile/edit/skills">Add it to your profile</a>.</p>{% endif %}
+        {% else %}
+        <p class="skills">{% for s in job.skills %}<span>{{ s }}</span> {% endfor %}</p>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <section class="group" aria-labelledby="source">
+        <h2 id="source">Read the full posting</h2>
+        <p class="intro">{% if job.years_quote %}About experience they write: "{{ job.years_quote }}". {% endif %}The tasks, pay and everything else are on {{ job.company }}'s own page. We only pick out the facts, and can get them wrong.</p>
+      </section>
+
+      {% if similar %}
+      <section class="group" aria-labelledby="similar">
+        <h2 id="similar">Similar at other companies</h2>
+        <ol class="openings">{% for m in similar %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
+      </section>
+      {% endif %}
+      {% if also %}
+      <section class="group" aria-labelledby="also">
+        <div class="heading"><h2 id="also">Also at {{ job.company }}</h2><a class="quiet" href="/companies/{{ company.slug }}">All {{ company.openings | length }}</a></div>
+        <ol class="openings">{% for m in also %}{{ parts.opening(m, today, facts="" if personal else asks(m.opening)) }}{% endfor %}</ol>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="side" aria-label="Apply">
+      <section class="panel act" data-job="{{ job.id }}">
+        <a class="main apply-link" href="{{ job.url }}" target="_blank" rel="noopener noreferrer">Apply at {{ job.company }}<span class="sr"> (opens in a new tab)</span></a>
+        {% if accounts_on %}
+        <div class="asked" hidden><p><b>Did you apply?</b></p></div>
+        {% if stage %}
+        <p class="now">In My jobs: <a href="/my-jobs">{{ stages[stage] }}</a></p>
+        {% endif %}
+        <div class="row">
+          {% if not stage %}<form method="post" action="/jobs/{{ job.id }}/track"><button class="quiet">{{ icons.bookmark() }}Save</button></form>{% endif %}
+          {% if stage in (none, "saved") %}<form method="post" action="/jobs/{{ job.id }}/track" class="applied"><input type="hidden" name="stage" value="applied"><button class="quiet">I applied</button></form>{% endif %}
+          {% if stage %}<form method="post" action="/jobs/{{ job.id }}/forget"><button class="quiet">Remove</button></form>{% endif %}
+        </div>
+        {% endif %}
+      </section>
+      {% if paste %}
+      <section class="panel">
+        <h2>Ready to paste</h2>
+        <p>For the company's form. Tap a line to copy it.</p>
+        {% include "paste.html" %}
+      </section>
+      {% endif %}
+      <section class="panel">
+        <h2>{{ job.company }}</h2>
+        {% if company.about %}<p>{{ company.about }}</p>{% endif %}
+        <p><a href="/companies/{{ company.slug }}">What else they are hiring for</a></p>
+      </section>
+    </aside>
+  </div>
+</main>
+{% endblock %}

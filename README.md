@@ -4,13 +4,21 @@
 
 **Open it: <https://fresher-job-hunter.vercel.app>**
 
-![The start page](docs/start.png)
+![Your companies](docs/dashboard.png)
 
-A visitor describes themselves in a sentence, uploads their resume, or answers five short
-steps. The site compares that with what ~270 companies ask for and shows the software jobs
-and internships in India they can apply to, with the reason for each one.
+You create a profile once: education, skills, experience, what you want, contact details. The
+site compares it with what about 280 companies ask for, and shows **how many companies have an
+opening for you**, which ones, and why. It is a job portal for software freshers in India:
 
-There is no sign-up, and nothing a visitor types or uploads is stored.
+* **Your companies**: one circle per company that is hiring. Filled means you can apply today.
+* **Company database**: what each company does, where it is, what it asks for and every opening.
+* **Search**: all openings, by role, skill, company, city, experience and date.
+* **My jobs**: save openings, mark where you applied, keep notes, follow companies.
+* **Ready to paste**: marks, links and phone number, one tap to copy into a company's form.
+* **Accounts**: sign up, log in, log out, settings, download or delete everything.
+
+Without an account there is still the **quick check**: describe yourself in a sentence, upload a
+resume or answer five short steps, and see matching openings. Nothing about that is stored.
 
 The project also has a second part: **email alerts for one person** (you), which use
 Firecrawl to read company career pages. The two parts share code but work separately.
@@ -19,10 +27,10 @@ Firecrawl to read company career pages. The two parts share code but work separa
 |---|---|---|
 | For | everyone who opens it | you |
 | Reads | public job boards of 285 companies (free) | career pages with Firecrawl (credits) |
-| Filters by | what each visitor fills in | `config/filters.toml` |
-| Needs | nothing | Firecrawl key, Gmail App Password |
+| Filters by | each person's profile | `config/filters.toml` |
+| Needs | a database for the accounts (free) | Firecrawl key, Gmail App Password |
 
-**Put your own copy online: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (free, about 10 minutes).
+**Put your own copy online: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (free, about 15 minutes).
 
 ## Try it on your computer
 
@@ -45,7 +53,8 @@ python -m pip install -r requirements-dev.txt
 
 ```
 job boards  ->  collect  ->  read the facts  ->  openings.json  ->  match  ->  page
-            (once a day, python main.py openings)               (for every visitor)
+            (once a day, python main.py openings)                     ^
+                                             accounts database  ->  profile
 ```
 
 ### 1. Collect (`openings/`)
@@ -97,29 +106,65 @@ not a wish.
 Everything else is hidden, and the page says how many and why. If an opening fits except for
 one wish, it becomes a suggestion: *"See more by adding Pune +8"*.
 
-### 4. Show (`web/`)
+### 4. The company database (`openings/companies.py`)
 
-FastAPI and Jinja2 templates. The pages work without JavaScript; one small script adds the
-live count, the step-by-step questions, filters that update the list as you tap, and the resume
-upload. It remembers answers in the visitor's own browser.
+![The company database](docs/companies.png)
+
+Put together whenever the openings are refreshed, from two files: `config/company_facts.toml` (what
+each company does, in one plain line, and its field) and `openings.json` (what it is hiring for
+today). `openings/search.py` is the search box: it knows that "reactjs" is React, "bangalore" is
+Bengaluru, and that a developer, an engineer and an SDE are the same job.
+
+### 5. Accounts (`accounts/`)
 
 | File | What it does |
 |---|---|
-| `app.py` | the pages and their addresses |
-| `form.py` | reads the answers, whichever way they were given |
-| `resume.py` | gets the text out of a PDF, in memory |
-| `site.py` | the openings and the choices on the form |
-| `templates/` | `start.html`, `results.html`, and the pieces they share in `parts.html` |
-| `static/` | styles, script, font and the skyline drawing |
+| `database.py` | opens the database and creates its tables: a SQLite file on your computer, Postgres online |
+| `security.py` | password hashes, recovery codes, random keys |
+| `users.py` | sign up, log in, stay logged in, log out, delete |
+| `limits.py` | stops people from guessing passwords |
+| `profile.py` | the profile, what is still missing, and the details ready to paste |
+| `resume_reader.py` | fills the empty parts of a profile from a resume |
+| `lists.py` | saved openings and followed companies |
 
-**Privacy:** answers and resumes are sent as POST, used once and forgotten. They are never stored,
-logged or put in a web address. There are no cookies, no trackers and no third-party files.
+On your computer everything is in `data/accounts.db` (git-ignored). Six tables: `users`, `sessions`,
+`profiles`, `tracked_jobs`, `followed_companies` and `attempts`.
+
+The site sends no email. So instead of a "forgot password" email, everyone gets a **recovery code**
+once, when they sign up. It works one time and is then replaced by a new one.
+
+### 6. Show (`web/`)
+
+FastAPI and Jinja2 templates. Every page works without JavaScript; the scripts add live filters,
+saving without leaving the page, copy buttons and the resume upload.
+
+| File | What it does |
+|---|---|
+| `app.py` | puts the parts together, security headers, pages for when something goes wrong |
+| `home.py` | the first page: quick check, or your companies when you are logged in |
+| `quick.py`, `form.py` | the quick check without an account |
+| `account.py` | sign up, log in, log out, forgotten password, settings |
+| `profile_pages.py`, `profile_form.py` | the profile, step by step |
+| `browse.py` | search, openings, companies, My jobs |
+| `pages.py` | what all pages share: who is visiting, forms, messages |
+| `templates/`, `static/` | the pages, styles, scripts, font and drawings |
+
+### How accounts are protected
+
+* Passwords are stored as slow, salted hashes (scrypt), never as text. Easy ones are refused.
+* The login cookie cannot be read by scripts and is only sent over HTTPS. The database holds a hash
+  of it, so a stolen copy of the database logs nobody in.
+* After 10 wrong passwords an account rests for 15 minutes for that visitor.
+* Forms sent from other websites are refused, and only this site's own scripts can run.
+* Changing the password logs out all other devices. Important changes ask for the password again.
+* Nobody but the person can see a profile. One click downloads everything, one deletes it.
 
 ## Change things without touching Python
 
 | To... | Edit |
 |---|---|
 | add or remove a company | `config/boards.toml` (the file explains how) |
+| change what the site says about a company | `config/company_facts.toml` |
 | add a skill | `config/skills.toml` |
 | change your own alert filters | `config/filters.toml` |
 
@@ -149,9 +194,10 @@ The step-by-step scripts from the learning phases are still in `scripts/`.
 ```
 main.py           every command
 config/           boards.toml, skills.toml (website) - filters.toml, companies.toml (alerts), settings
-openings/         collect openings from job boards and read their facts
+openings/         collect openings from job boards, read their facts, companies, search
 matching/         understand one visitor and compare them with every opening
-web/              the website: app.py, form.py, resume.py, templates/, static/, data/openings.json
+accounts/         sign up, log in, profiles, saved jobs and their database
+web/              the website: pages, templates/, static/, data/openings.json
 scraper/ extraction/ discovery/ filters/ pipeline/     the Firecrawl pipeline
 database/ notifications/     SQLite storage, Gmail alerts and digest
 scheduler/        the tasks and the timer
@@ -163,18 +209,19 @@ docs/             DEPLOYMENT.md
 ## Tests
 
 ```powershell
-python -m pytest            # about 10 seconds
+python -m pytest            # about a minute
 ```
 
 They cover the traps found in real postings ("Indianapolis, Indiana" is not in India, "15 years
 of full time education" is not work experience, "5+ years, preferably in fintech" does need 5
-years), the daily refresh, visitors' sentences and resumes, every matching rule, the pages, safety
-(HTML injection, oversized requests, nothing logged) and mistakes that would only show after going
-online.
+years), the daily refresh, visitors' sentences and resumes, every matching rule, the whole way from
+signing up to deleting an account, safety (password guessing, forms from other websites, HTML
+injection, one person never sees another's data, nothing logged) and mistakes that would only show
+after going online. GitHub runs the accounts tests on Postgres as well.
 
 ## Being a good guest
 
 - robots.txt is checked before every page, and requests to each site are spaced out.
 - The site shows facts and links to the company's page. It does not copy job descriptions.
 - It never applies for anyone, never logs in anywhere and never solves CAPTCHAs.
-- Secrets live only in `.env` (git-ignored) or GitHub Secrets. The website needs none.
+- Secrets live only in `.env` (git-ignored), GitHub Secrets or Vercel's settings, never in the code.

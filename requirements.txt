@@ -9,4 +9,5 @@ apscheduler==3.11.3      # runs the job search on a timer (Phase 6)
 fastapi==0.168.4         # the website
 jinja2==3.1.6            # the website's page templates
 pypdf==7.4.2             # reads the text of an uploaded resume
+psycopg[binary]==3.3.11  # the accounts database online (Postgres)
 uvicorn==0.58.0          # runs the website on this computer

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "fields.html" as fields %}
+{% block title %}Create your profile - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" class="door">
+  <h1>Create your profile</h1>
+  <p class="lead">{% if save %}Then we save that opening for you, and show which others you can apply to.{% elif answers %}We start it with the answers you just gave.{% else %}Tell us about yourself once. We show which companies have an opening for you, every day.{% endif %}</p>
+  <form class="card" method="post" action="/signup" novalidate>
+    {% if errors.form %}<p class="error" role="alert">{{ errors.form }}</p>{% endif %}
+    {{ fields.text("name", "Your name", name, error=errors.name, auto="name", most=80, needed=true) }}
+    {{ fields.text("email", "Email", email, error=errors.email, type="email", auto="email", mode="email", most=254, needed=true, hint="You log in with it. We never send you anything.") }}
+    {{ fields.password("password", "Password", "new-password", error=errors.password, hint="At least 8 characters. Three or four random words work well.") }}
+    <input type="hidden" name="answers" value="{{ answers }}">
+    <input type="hidden" name="save" value="{{ save }}">
+    <button class="main">Create profile</button>
+    <p class="note">For people aged 18 and over. We keep your profile until you delete it, and show it to nobody. <a href="/privacy">Privacy</a></p>
+  </form>
+  <p class="other">Already have a profile? <a href="/login{% if save %}?save={{ save }}{% endif %}">Log in</a></p>
+  <div class="skyline" aria-hidden="true"></div>
+</main>
+{% endblock %}

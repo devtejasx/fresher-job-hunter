@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Privacy - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" data-state="privacy">
+  <section class="summary short">
+    <h1>Privacy</h1>
+    <p class="lead">Short, because there is little to tell. Your details are used to find openings for you, and for nothing else.</p>
+  </section>
+  <div class="reading">
+    <h2>Without a profile</h2>
+    <p>The quick check reads your answers or your resume, uses them once and forgets them. Nothing is stored. Your own browser remembers your last answers so you do not have to type them again; "Start over" clears them.</p>
+    <h2>With a profile</h2>
+    <p>We keep what you type into your profile, your name and email address, the openings you save, your notes, the companies you follow, and when you last used each device. From a resume we take the facts you see in the form; the file itself is not kept. Your password is stored only as a hash, which cannot be turned back into the password.</p>
+    <h2>Who can see it</h2>
+    <p>You. No company, college or other visitor can see your profile, and we never sell or share it. The person who runs this site can technically open the database, and does so only to repair it.</p>
+    <h2>Where it is</h2>
+    <p>The site runs on Vercel and the accounts are in a Neon Postgres database in Singapore. The connection is always encrypted.</p>
+    <h2>Cookies</h2>
+    <p>One cookie keeps you logged in for 30 days after your last visit, and one shows short messages like "Saved". There are no advertising or tracking cookies, and nothing is loaded from other companies.</p>
+    <h2>Too many tries</h2>
+    <p>To stop people from guessing passwords we count tries to log in. For that we keep a scrambled form of your network address, for a day or so.</p>
+    <h2>Your choices</h2>
+    <p>In <a href="/settings">Settings</a> you can change everything, download all of it as a file, and delete your account. Deleting takes effect at once. Profiles are for people aged 18 and over.</p>
+    <h2>Questions</h2>
+    <p>Ask in public on <a href="{{ source_code }}/issues" rel="noopener noreferrer">the project's page</a>, where you can also read the source code. Please do not post personal details there.</p>
+  </div>
+</main>
+{% endblock %}

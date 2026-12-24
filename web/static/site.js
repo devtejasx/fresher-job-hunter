@@ -115,9 +115,9 @@
   }
 
   document.addEventListener("submit", async (event) => {
-    if (event.target.id !== "details") return;
-    event.preventDefault();
     const button = event.submitter, name = button?.name;
+    if (event.target.id !== "details" || button?.hasAttribute("formaction")) return;
+    event.preventDefault();
     if (name === "limit") {
       // "Show more": go on at the first opening that was not there before.
       const group = button.closest(".group"), title = group.getAttribute("aria-labelledby");

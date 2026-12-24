@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block title %}My jobs - {{ site_name }}{% endblock %}
+{% block main %}
+<main id="main" tabindex="-1" data-state="my-jobs">
+  <section class="summary short">
+    <h1>My jobs</h1>
+    <p class="lead">{% if total %}{{ total }} opening{{ "" if total == 1 else "s" }} you saved or applied to.{% else %}Openings you save or apply to are kept here.{% endif %}</p>
+  </section>
+  <div class="plain-layout">
+    {% if not total %}
+    <div class="empty">
+      <h2>Nothing here yet</h2>
+      <p>Save an opening while you look around. After you apply, press "I applied", and write down who referred you or when to ask again.</p>
+      <p><a class="main" href="/jobs">Find openings</a></p>
+    </div>
+    {% endif %}
+    {% for key, label, jobs in groups %}
+    <section class="group" id="{{ key }}" aria-labelledby="{{ key }}-title">
+      <h2 id="{{ key }}-title"><span class="number">{{ jobs | length }}</span> {{ label }}</h2>
+      <ul class="tracked">
+        {% for job in jobs %}
+        <li>
+          <div class="what">
+            {{ parts.initial(job.company) }}
+            <div>
+              <h3>{% if job.job_id in open_ids %}<a href="/jobs/{{ job.job_id }}">{{ job.title }}</a>{% else %}{{ job.title }}{% endif %}</h3>
+              <p class="where">{% if job.company in slugs %}<a href="/companies/{{ slugs[job.company] }}">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}<span>{{ job.place }}</span><span>{{ "Saved" if key == "saved" else "Changed" }} {{ ago(job.changed, today) }}</span></p>
+              {% if job.job_id not in open_ids %}<p class="gone">The company took this opening down.</p>{% endif %}
+            </div>
+          </div>
+          <form class="move" method="post" action="/my-jobs/{{ job.job_id }}">
+            <div class="field"><label for="stage-{{ job.job_id }}">Step</label><select id="stage-{{ job.job_id }}" name="stage">{% for value, text in stages.items() %}<option value="{{ value }}"{% if value == key %} selected{% endif %}>{{ text }}</option>{% endfor %}</select></div>
+            <div class="field"><label for="note-{{ job.job_id }}">Note</label><input id="note-{{ job.job_id }}" name="note" type="text" value="{{ job.note }}" maxlength="{{ max_note }}" autocomplete="off" placeholder="Referred by, follow up on"></div>
+            <button class="quiet">Save</button>
+          </form>
+          <form class="remove" method="post" action="/jobs/{{ job.job_id }}/forget"><input type="hidden" name="from" value="list"><button class="plain-button">Remove<span class="sr"> {{ job.title }} at {{ job.company }}</span></button></form>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% if followed %}
+    <section class="group" aria-labelledby="followed-title">
+      <h2 id="followed-title"><span class="number">{{ followed | length }}</span> Companies you follow</h2>
+      <ul class="companies">{% for c in followed %}{{ parts.company(c) }}{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

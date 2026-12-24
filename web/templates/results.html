@@ -2,7 +2,8 @@
 {% import "parts.html" as parts with context %}
 
 {% block title %}Your openings - {{ site_name }}{% endblock %}
-{% block source %}Openings are read every day from the public job boards of {{ companies }} companies. {% endblock %}
+{% block scripts %}<script src="/static/site.js?v={{ version }}" defer></script>{% endblock %}
+{% block source %}Openings are read every day from the public job boards of {{ hiring }} companies. The quick check forgets your answers; only your own browser remembers them. {% endblock %}
 
 {% macro group(id, heading, note, found) %}
 {% if found %}
@@ -34,6 +35,9 @@
     <p class="lead">Each one leaves something open or asks for a little more, so read its page before you apply.</p>
     {% elif not result.shown %}
     <p class="lead">Openings change every day. Remove one of your answers, or come back tomorrow.</p>
+    {% endif %}
+    {% if accounts_on and not visitor and result.shown %}
+    <p class="keep-this"><button class="main" form="details" formaction="/start">Keep these answers in a profile</button><span>{{ matching_companies }} compan{{ "y" if matching_companies == 1 else "ies" }} for you today. A profile updates this every day.</span></p>
     {% endif %}
     <ul class="chips" aria-label="Your answers">
       {% for chip in chips %}
