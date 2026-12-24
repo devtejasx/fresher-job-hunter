@@ -113,7 +113,8 @@ def current_visitor(request: Request) -> Visitor | None:
     try:
         with accounts.open() as db:
             session = find_session(db, token, today_in_india())
-            if session is None:
+            if session is None:                  # too old, or logged out from another device
+                request.state.login_ended = True
                 return None
             stages, followed = lists.stages(db, session.user.id), lists.followed(db, session.user.id)
     except DatabaseDown:
@@ -220,10 +221,12 @@ def render(request: Request, template: str, visitor: Visitor | None = None, *,
            status: int = 200, **context: Any) -> HTMLResponse:
     note = NOTES.get(request.cookies.get(NOTE_COOKIE, ""))
     visitor = visitor or getattr(request.state, "visitor", None)
+    login_ended = visitor is None and getattr(request.state, "login_ended", False)
     response = templates.TemplateResponse(request, template, {
         "today": today_in_india(),
         "visitor": visitor,
-        "perhaps_member": SESSION_COOKIE in request.cookies,
+        # On an error page we have not looked who it is.
+        "perhaps_member": SESSION_COOKIE in request.cookies and not login_ended,
         "accounts_on": accounts is not None,
         "accounts_down": getattr(request.state, "accounts_down", False),
         "path": request.url.path,
@@ -234,6 +237,8 @@ def render(request: Request, template: str, visitor: Visitor | None = None, *,
     response.headers["Cache-Control"] = "no-store" if visitor else "private, no-cache"
     if note:
         response.delete_cookie(NOTE_COOKIE, path="/")
+    if login_ended:
+        forget_login(response)
     return response
 
 

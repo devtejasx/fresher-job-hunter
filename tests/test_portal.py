@@ -131,6 +131,19 @@ def test_log_in_and_out(site):
     assert page.url.path == "/" and "You are logged in" in page.text and "Hello Asha" in page.text
 
 
+def test_when_a_login_has_ended_people_can_log_in_again(site, database):
+    member(site)
+    assert "My page" in site.get("/nope").text               # nobody looked who it is on this page
+    with database.open() as db:
+        db.run("DELETE FROM sessions")                         # it became too old, or was ended elsewhere
+    page = site.get("/jobs")
+    assert ">Log in</a>" in page.text and "My page" not in page.text
+    assert "session" not in site.cookies                       # the useless cookie is gone
+    assert site.get("/profile").url.path == "/login"
+    page = site.post("/login", data={"email": "asha@example.com", "password": PASSWORD})
+    assert "Hello Asha" in page.text and "session" in site.cookies
+
+
 def test_after_logging_in_people_return_to_their_page_and_never_to_another_site(site):
     sign_up(site)
     site.post("/logout")
