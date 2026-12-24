@@ -1,1714 +1,1714 @@
 {
  "facts_version": "4-934b0f0c",
- "refreshed_at": "2026-12-23T21:40:47.921658Z",
+ "refreshed_at": "2026-12-24T06:32:05.825700Z",
  "boards": {
   "greenhouse:66degrees": {
    "name": "66degrees",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:abacus": {
    "name": "Abacus",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:abacusinsights": {
    "name": "Abacus Insights",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:addepar1": {
    "name": "Addepar",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 14,
    "problem": null
   },
   "greenhouse:aidashinc": {
    "name": "AiDASH",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:airbnb": {
    "name": "Airbnb",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:alphasense": {
    "name": "AlphaSense",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:anaplan": {
    "name": "Anaplan",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 20,
    "problem": null
   },
   "greenhouse:anthropic": {
    "name": "Anthropic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:appian": {
    "name": "Appian",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:arcanaanalytics": {
    "name": "Arcana Analytics",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 14,
    "problem": null
   },
   "greenhouse:arcesiumllc": {
    "name": "Arcesium",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:arenaclub": {
    "name": "Arena Club",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:asteralabs": {
    "name": "Astera Labs",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "greenhouse:bitgo": {
    "name": "BitGo",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:bitwarden": {
    "name": "Bitwarden",
-   "checked": "2026-12-23",
-   "openings": 5,
+   "checked": "2026-12-24",
+   "openings": 4,
    "problem": null
   },
   "greenhouse:boomilp": {
    "name": "Boomi",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:bottomlinetechnologies": {
    "name": "Bottomline",
-   "checked": "2026-12-23",
-   "openings": 4,
+   "checked": "2026-12-24",
+   "openings": 3,
    "problem": null
   },
   "greenhouse:bugcrowd": {
    "name": "Bugcrowd",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:capco": {
    "name": "Capco",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 34,
    "problem": null
   },
   "greenhouse:celonis": {
    "name": "Celonis",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 10,
    "problem": null
   },
   "greenhouse:chargepoint": {
    "name": "ChargePoint",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "greenhouse:clearwater": {
    "name": "Clearwater",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "greenhouse:cloudsek": {
    "name": "CloudSEK",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:cognite": {
    "name": "Cognite",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 10,
    "problem": null
   },
   "greenhouse:coherehealth": {
    "name": "Cohere Health",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 15,
    "problem": null
   },
   "greenhouse:coinbase": {
    "name": "Coinbase",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:commerceiq": {
    "name": "CommerceIQ",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:commvault": {
    "name": "Commvault",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:connectwise": {
    "name": "ConnectWise",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 20,
    "problem": null
   },
   "greenhouse:crashplan": {
    "name": "CrashPlan",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:databricks": {
    "name": "Databricks",
-   "checked": "2026-12-23",
-   "openings": 29,
+   "checked": "2026-12-24",
+   "openings": 30,
    "problem": null
   },
   "greenhouse:datadog": {
    "name": "Datadog",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "greenhouse:deliveroo": {
    "name": "Deliveroo",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "greenhouse:dept": {
    "name": "DEPT",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:devrev": {
    "name": "DevRev",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:digicert": {
    "name": "DigiCert",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:druva": {
    "name": "Druva",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:dunnhumby": {
    "name": "dunnhumby",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:earnin": {
    "name": "EarnIn",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:elastic": {
    "name": "Elastic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:emergentlabsinc": {
    "name": "Emergent",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:enterpret": {
    "name": "Enterpret",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:epickids": {
    "name": "Epic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:esri": {
    "name": "Esri",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:eudia": {
    "name": "Eudia",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:purestorage": {
    "name": "Everpure",
-   "checked": "2026-12-23",
-   "openings": 49,
+   "checked": "2026-12-24",
+   "openings": 48,
    "problem": null
   },
   "greenhouse:fictiv": {
    "name": "Fictiv",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:figma": {
    "name": "Figma",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:firy": {
    "name": "FIRY",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:five9": {
    "name": "Five9",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 15,
    "problem": null
   },
   "greenhouse:fivetran": {
    "name": "Fivetran",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 15,
    "problem": null
   },
   "greenhouse:flexport": {
    "name": "Flexport",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "greenhouse:forwardnetworks": {
    "name": "Forward",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:fourkites": {
    "name": "FourKites",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "greenhouse:globalizationpartners": {
    "name": "G-P",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:galaxydigitalservices": {
    "name": "Galaxy",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:gallup": {
    "name": "Gallup",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:gitlab": {
    "name": "GitLab",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "greenhouse:glance": {
    "name": "Glance",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:gleanwork": {
    "name": "Glean",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "greenhouse:graphcore": {
    "name": "Graphcore",
-   "checked": "2026-12-23",
-   "openings": 6,
+   "checked": "2026-12-24",
+   "openings": 7,
    "problem": null
   },
   "greenhouse:gravitonresearchcapital": {
    "name": "Graviton Research Capital",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:groww": {
    "name": "Groww",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "greenhouse:gruve": {
    "name": "Gruve",
-   "checked": "2026-12-23",
-   "openings": 5,
+   "checked": "2026-12-24",
+   "openings": 6,
    "problem": null
   },
   "greenhouse:hackerrank": {
    "name": "HackerRank",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:harborglobal": {
    "name": "Harbor",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:hginsights": {
    "name": "HG Insights",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:highradius": {
    "name": "HighRadius",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "greenhouse:icapitalnetwork": {
    "name": "iCapital",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:imc": {
    "name": "IMC",
-   "checked": "2026-12-23",
-   "openings": 9,
+   "checked": "2026-12-24",
+   "openings": 8,
    "problem": null
   },
   "greenhouse:inizio": {
    "name": "Inizio",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:inmobi": {
    "name": "InMobi",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:instawork": {
    "name": "Instawork",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "greenhouse:instead": {
    "name": "Instead",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:ivalua": {
    "name": "Ivalua",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:jfrog": {
    "name": "JFrog",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:jumio": {
    "name": "Jumio",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:kaseya": {
    "name": "Kaseya",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 18,
    "problem": null
   },
   "greenhouse:kermagames": {
    "name": "Kerma Games",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:stage": {
    "name": "KKR",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:knowbe4": {
    "name": "KnowBe4",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:legion": {
    "name": "Legion",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:logicmonitor": {
    "name": "LogicMonitor",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:lynxanalytics": {
    "name": "Lynx Analytics",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:map": {
    "name": "MAP",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:merqube": {
    "name": "MerQube",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:mitratech": {
    "name": "Mitratech",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:mongodb": {
    "name": "MongoDB",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 41,
    "problem": null
   },
   "greenhouse:nasdaq": {
    "name": "Nasdaq",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "greenhouse:netbrain": {
    "name": "NetBrain",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:netradyne": {
    "name": "Netradyne",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 14,
    "problem": null
   },
   "greenhouse:netskope": {
    "name": "Netskope",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 12,
    "problem": null
   },
   "greenhouse:newrelic": {
    "name": "New Relic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:nexla": {
    "name": "Nexla",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:nice": {
    "name": "NICE",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 16,
    "problem": null
   },
   "greenhouse:nksecuritiesresearch": {
    "name": "NK Securities Research",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "greenhouse:observeai": {
    "name": "Observe.AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:okta": {
    "name": "Okta",
-   "checked": "2026-12-23",
-   "openings": 63,
+   "checked": "2026-12-24",
+   "openings": 62,
    "problem": null
   },
   "greenhouse:onespan": {
    "name": "OneSpan",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 12,
    "problem": null
   },
   "greenhouse:orioninnovation": {
    "name": "Orion Innovation",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 21,
    "problem": null
   },
   "greenhouse:pingidentity": {
    "name": "Ping Identity",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:point72": {
    "name": "Point72",
-   "checked": "2026-12-23",
-   "openings": 30,
+   "checked": "2026-12-24",
+   "openings": 31,
    "problem": null
   },
   "greenhouse:precisionaq": {
    "name": "Precision AQ",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:precisionmedicinegroup": {
    "name": "Precision Medicine Group",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:project44": {
    "name": "project44",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:pubmatic": {
    "name": "PubMatic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 21,
    "problem": null
   },
   "greenhouse:quantiq": {
    "name": "Quantiq",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:quberesearchandtechnologies": {
    "name": "Qube Research & Technologies",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:quince": {
    "name": "Quince",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:razorpaysoftwareprivatelimited": {
    "name": "Razorpay",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:reltio": {
    "name": "Reltio",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:roboyo": {
    "name": "Roboyo",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "greenhouse:rubrik": {
    "name": "Rubrik",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 19,
    "problem": null
   },
   "greenhouse:rzr": {
    "name": "RZR",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:samsara": {
    "name": "Samsara",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:scaleai": {
    "name": "Scale AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:schrdinger": {
    "name": "Schrödinger",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:scopely": {
    "name": "Scopely",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:sezzle": {
    "name": "Sezzle",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:sigmoid": {
    "name": "Sigmoid",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 20,
    "problem": null
   },
   "greenhouse:singlestore": {
    "name": "SingleStore",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:sitimecorporation": {
    "name": "SiTime",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:skildai-careers": {
    "name": "Skild AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:skillzinc": {
    "name": "Skillz",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:sonicwall": {
    "name": "SonicWall",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 22,
    "problem": null
   },
   "greenhouse:spacexglobal": {
    "name": "SpaceX",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:startree": {
    "name": "StarTree",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:stripe": {
    "name": "Stripe",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:submer": {
    "name": "Submer",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:sumologic": {
    "name": "Sumo Logic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:superapp": {
    "name": "SuperApp",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:syndigo": {
    "name": "Syndigo",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 10,
    "problem": null
   },
   "greenhouse:taketwo": {
    "name": "Take-Two Interactive",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:tenstorrent": {
    "name": "Tenstorrent",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:toast": {
    "name": "Toast",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:togetherai": {
    "name": "Together AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:towerresearchcapital": {
    "name": "Tower Research Capital",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "greenhouse:truecaller": {
    "name": "Truecaller",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:truefoundry": {
    "name": "TrueFoundry",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:truveta": {
    "name": "Truveta",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 15,
    "problem": null
   },
   "greenhouse:turing": {
    "name": "Turing",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:twilio": {
    "name": "Twilio",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "greenhouse:verve": {
    "name": "Verve",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:vonage": {
    "name": "Vonage",
-   "checked": "2026-12-23",
-   "openings": 1,
+   "checked": "2026-12-24",
+   "openings": 3,
    "problem": null
   },
   "greenhouse:woolpert": {
    "name": "Woolpert",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "greenhouse:worldquant": {
    "name": "WorldQuant",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:wpp": {
    "name": "WPP",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 12,
    "problem": null
   },
   "greenhouse:wppmedia": {
    "name": "WPP Media",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "greenhouse:wppproduction": {
    "name": "WPP Production",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "greenhouse:xometry": {
    "name": "Xometry",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "greenhouse:yext": {
    "name": "Yext",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "greenhouse:yugabyte": {
    "name": "YugabyteDB",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "greenhouse:zenoti": {
    "name": "Zenoti",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "greenhouse:zetaglobal": {
    "name": "Zeta Global",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 20,
    "problem": null
   },
   "greenhouse:zinier": {
    "name": "Zinier",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "greenhouse:zscaler": {
    "name": "Zscaler",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 50,
    "problem": null
   },
   "greenhouse:zuora": {
    "name": "Zuora",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "lever:100ms": {
    "name": "100ms",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "lever:acceldata": {
    "name": "Acceldata",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 13,
    "problem": null
   },
   "lever:achievers": {
    "name": "Achievers",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:acronaviation": {
    "name": "Acron Aviation",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:aeva": {
    "name": "Aeva",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "lever:thinkahead": {
    "name": "AHEAD",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 34,
    "problem": null
   },
   "lever:bazaarvoice": {
    "name": "Bazaarvoice",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:beghouconsulting": {
    "name": "Beghou Consulting",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 18,
    "problem": null
   },
   "lever:brevo": {
    "name": "Brevo",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:brillio-2": {
    "name": "Brillio",
-   "checked": "2026-12-23",
-   "openings": 103,
+   "checked": "2026-12-24",
+   "openings": 102,
    "problem": null
   },
   "lever:clovirtualfashion": {
    "name": "CLO Virtual Fashion",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:coupa": {
    "name": "Coupa",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "lever:cred": {
    "name": "CRED",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:cyara": {
    "name": "Cyara",
-   "checked": "2026-12-23",
-   "openings": 4,
+   "checked": "2026-12-24",
+   "openings": 3,
    "problem": null
   },
   "lever:doxel": {
    "name": "Doxel",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:dozee": {
    "name": "Dozee",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "lever:drivetrain": {
    "name": "Drivetrain",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 10,
    "problem": null
   },
   "lever:endpointclinical": {
    "name": "Endpoint Clinical",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 13,
    "problem": null
   },
   "lever:fampay": {
    "name": "FamPay",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "lever:fireworkhq": {
    "name": "Firework",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "lever:hevodata": {
    "name": "Hevo Data",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "lever:ion": {
    "name": "ION",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "lever:jumpcloud": {
    "name": "JumpCloud",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "lever:kobie": {
    "name": "Kobie",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "lever:levelai": {
    "name": "Level AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 15,
    "problem": null
   },
   "lever:matillion": {
    "name": "Matillion",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:meesho": {
    "name": "Meesho",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "lever:merklescience": {
    "name": "Merkle Science",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:mindtickle": {
    "name": "Mindtickle",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "lever:modeln": {
    "name": "Model N",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:netomi": {
    "name": "Netomi",
-   "checked": "2026-12-23",
-   "openings": 4,
+   "checked": "2026-12-24",
+   "openings": 5,
    "problem": null
   },
   "lever:neuron7": {
    "name": "Neuron7",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "lever:nium": {
    "name": "Nium",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "lever:nuvacore": {
    "name": "Nuvacore",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "lever:omnidesigntech": {
    "name": "Omni Design Technologies",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 22,
    "problem": null
   },
   "lever:outreach": {
    "name": "Outreach",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "lever:parallelwireless": {
    "name": "Parallel Wireless",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 10,
    "problem": null
   },
   "lever:paytm": {
    "name": "Paytm",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "lever:pditechnologies": {
    "name": "PDI Technologies",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "lever:perforce": {
    "name": "Perforce",
-   "checked": "2026-12-23",
-   "openings": 4,
+   "checked": "2026-12-24",
+   "openings": 5,
    "problem": null
   },
   "lever:protolabs": {
    "name": "Protolabs",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:reply": {
    "name": "Reply",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:rosaiclabs": {
    "name": "Rosaic Labs",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "lever:safe": {
    "name": "Safe Security",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 13,
    "problem": null
   },
   "lever:saviynt": {
    "name": "Saviynt",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "lever:shyftlabs": {
    "name": "ShyftLabs",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "lever:sonatype": {
    "name": "Sonatype",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "lever:spreetail": {
    "name": "Spreetail",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:tala": {
    "name": "Tala",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:ttecdigital": {
    "name": "TTEC Digital",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 18,
    "problem": null
   },
   "lever:upscale-ai": {
    "name": "Upscale AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "lever:valgenesis": {
    "name": "ValGenesis",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "lever:veeva": {
    "name": "Veeva",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 10,
    "problem": null
   },
   "lever:wmg": {
    "name": "Warner Music Group",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 15,
    "problem": null
   },
   "lever:weloglobal": {
    "name": "Welo Global",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:getwingapp": {
    "name": "Wing Assistant",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "lever:xsolla": {
    "name": "Xsolla",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "lever:z1tech": {
    "name": "Z1 Tech",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "lever:zeta": {
    "name": "Zeta",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "ashby:aiprise": {
    "name": "AiPrise",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "ashby:airbound": {
    "name": "Airbound",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:allica-bank": {
    "name": "Allica Bank",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:atlan": {
    "name": "Atlan",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:atlys": {
    "name": "Atlys",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:bolna": {
    "name": "Bolna AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "ashby:bureau": {
    "name": "Bureau",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:cerebras": {
    "name": "Cerebras",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:certa": {
    "name": "Certa",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "ashby:certifyos": {
    "name": "CertifyOS",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "ashby:clickhouse": {
    "name": "ClickHouse",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "ashby:clueso": {
    "name": "Clueso",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:commure": {
    "name": "Commure",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:composio": {
    "name": "Composio",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:cube": {
    "name": "CUBE",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:diagrid": {
    "name": "Diagrid",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:dualentry": {
    "name": "DualEntry",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:elevenlabs": {
    "name": "ElevenLabs",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:ema": {
    "name": "Ema",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "ashby:firstwork": {
    "name": "Firstwork",
-   "checked": "2026-12-23",
-   "openings": 3,
+   "checked": "2026-12-24",
+   "openings": 2,
    "problem": null
   },
   "ashby:fleek": {
    "name": "Fleek",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:freehand": {
    "name": "Freehand",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:glomo": {
    "name": "Glomopay",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:harvey": {
    "name": "Harvey",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:hinge-health": {
    "name": "Hinge Health",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:interview-kickstart": {
    "name": "Interview Kickstart",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 5,
    "problem": null
   },
   "ashby:jobber": {
    "name": "Jobber",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:junipersquare": {
    "name": "Juniper Square",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:kaigentic": {
    "name": "kAIgentic",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "ashby:kong": {
    "name": "Kong",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:Level-AI": {
    "name": "Level AI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "ashby:lumilens": {
    "name": "Lumilens",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 8,
    "problem": null
   },
   "ashby:lyzr": {
    "name": "Lyzr",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "ashby:metaforms": {
    "name": "Metaforms",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:navi": {
    "name": "Navi",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:neuralconcept": {
    "name": "Neural Concept",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:notion": {
    "name": "Notion",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:novo": {
    "name": "Novo",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:openai": {
    "name": "OpenAI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:opengov": {
    "name": "OpenGov",
-   "checked": "2026-12-23",
-   "openings": 20,
+   "checked": "2026-12-24",
+   "openings": 21,
    "problem": null
   },
   "ashby:overview": {
    "name": "Overview",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:parspec": {
    "name": "Parspec",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:plane": {
    "name": "Plane",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 9,
    "problem": null
   },
   "ashby:pramaana-labs": {
    "name": "Pramaana Labs",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 6,
    "problem": null
   },
   "ashby:protegrity": {
    "name": "Protegrity",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:qlub": {
    "name": "qlub",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:quadric": {
    "name": "Quadric",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:radiant": {
    "name": "Radiant",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:refoldai": {
    "name": "Refold AI",
-   "checked": "2026-12-23",
-   "openings": 3,
+   "checked": "2026-12-24",
+   "openings": 4,
    "problem": null
   },
   "ashby:reo-dev": {
    "name": "Reo.Dev",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:riveron": {
    "name": "Riveron",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:sardine": {
    "name": "Sardine",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:sarvam": {
    "name": "Sarvam",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 24,
    "problem": null
   },
   "ashby:secfix": {
    "name": "Secfix",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:signoz": {
    "name": "SigNoz",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:siteminder": {
    "name": "SiteMinder",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:smallest": {
    "name": "Smallest",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 2,
    "problem": null
   },
   "ashby:sophos": {
    "name": "Sophos",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "ashby:span": {
    "name": "SPAN",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "ashby:spector-ai": {
    "name": "Spector.ai",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:tekion": {
    "name": "Tekion",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 11,
    "problem": null
   },
   "ashby:temporal": {
    "name": "Temporal",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:thoughtworks": {
    "name": "Thoughtworks",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   },
   "ashby:uipath": {
    "name": "UiPath",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 0,
    "problem": null
   },
   "ashby:uptimeai": {
    "name": "UptimeAI",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 7,
    "problem": null
   },
   "ashby:verint": {
    "name": "Verint",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 3,
    "problem": null
   },
   "ashby:vultr": {
    "name": "Vultr",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 4,
    "problem": null
   },
   "ashby:zapier": {
    "name": "Zapier",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "openings": 1,
    "problem": null
   }
@@ -1898,7 +1898,6 @@
 {"id": "fb1ddfe6c3d1", "board": "greenhouse:bitgo", "company": "BitGo", "title": "Data Engineer - E3", "url": "https://job-boards.greenhouse.io/bitgo/jobs/8362046002", "role": "data", "kind": "fulltime", "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Snowflake", "Spark", "Grafana", "ETL", "AWS", "CI/CD", "Tableau", "Power BI", "LLMs", "SQL", "Python", "Airflow", "Kafka", "Object-oriented design"], "posted": "2026-01-06", "first_seen": "2026-12-23", "changed": "2026-11-27T01:50:11-05:00"},
 {"id": "4dac263cb6d7", "board": "greenhouse:bitgo", "company": "BitGo", "title": "Mobile Engineer E2 - (React Native)", "url": "https://job-boards.greenhouse.io/bitgo/jobs/8879340002", "role": "mobile", "kind": "fulltime", "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["React", "React Native", "iOS", "Android", "JavaScript", "TypeScript", "Swift", "Kotlin", "Java", "SQL", "MySQL", "PostgreSQL", "REST APIs", "Manual testing", "Git"], "posted": "2026-10-09", "first_seen": "2026-12-23", "changed": "2026-10-28T15:28:27-04:00"},
 {"id": "187fc49922cd", "board": "greenhouse:bitwarden", "company": "Bitwarden", "title": "Engineer - SDET ( Regression Testing)", "url": "https://bitwarden.com/careers/7782533003/?gh_jid=7782533003", "role": "qa", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3–5 years", "skills": ["Manual testing", "C#", "Selenium", "Test automation", "CI/CD", "Machine learning"], "posted": "2026-08-24", "first_seen": "2026-12-23", "changed": "2026-11-18T06:08:20-05:00"},
-{"id": "83e90c169daf", "board": "greenhouse:bitwarden", "company": "Bitwarden", "title": "Senior Software Engineer", "url": "https://bitwarden.com/careers/8237396003/?gh_jid=8237396003", "role": "software", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5–8 years", "skills": ["TypeScript", "JavaScript", "Node.js", "HTML", "CSS", "Playwright", "Selenium", "Cypress", "CI/CD", "Git", "Shell", "Docker", "Grafana", "Prometheus", "React"], "posted": "2026-12-18", "first_seen": "2026-12-23", "changed": "2026-12-23T06:01:39-05:00"},
 {"id": "3d3664210e08", "board": "greenhouse:bitwarden", "company": "Bitwarden", "title": "Senior Software Engineer (Web Platforms)", "url": "https://bitwarden.com/careers/7896907003/?gh_jid=7896907003", "role": "software", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 4.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "4-6 years", "skills": ["TypeScript"], "posted": "2026-08-18", "first_seen": "2026-12-23", "changed": "2026-12-21T22:55:14-05:00"},
 {"id": "4531ca73258a", "board": "greenhouse:bitwarden", "company": "Bitwarden", "title": "Senior Software Engineer - Automation (AutoFill Coverage)", "url": "https://bitwarden.com/careers/7886272003/?gh_jid=7886272003", "role": "software", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 4.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "4–8 years", "skills": ["Test automation", "Playwright", "Cypress", "Selenium", "JavaScript", "TypeScript", "Node.js", "HTML", "CSS", "CI/CD", "Git", "Jenkins", "Docker", "Grafana", "API testing", "Shell"], "posted": "2026-09-21", "first_seen": "2026-12-23", "changed": "2026-12-18T03:26:44-05:00"},
 {"id": "6210fe8656d5", "board": "greenhouse:bitwarden", "company": "Bitwarden", "title": "Senior Software Engineer - Frontend (Passkeys)", "url": "https://bitwarden.com/careers/7881269003/?gh_jid=7881269003", "role": "frontend", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "years_basis": "title", "skills": ["Angular", "Linux", "Playwright", "Selenium", "Swift", "Kotlin"], "posted": "2026-11-17", "first_seen": "2026-12-23", "changed": "2026-11-20T08:07:25-05:00"},
@@ -1911,7 +1910,6 @@
 {"id": "9542e05cd7d5", "board": "greenhouse:boomilp", "company": "Boomi", "title": "Senior Consultant, Cybersecurity Engineering & Operations", "url": "https://job-boards.greenhouse.io/boomilp/jobs/6264841004", "role": "security", "kind": "fulltime", "min_years": 15.0, "years_basis": "stated", "years_quote": "15+ years", "skills": ["AWS", "Azure", "Google Cloud", "Python", "REST APIs", "Terraform", "CI/CD", "SIEM", "ETL", "LLMs"], "posted": "2026-12-02", "first_seen": "2026-12-23", "changed": "2026-12-21T22:39:08-05:00"},
 {"id": "6be6634d503a", "board": "greenhouse:bottomlinetechnologies", "company": "Bottomline", "title": "Database Administrator II", "url": "https://job-boards.greenhouse.io/bottomlinetechnologies/jobs/8798856002", "role": "data", "kind": "fulltime", "min_years": 7.0, "years_basis": "stated", "years_quote": "7 or more years", "skills": ["PostgreSQL"], "posted": "2026-10-06", "first_seen": "2026-12-23", "changed": "2026-12-08T11:40:10-05:00"},
 {"id": "487d8551331f", "board": "greenhouse:bottomlinetechnologies", "company": "Bottomline", "title": "Forward-Deployed AI Engineer", "url": "https://job-boards.greenhouse.io/bottomlinetechnologies/jobs/8860076002", "role": "solutions", "kind": "fulltime", "min_years": 3.0, "max_years": 4.0, "years_basis": "stated", "years_quote": "3-4 years", "skills": ["Snowflake", "Machine learning", "LLMs", "Python", "Pandas", "scikit-learn", "NumPy", "SQL", "NLP", "RAG", "Git", "Power BI", "Docker", "Kubernetes"], "posted": "2026-10-22", "first_seen": "2026-12-23", "changed": "2026-12-08T11:40:10-05:00"},
-{"id": "3b545748aafb", "board": "greenhouse:bottomlinetechnologies", "company": "Bottomline", "title": "Senior DevOps Engineer", "url": "https://job-boards.greenhouse.io/bottomlinetechnologies/jobs/8798349002", "role": "devops", "kind": "fulltime", "min_years": 7.0, "years_basis": "stated", "years_quote": "7+ years", "skills": ["Docker", "Kubernetes", "Python", "Shell", "SQL", "PostgreSQL", "Oracle Database", "Linux", "Ansible", "Terraform", "CI/CD", "Jenkins", "Git", "Test automation", "Elasticsearch", "Prometheus"], "posted": "2026-09-28", "first_seen": "2026-12-23", "changed": "2026-12-08T11:40:10-05:00"},
 {"id": "f729810995e5", "board": "lever:brevo", "company": "Brevo", "title": "Senior Software Engineer, Ecommerce", "url": "https://jobs.lever.co/brevo/cdb2ef89-b736-4d29-8fff-b8b9d85ece6e", "role": "software", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Python", "Go", "PHP"], "posted": "2026-07-10", "first_seen": "2026-12-23", "changed": "eb4437a3c0"},
 {"id": "c5feccbb6d86", "board": "lever:brillio-2", "company": "Brillio", "title": ".NET Azure Architect - R01525011", "url": "https://jobs.lever.co/brillio-2/bc8ccf90-b4ee-420a-a4fc-91c779e2dc7d", "role": "backend", "kind": "fulltime", "cities": ["Pune"], "min_years": 8.0, "years_basis": "title", "skills": [".NET", "Azure", "SQL"], "posted": "2023-04-25", "first_seen": "2026-12-23", "changed": "8ac1aa185f"},
 {"id": "2bd2c6eb3eff", "board": "lever:brillio-2", "company": "Brillio", "title": "AI/ML Engineer - R01570580", "url": "https://jobs.lever.co/brillio-2/e899238d-c1f9-4196-8595-16d64cb1aff7", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "skills": ["Machine learning", "Snowflake", "SQL", "LLMs"], "posted": "2026-09-11", "first_seen": "2026-12-23", "changed": "04e67e2946"},
@@ -1984,7 +1982,6 @@
 {"id": "faa61bc8bb1c", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Lead Engineer - R01573821", "url": "https://jobs.lever.co/brillio-2/c04c17ab-8d39-4e8f-be4c-13f3a0b14e05", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5 to 8 years", "skills": ["Android", "iOS", "Flutter", "React", "React Native", "REST APIs", "Test automation", "CI/CD", "Kotlin", "Swift", "Git", "Azure"], "posted": "2026-12-09", "first_seen": "2026-12-23", "changed": "087eca0f59"},
 {"id": "c04a1b72f2b9", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Lead Engineer - R01574916", "url": "https://jobs.lever.co/brillio-2/c9cfd1b4-d3ee-40fc-87e3-8b1086145278", "role": "software", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 7.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "7-10 years", "skills": ["Salesforce"], "posted": "2026-12-17", "first_seen": "2026-12-23", "changed": "464b9cde14"},
 {"id": "d03fef1d953e", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Lead Engineer - R01575162", "url": "https://jobs.lever.co/brillio-2/b68184ae-b806-486f-a3a3-d16247ba6df4", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "at least 5 years", "skills": ["Salesforce"], "posted": "2026-12-18", "first_seen": "2026-12-23", "changed": "aa917932ab"},
-{"id": "5a1cb88db092", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Lead Quality Engineer - R01571335", "url": "https://jobs.lever.co/brillio-2/e7459678-f2d8-419f-a9e0-dbd7917c7344", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5 to 8 years", "skills": ["Object-oriented design", "CI/CD", "Docker", "Kubernetes", "Networking"], "posted": "2026-09-24", "first_seen": "2026-12-23", "changed": "0e6bca822a"},
 {"id": "f090c76c3190", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Lead Quality Engineer - R01571973", "url": "https://jobs.lever.co/brillio-2/21c92fd5-3d66-4049-a579-145f307eb1d3", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5 to 8 years", "skills": ["Python", "Microservices", "Test automation", "iOS", "Android", "CI/CD", "Manual testing", "Docker", "Kubernetes", "REST APIs", "GraphQL", "React", "Django", "Flask", "FastAPI", "PostgreSQL"], "posted": "2026-09-29", "first_seen": "2026-12-23", "changed": "9263d76c44"},
 {"id": "1b13a4759be1", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Lead Quality Engineer - R01571974", "url": "https://jobs.lever.co/brillio-2/dc0b4a67-9b4c-4da6-9746-a82ea22b5488", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5 to 8 years", "skills": ["Python", "Microservices", "Test automation", "iOS", "Android", "CI/CD", "Manual testing", "Docker", "Kubernetes", "REST APIs", "GraphQL", "React", "Django", "Flask", "FastAPI", "PostgreSQL"], "posted": "2026-09-29", "first_seen": "2026-12-23", "changed": "be4fd56cc8"},
 {"id": "249267c6887a", "board": "lever:brillio-2", "company": "Brillio", "title": "Senior Software Development Engineer - R01556437", "url": "https://jobs.lever.co/brillio-2/664eda55-501d-4b61-a0d5-863d56b75f34", "role": "software", "kind": "fulltime", "cities": ["Hyderabad"], "min_years": 5.0, "years_basis": "title", "skills": ["Angular", "JavaScript", "CSS", "React", "Java", "Oracle Database", "Docker", "Spring Boot", "HTML", "MySQL", "Test automation", "Selenium", "Cypress", "Playwright", "API testing", "REST APIs"], "posted": "2025-10-06", "first_seen": "2026-12-23", "changed": "682ed77fc9"},
@@ -2174,10 +2171,10 @@
 {"id": "a53f87ec6168", "board": "lever:cyara", "company": "Cyara", "title": "IT Engineer", "url": "https://jobs.lever.co/cyara/e833fb76-0cd4-46ff-ab2d-c853c1e107ce", "role": "support", "kind": "fulltime", "cities": ["Hyderabad"], "min_years": 4.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "4-6 years", "skills": ["PowerShell", "REST APIs", "Networking"], "posted": "2026-11-25", "first_seen": "2026-12-23", "changed": "59bc1244d1"},
 {"id": "7148ab2548c0", "board": "lever:cyara", "company": "Cyara", "title": "Sr. Customer Support Engineer", "url": "https://jobs.lever.co/cyara/eee48e1d-0ec0-49d2-8599-e9e39f58b44b", "role": "support", "kind": "fulltime", "cities": ["Hyderabad"], "min_years": 5.0, "years_basis": "stated", "years_quote": "Minimum 5 years", "skills": ["Python", "JavaScript", "REST APIs", "AWS", "SQL Server", "SQL", "Elasticsearch", "SIEM", "Grafana", "Salesforce", "HTML", "CSS"], "posted": "2026-09-01", "first_seen": "2026-12-23", "changed": "d66caf9c6b"},
 {"id": "27cf79cd68c4", "board": "lever:cyara", "company": "Cyara", "title": "Sr. Revenue Operations BI Analyst", "url": "https://jobs.lever.co/cyara/bcd44af9-7fc2-4b25-bcf4-e7cf5ba414ba", "role": "data", "kind": "fulltime", "cities": ["Hyderabad"], "min_years": 5.0, "years_basis": "stated", "years_quote": "Minimum of 5 years", "skills": ["Salesforce", "Data structures", "SQL", "Tableau", "Power BI"], "posted": "2026-11-13", "first_seen": "2026-12-23", "changed": "0bb5f3edfb"},
-{"id": "7eaac693beb8", "board": "lever:cyara", "company": "Cyara", "title": "Tech Lead – NOC", "url": "https://jobs.lever.co/cyara/48096419-c244-4bf1-bb87-bc671685d02e", "role": "software", "kind": "fulltime", "cities": ["Hyderabad"], "min_years": 6.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "6–10 years", "skills": ["AWS", "Terraform", "CI/CD", "System design", "Prometheus", "Grafana", "Machine learning", "Excel", "Power BI", "Networking", "ServiceNow", "SQL Server", "Oracle Database", "PostgreSQL", "MySQL", "Python"], "posted": "2026-07-30", "first_seen": "2026-12-23", "changed": "903fd19e66"},
 {"id": "8227cf9861da", "board": "greenhouse:databricks", "company": "Databricks", "title": "AI Engineer, AI FDE", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8878948002", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "skills": ["Machine learning", "Databricks", "LLMs", "RAG", "LangChain", "Pandas", "scikit-learn", "PyTorch", "AWS", "Azure", "Google Cloud", "Statistics"], "posted": "2026-12-11", "first_seen": "2026-12-23", "changed": "2026-12-14T07:47:06-05:00"},
 {"id": "8830842cdd29", "board": "greenhouse:databricks", "company": "Databricks", "title": "Delivery Solutions Architect", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8735814002", "role": "solutions", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["Data structures", "Databricks", "Python", "SQL", "Scala"], "posted": "2026-09-16", "first_seen": "2026-12-23", "changed": "2026-12-21T04:04:46-05:00"},
 {"id": "abef4ccf63c3", "board": "greenhouse:databricks", "company": "Databricks", "title": "Evergreen - AI Engineer, AI FDE", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8878949002", "role": "ml", "kind": "fulltime", "cities": ["Mumbai"], "skills": ["Databricks", "Machine learning", "RAG", "LangChain", "Pandas", "scikit-learn", "PyTorch", "AWS", "Azure", "Google Cloud", "Statistics"], "posted": "2026-12-11", "first_seen": "2026-12-23", "changed": "2026-12-13T22:29:27-05:00"},
+{"id": "6c2b41426d53", "board": "greenhouse:databricks", "company": "Databricks", "title": "Forward Deployed Engineer (FDE)", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002", "role": "solutions", "kind": "fulltime", "remote": true, "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Databricks", "Machine learning", "Python", "Java", "JavaScript", "TypeScript", "BigQuery", "Snowflake"], "posted": "2026-10-19", "first_seen": "2026-12-24", "changed": "2026-12-24T01:15:16-05:00"},
 {"id": "327138bacc14", "board": "greenhouse:databricks", "company": "Databricks", "title": "Senior Forward Deployed Engineer (Sr FDE)", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876680002", "role": "solutions", "kind": "fulltime", "remote": true, "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Databricks", "Machine learning", "Python", "Java", "JavaScript", "TypeScript", "BigQuery", "Snowflake"], "posted": "2026-10-19", "first_seen": "2026-12-23", "changed": "2026-12-11T05:06:06-05:00"},
 {"id": "901f89a538f2", "board": "greenhouse:databricks", "company": "Databricks", "title": "Senior ML & AI Technical Solutions Engineer", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["Machine learning", "Databricks", "ETL", "System design", "LLMs", "RAG", "Python", "Scala", "Java", "AWS", "Azure", "Google Cloud", "Spark", "Data structures", "Deep learning", "NLP"], "posted": "2025-02-05", "first_seen": "2026-12-23", "changed": "2026-12-04T04:21:30-05:00"},
 {"id": "16b535e5e976", "board": "greenhouse:databricks", "company": "Databricks", "title": "Senior Solutions Architect", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 15.0, "years_basis": "stated", "years_quote": "15+ years", "skills": ["Databricks", "Machine learning", "SQL", "Spark", "Hadoop", "Python", "R", "Java", "Scala", "AWS", "Azure", "Google Cloud"], "posted": "2026-08-29", "first_seen": "2026-12-23", "changed": "2026-12-21T03:59:51-05:00"},
@@ -2336,13 +2333,12 @@
 {"id": "fd1648538460", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Associate Salesforce Systems Administrator - US Shift", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8893930002", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 0.0, "max_years": 5.0, "years_basis": "preferred", "years_quote": "0-5 years", "skills": ["Salesforce", "SQL", "SQL Server"], "posted": "2026-10-22", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
 {"id": "54f8b8010d2b", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Associate Solutions Engineer- (Manufacturing) - Night Shift", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8842183002", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 1.0, "max_years": 2.0, "years_basis": "stated", "years_quote": "1–2 years", "posted": "2026-09-29", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
 {"id": "22ecf35baa4f", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "IT Operations Engineer", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8764362002", "role": "support", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 7.0, "years_basis": "stated", "years_quote": "5 to 7 years", "skills": ["System design", "AWS", "Salesforce", "SIEM"], "posted": "2026-09-04", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
-{"id": "4c065b0ae544", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Integrations Engineer", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8894093002", "role": "solutions", "kind": "fulltime", "cities": ["Pune"], "min_years": 5.0, "max_years": 7.0, "years_basis": "stated", "years_quote": "5-7 years", "skills": ["Salesforce", "Object-oriented design", "SQL"], "posted": "2026-10-23", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
+{"id": "4c065b0ae544", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Integrations Engineer", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8894093002", "role": "solutions", "kind": "fulltime", "cities": ["Pune"], "min_years": 5.0, "max_years": 7.0, "years_basis": "stated", "years_quote": "5-7 years", "skills": ["Salesforce", "Object-oriented design", "SQL"], "posted": "2026-10-23", "first_seen": "2026-12-23", "changed": "2026-12-24T00:12:51-05:00"},
 {"id": "39f9b83858fd", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Senior Software Engineer - Netsuite", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8477384002", "role": "software", "kind": "fulltime", "cities": ["Pune"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Git"], "posted": "2026-03-24", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
 {"id": "88a887bd550a", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Senior Software Engineer- Salesforce", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8592720002", "role": "software", "kind": "fulltime", "cities": ["Pune"], "min_years": 8.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "8-10 years", "skills": ["Salesforce", "Manual testing"], "posted": "2026-06-15", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
 {"id": "8af8b302e615", "board": "greenhouse:fictiv", "company": "Fictiv", "title": "Solutions Engineer (Manufacturing) - US Shift", "url": "https://job-boards.greenhouse.io/fictiv/jobs/8615189002", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "posted": "2026-07-01", "first_seen": "2026-12-23", "changed": "2026-12-02T20:30:45-05:00"},
 {"id": "45670d9da65c", "board": "greenhouse:figma", "company": "Figma", "title": "Product Support Specialist (Bengaluru, India)", "url": "https://boards.greenhouse.io/figma/jobs/6223879004?gh_jid=6223879004", "role": "support", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 2.0, "years_basis": "stated", "years_quote": "2+ years", "skills": ["Figma"], "posted": "2026-10-19", "first_seen": "2026-12-23", "changed": "2026-12-17T02:22:12-05:00"},
 {"id": "29b8ad2ebc35", "board": "ashby:firstwork", "company": "Firstwork", "title": "Senior Backend Engineer (Remote)", "url": "https://jobs.ashbyhq.com/firstwork/2cc5364a-11d6-4dae-8c95-80aa16a330ef", "role": "backend", "kind": "fulltime", "remote": true, "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["System design", "REST APIs", "SQL", "Python", "Django", "LLMs", "Machine learning", "Playwright", "Airflow", "PostgreSQL"], "posted": "2026-12-22", "first_seen": "2026-12-23", "changed": "86ffa2a9da"},
-{"id": "0096c08744e5", "board": "ashby:firstwork", "company": "Firstwork", "title": "Senior Webflow Developer", "url": "https://jobs.ashbyhq.com/firstwork/a4ebb4ea-910d-42fa-a249-233fa9482c6d", "role": "frontend", "kind": "fulltime", "remote": true, "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["HTML", "CSS", "JavaScript"], "posted": "2026-12-02", "first_seen": "2026-12-23", "changed": "4d6ae4d4fb"},
 {"id": "3a67d51a13b8", "board": "ashby:firstwork", "company": "Firstwork", "title": "Staff Backend Engineer (Remote)", "url": "https://jobs.ashbyhq.com/firstwork/a5db7926-81fb-4f70-bc51-751ad33e9f06", "role": "backend", "kind": "fulltime", "remote": true, "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["System design", "LLMs"], "posted": "2026-12-22", "first_seen": "2026-12-23", "changed": "9e3360e84b"},
 {"id": "dc74647f98c5", "board": "greenhouse:firy", "company": "FIRY", "title": "Data Engineer", "url": "https://FIRY.com/careers-list?gh_jid=8300039", "role": "data", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Snowflake", "Airflow", "SQL", "Python", "ETL", "Jenkins", "Kafka", "Spark", "Java", "Machine learning"], "posted": "2026-10-20", "first_seen": "2026-12-23", "changed": "2026-12-10T02:51:33-05:00"},
 {"id": "7ee8a528db6e", "board": "greenhouse:firy", "company": "FIRY", "title": "Lead Software Engineer - Data Platform", "url": "https://FIRY.com/careers-list?gh_jid=8461364", "role": "data", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["SQL", "Python", "Pandas", "Snowflake", "BigQuery", "ETL", "Airflow", "Jenkins", "Kafka", "Spark", "Machine learning", "Java", "Spring Boot", "Flask"], "posted": "2026-12-07", "first_seen": "2026-12-23", "changed": "2026-12-07T23:20:34-05:00"},
@@ -2361,19 +2357,19 @@
 {"id": "25db71964fbd", "board": "greenhouse:five9", "company": "Five9", "title": "Sr. DevOps Network Engineer | India", "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6227958004", "role": "devops", "kind": "fulltime", "remote": true, "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["CI/CD", "Test automation", "Git", "Ansible", "Terraform", "Python", "Shell", "Kubernetes", "Linux", "Jenkins"], "posted": "2026-10-19", "first_seen": "2026-12-23", "changed": "2026-12-11T11:03:27-05:00"},
 {"id": "37f102ba1d99", "board": "greenhouse:five9", "company": "Five9", "title": "Sr. DevOps Network Engineer- Operations", "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6180402004", "role": "devops", "kind": "fulltime", "cities": ["Chennai"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["CI/CD", "Test automation", "Git", "Ansible", "Terraform", "Python", "Shell", "Kubernetes", "Linux", "Jenkins"], "posted": "2026-09-03", "first_seen": "2026-12-23", "changed": "2026-12-11T11:03:27-05:00"},
 {"id": "e47aa066c9d6", "board": "greenhouse:five9", "company": "Five9", "title": "Sr. DevOps Network Engineer- Operations", "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6180393004", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["CI/CD", "Test automation", "Git", "Ansible", "Terraform", "Python", "Shell", "Kubernetes", "Linux", "Jenkins"], "posted": "2026-09-03", "first_seen": "2026-12-23", "changed": "2026-12-11T11:03:27-05:00"},
-{"id": "00196b96f22d", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Site Reliability Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=8044038003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ Years", "skills": ["Kubernetes", "AWS", "Azure", "Google Cloud", "Terraform", "Ansible", "Python", "Shell", "Java", "Linux", "PostgreSQL"], "posted": "2026-10-27", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "472337274246", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Development Engineer in Test", "url": "https://www.fivetran.com/careers/job?gh_jid=7999076003", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Test automation", "Docker", "Kubernetes", "AWS", "Google Cloud", "Terraform", "API testing", "Java", "CI/CD", "LLMs", "Object-oriented design", "System design", "Azure", "Jenkins", "ETL"], "posted": "2026-09-29", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "8f9469a22794", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Development Engineer in Test, Database Automation", "url": "https://www.fivetran.com/careers/job?gh_jid=7868591003", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["ETL", "Test automation", "Java", "API testing", "REST APIs", "Shell", "Python", "Docker", "Kubernetes", "Terraform", "AWS", "Google Cloud", "Azure", "Grafana", "Prometheus", "CI/CD"], "posted": "2026-08-21", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "08bdab7bcc04", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=8046982003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["ETL", "Kubernetes", "Java", "PostgreSQL", "AWS", "Google Cloud", "Azure", "Grafana", "Docker", "SQL", "System design", "BigQuery", "Databricks"], "posted": "2026-11-06", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "c8831381c702", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Engineer, Fusion Adapters", "url": "https://www.fivetran.com/careers/job?gh_jid=8046052003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Rust", "Go", "C++", "Spark"], "posted": "2026-12-03", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "e013d0f4be5b", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Software Development Engineer in Test II", "url": "https://www.fivetran.com/careers/job?gh_jid=7798462003", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3 to 5 years", "skills": ["Test automation", "Docker", "Kubernetes", "AWS", "Google Cloud", "Terraform", "API testing", "Java", "CI/CD", "LLMs", "Object-oriented design", "System design", "Azure", "Jenkins", "ETL"], "posted": "2026-09-21", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "bb0e2e4a9ea4", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Site Reliability Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=7723267003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 9.0, "years_basis": "stated", "years_quote": "9+ years", "skills": ["Kubernetes", "AWS", "Azure", "Google Cloud", "Terraform", "Ansible", "Python", "Shell", "Java", "Linux", "PostgreSQL"], "posted": "2026-05-14", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "a3ffc2ccdaa6", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=8036626003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["ETL", "Kubernetes", "Java", "SQL", "AWS", "Google Cloud", "Azure", "Oracle Database", "Grafana", "System design", "Data structures", "SQL Server", "Docker"], "posted": "2026-11-09", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "810b30499043", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, Full Stack", "url": "https://www.fivetran.com/careers/job?gh_jid=7818226003", "role": "fullstack", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["Python", "TypeScript", "React", "Kubernetes", "PostgreSQL", "LLMs", "SQL", "Snowflake", "Databricks", "BigQuery", "Go", "Rust"], "posted": "2026-08-24", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "c3bd92d787e7", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, Fusion Adapters", "url": "https://www.fivetran.com/careers/job?gh_jid=7818250003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Rust", "Go", "C++", "Spark"], "posted": "2026-08-13", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "b0f33ff13b6e", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, Infrastructure", "url": "https://www.fivetran.com/careers/job?gh_jid=7818294003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["Google Cloud", "Azure", "AWS", "Terraform", "Kubernetes", "Python", "Shell", "Go"], "posted": "2026-08-10", "first_seen": "2026-12-23", "changed": "2026-12-22T16:15:55-05:00"},
-{"id": "2cdc2de2063c", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, dbt core", "url": "https://www.fivetran.com/careers/job?gh_jid=7818352003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Python", "Linux", "Networking", "System design", "Go", "Rust"], "posted": "2026-08-05", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
-{"id": "208d33472c74", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Systems Engineer II, R&D Business Systems", "url": "https://www.fivetran.com/careers/job?gh_jid=8201478003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 2.0, "years_basis": "stated", "years_quote": "2+ years", "skills": ["ETL", "Git", "Python", "REST APIs", "SQL", "Terraform"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "2026-12-22T04:28:54-05:00"},
+{"id": "00196b96f22d", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Site Reliability Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=8044038003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ Years", "skills": ["Kubernetes", "AWS", "Azure", "Google Cloud", "Terraform", "Ansible", "Python", "Shell", "Java", "Linux", "PostgreSQL"], "posted": "2026-10-27", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "472337274246", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Development Engineer in Test", "url": "https://www.fivetran.com/careers/job?gh_jid=7999076003", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Test automation", "Docker", "Kubernetes", "AWS", "Google Cloud", "Terraform", "API testing", "Java", "CI/CD", "LLMs", "Object-oriented design", "System design", "Azure", "Jenkins", "ETL"], "posted": "2026-09-29", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "8f9469a22794", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Development Engineer in Test, Database Automation", "url": "https://www.fivetran.com/careers/job?gh_jid=7868591003", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["ETL", "Test automation", "Java", "API testing", "REST APIs", "Shell", "Python", "Docker", "Kubernetes", "Terraform", "AWS", "Google Cloud", "Azure", "Grafana", "Prometheus", "CI/CD"], "posted": "2026-08-21", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "08bdab7bcc04", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=8046982003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["ETL", "Kubernetes", "Java", "PostgreSQL", "AWS", "Google Cloud", "Azure", "Grafana", "Docker", "SQL", "System design", "BigQuery", "Databricks"], "posted": "2026-11-06", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "c8831381c702", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Senior Software Engineer, Fusion Adapters", "url": "https://www.fivetran.com/careers/job?gh_jid=8046052003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Rust", "Go", "C++", "Spark"], "posted": "2026-12-03", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "e013d0f4be5b", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Software Development Engineer in Test II", "url": "https://www.fivetran.com/careers/job?gh_jid=7798462003", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3 to 5 years", "skills": ["Test automation", "Docker", "Kubernetes", "AWS", "Google Cloud", "Terraform", "API testing", "Java", "CI/CD", "LLMs", "Object-oriented design", "System design", "Azure", "Jenkins", "ETL"], "posted": "2026-09-21", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "bb0e2e4a9ea4", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Site Reliability Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=7723267003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 9.0, "years_basis": "stated", "years_quote": "9+ years", "skills": ["Kubernetes", "AWS", "Azure", "Google Cloud", "Terraform", "Ansible", "Python", "Shell", "Java", "Linux", "PostgreSQL"], "posted": "2026-05-14", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "a3ffc2ccdaa6", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer", "url": "https://www.fivetran.com/careers/job?gh_jid=8036626003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["ETL", "Kubernetes", "Java", "SQL", "AWS", "Google Cloud", "Azure", "Oracle Database", "Grafana", "System design", "Data structures", "SQL Server", "Docker"], "posted": "2026-11-09", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "810b30499043", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, Full Stack", "url": "https://www.fivetran.com/careers/job?gh_jid=7818226003", "role": "fullstack", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["Python", "TypeScript", "React", "Kubernetes", "PostgreSQL", "LLMs", "SQL", "Snowflake", "Databricks", "BigQuery", "Go", "Rust"], "posted": "2026-08-24", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "c3bd92d787e7", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, Fusion Adapters", "url": "https://www.fivetran.com/careers/job?gh_jid=7818250003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Rust", "Go", "C++", "Spark"], "posted": "2026-08-13", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "b0f33ff13b6e", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, Infrastructure", "url": "https://www.fivetran.com/careers/job?gh_jid=7818294003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["Google Cloud", "Azure", "AWS", "Terraform", "Kubernetes", "Python", "Shell", "Go"], "posted": "2026-08-10", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "2cdc2de2063c", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Staff Software Engineer, dbt core", "url": "https://www.fivetran.com/careers/job?gh_jid=7818352003", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Python", "Linux", "Networking", "System design", "Go", "Rust"], "posted": "2026-08-05", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
+{"id": "208d33472c74", "board": "greenhouse:fivetran", "company": "Fivetran", "title": "Systems Engineer II, R&D Business Systems", "url": "https://www.fivetran.com/careers/job?gh_jid=8201478003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 2.0, "years_basis": "stated", "years_quote": "2+ years", "skills": ["ETL", "Git", "Python", "REST APIs", "SQL", "Terraform"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "2026-12-23T17:54:05-05:00"},
 {"id": "7f12357179ef", "board": "greenhouse:forwardnetworks", "company": "Forward", "title": "Network Engineer", "url": "https://job-boards.greenhouse.io/forwardnetworks/jobs/8005818003", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Python", "Ansible"], "posted": "2026-10-05", "first_seen": "2026-12-23", "changed": "2026-10-09T14:09:50-04:00"},
 {"id": "ce9df2e339db", "board": "ashby:freehand", "company": "Freehand", "title": "Backend Engineer (India)", "url": "https://jobs.ashbyhq.com/freehand/99739dc4-cbbf-4584-a100-1747e5fc3418", "role": "backend", "kind": "fulltime", "remote": true, "min_years": 6.0, "max_years": 15.0, "years_basis": "stated", "years_quote": "6 - 15 yrs", "skills": ["System design", "ETL", "LLMs", "Python", "Node.js", "Go", "Microservices", "SQL", "LangChain"], "posted": "2026-11-06", "first_seen": "2026-12-23", "changed": "697d80ea28"},
 {"id": "e031243eb7a0", "board": "greenhouse:globalizationpartners", "company": "G-P", "title": "Principal Software Engineer - AI Platform", "url": "https://job-boards.greenhouse.io/globalizationpartners/jobs/7782392003", "role": "ml", "kind": "fulltime", "remote": true, "min_years": 12.0, "years_basis": "stated", "years_quote": "12+ years", "skills": ["LLMs", "Machine learning", "Object-oriented design", "PyTorch", "TensorFlow", "Java", "Node.js", "Python", "Go", "SQL", "AWS", "Google Cloud", "Azure"], "posted": "2026-07-09", "first_seen": "2026-12-23", "changed": "2026-11-11T16:19:20-05:00"},
@@ -2410,11 +2406,12 @@
 {"id": "4d6f49f4152d", "board": "ashby:glomo", "company": "Glomopay", "title": "Offensive Security & Threat Hunting Engineer", "url": "https://jobs.ashbyhq.com/glomo/7878cc4f-a67d-4520-9f9d-62bc0e015197", "role": "security", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Security testing", "Linux", "SIEM", "Python", "PowerShell", "Shell", "LLMs", "Google Cloud", "Kubernetes"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "27e332ede1"},
 {"id": "907abbe9c30a", "board": "ashby:glomo", "company": "Glomopay", "title": "Product Engineer - Frontend", "url": "https://jobs.ashbyhq.com/glomo/a44da299-ad7c-4cd5-bde6-0a6901289f2b", "role": "frontend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 4.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "4–6 years", "skills": ["React", "TypeScript", "Playwright", "Tailwind CSS"], "posted": "2026-12-15", "first_seen": "2026-12-23", "changed": "cf44cc38b7"},
 {"id": "7db29feeb399", "board": "ashby:glomo", "company": "Glomopay", "title": "Software Engineer, Infrastructure", "url": "https://jobs.ashbyhq.com/glomo/aaaa687a-468a-485b-ae7f-3f761dcaa522", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 2.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "2-6 years", "skills": ["Google Cloud", "Kubernetes", "PostgreSQL", "Redis", "CI/CD", "SQL", "AWS", "Terraform", "Shell", "Python", "Ruby", "Go", "Prometheus", "Grafana"], "posted": "2026-11-30", "first_seen": "2026-12-23", "changed": "4b01602bfd"},
-{"id": "97cf61ebdcbc", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Senior Physical Design Engineer", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8648270002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Python"], "posted": "2026-07-27", "first_seen": "2026-12-23", "changed": "2026-12-11T04:44:12-05:00"},
 {"id": "d4a62ed4bdcd", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Senior Silicon Logical Design Engineer - Multiple Vacancies", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8759523002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 4.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "4-8 years", "skills": ["Python", "Verilog"], "posted": "2026-09-01", "first_seen": "2026-12-23", "changed": "2026-12-11T04:44:12-05:00"},
+{"id": "97cf61ebdcbc", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Senior Silicon Physical Design Engineer", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8648270002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 4.0, "years_basis": "stated", "years_quote": "at least 4 years", "skills": ["Python"], "posted": "2026-07-27", "first_seen": "2026-12-23", "changed": "2026-12-24T00:10:13-05:00"},
 {"id": "1ab7928c7d7c", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Senior Silicon Verification Engineer", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8759472002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "title", "skills": ["Verilog", "Python", "C++", "Linux", "Git", "HTML", "JavaScript", "SQL"], "posted": "2026-09-01", "first_seen": "2026-12-23", "changed": "2026-12-11T04:44:12-05:00"},
 {"id": "b8408748146b", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Silicon Verification Engineer", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8973784002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "skills": ["Verilog"], "posted": "2026-12-09", "first_seen": "2026-12-23", "changed": "2026-12-14T05:41:49-05:00"},
 {"id": "f54e7097fb53", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Staff Silicon Logical Design Engineer - Timing Constraints", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8221170002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "title", "posted": "2025-10-28", "first_seen": "2026-12-23", "changed": "2026-12-11T04:44:12-05:00"},
+{"id": "c594c225a08e", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Staff Silicon Physical Design Engineer", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8648272002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["Python"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "2026-12-24T00:05:19-05:00"},
 {"id": "37bec4c067ce", "board": "greenhouse:graphcore", "company": "Graphcore", "title": "Staff Silicon Verification Engineer", "url": "https://job-boards.greenhouse.io/graphcore/jobs/8759454002", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "title", "skills": ["Verilog", "Python", "C++", "Linux", "Git", "HTML", "JavaScript", "SQL"], "posted": "2026-09-01", "first_seen": "2026-12-23", "changed": "2026-12-11T04:44:12-05:00"},
 {"id": "838803a05f84", "board": "greenhouse:gravitonresearchcapital", "company": "Graviton Research Capital", "title": "Application Reliability Engineer", "url": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8781321002", "role": "devops", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 2.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "2-5 years", "skills": ["Python", "Shell", "Linux", "SQL", "Prometheus", "Grafana", "Kafka", "Redis", "CI/CD"], "posted": "2026-09-04", "first_seen": "2026-12-23", "changed": "2026-11-19T01:13:19-05:00"},
 {"id": "1dafb4174832", "board": "greenhouse:gravitonresearchcapital", "company": "Graviton Research Capital", "title": "Machine Learning Researcher", "url": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8456543002", "role": "ml", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 2.0, "years_basis": "stated", "years_quote": "At least 2 years", "skills": ["Machine learning", "Statistics", "Python", "C++", "TensorFlow", "PyTorch"], "posted": "2026-03-10", "first_seen": "2026-12-23", "changed": "2026-11-19T01:13:19-05:00"},
@@ -2423,6 +2420,7 @@
 {"id": "c28c29946a73", "board": "greenhouse:gravitonresearchcapital", "company": "Graviton Research Capital", "title": "Software Engineer", "url": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/5099344002", "role": "software", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 3.0, "max_years": 4.0, "years_basis": "stated", "years_quote": "3 to 4 years", "college": "Prefers tier-1 college graduates", "skills": ["Python", "Object-oriented design", "HTML", "JavaScript", "CSS", "Linux", "Shell", "System design"], "posted": "2021-02-23", "first_seen": "2026-12-23", "changed": "2026-11-19T01:13:19-05:00"},
 {"id": "9fadc687bfc6", "board": "greenhouse:gravitonresearchcapital", "company": "Graviton Research Capital", "title": "Software Engineer (C++)", "url": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/4004920002", "role": "backend", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3-5 yrs", "skills": ["C++", "C", "Object-oriented design", "Data structures", "Linux", "Networking", "Java", "Scala", "Python", "Shell", "Hadoop", "Spark"], "posted": "2023-02-17", "first_seen": "2026-12-23", "changed": "2026-11-19T01:13:19-05:00"},
 {"id": "2866535c542a", "board": "greenhouse:gravitonresearchcapital", "company": "Graviton Research Capital", "title": "Software Engineer- Python", "url": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8147013002", "role": "backend", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 2.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "2–5 years", "skills": ["Python", "Data structures", "Object-oriented design", "SQL"], "posted": "2025-09-01", "first_seen": "2026-12-23", "changed": "2026-11-19T01:13:19-05:00"},
+{"id": "72804b96c1bc", "board": "greenhouse:gruve", "company": "Gruve", "title": "Infrastructure Security Engineer - Zscaler, WAF & F5", "url": "https://gruve.ai/careers/?gh_jid=5518292008", "role": "security", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3-5 years", "skills": ["ServiceNow", "Networking"], "posted": "2026-12-23", "first_seen": "2026-12-24", "changed": "2026-12-23T23:37:24-05:00"},
 {"id": "b98419bf1f6d", "board": "greenhouse:gruve", "company": "Gruve", "title": "Infrastructure Security Engineer-L2 (Palo Alto & NGFW)", "url": "https://gruve.ai/careers/?gh_jid=5425687008", "role": "security", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["AWS", "Azure", "Google Cloud", "Networking"], "posted": "2026-09-17", "first_seen": "2026-12-23", "changed": "2026-11-02T16:54:30-05:00"},
 {"id": "04512cf258fc", "board": "greenhouse:gruve", "company": "Gruve", "title": "Lead - Red Team Security Consultant / VAPT Security Consultant", "url": "https://gruve.ai/careers/?gh_jid=5490519008", "role": "security", "kind": "fulltime", "cities": ["Pune"], "min_years": 7.0, "years_basis": "stated", "years_quote": "7+ years", "skills": ["Security testing", "LLMs", "Linux", "Python", "Shell", "PowerShell"], "posted": "2026-11-30", "first_seen": "2026-12-23", "changed": "2026-11-30T04:54:44-05:00"},
 {"id": "3a35042f40b2", "board": "greenhouse:gruve", "company": "Gruve", "title": "SOC Analyst II", "url": "https://gruve.ai/careers/?gh_jid=5493343008", "role": "security", "kind": "fulltime", "cities": ["Pune"], "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["SIEM", "Python"], "posted": "2026-11-29", "first_seen": "2026-12-23", "changed": "2026-12-01T03:06:02-05:00"},
@@ -2435,7 +2433,7 @@
 {"id": "5fc2899f97d6", "board": "greenhouse:hackerrank", "company": "HackerRank", "title": "Senior Backend Engineer", "url": "https://job-boards.greenhouse.io/hackerrank/jobs/7693789", "role": "backend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "3-6 years", "skills": ["System design", "Python", "Ruby", "Go", "Java", "Node.js", "PostgreSQL", "MySQL", "Redis", "Kafka", "Docker", "Kubernetes", "CI/CD", "Git", "LLMs", "Machine learning"], "posted": "2026-03-20", "first_seen": "2026-12-23", "changed": "2026-08-24T06:10:21-04:00"},
 {"id": "98d06cccca40", "board": "greenhouse:hackerrank", "company": "HackerRank", "title": "Senior Deep Learning Research Engineer", "url": "https://job-boards.greenhouse.io/hackerrank/jobs/8358510", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "max_years": 7.0, "years_basis": "stated", "years_quote": "3-7 years", "skills": ["Deep learning", "Machine learning", "Statistics", "Data structures", "PyTorch", "LLMs"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "2026-11-12T03:19:00-05:00"},
 {"id": "8fe8ed08ff42", "board": "greenhouse:hackerrank", "company": "HackerRank", "title": "Software Development Engineer in Test II", "url": "https://job-boards.greenhouse.io/hackerrank/jobs/8155938", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Test automation", "Playwright", "JavaScript", "TypeScript", "REST APIs", "API testing", "CI/CD", "Jenkins", "Git", "Docker", "Kubernetes", "Manual testing"], "posted": "2026-09-01", "first_seen": "2026-12-23", "changed": "2026-12-14T06:26:32-05:00"},
-{"id": "6b53f8ad3fd1", "board": "greenhouse:harborglobal", "company": "Harbor", "title": "Salesforce Senior Associate Consultant", "url": "https://job-boards.greenhouse.io/harborglobal/jobs/5233872007", "role": "software", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 6.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "6–8 years", "skills": ["Salesforce"], "posted": "2026-09-09", "first_seen": "2026-12-23", "changed": "2026-09-09T16:07:52-04:00"},
+{"id": "6b53f8ad3fd1", "board": "greenhouse:harborglobal", "company": "Harbor", "title": "Salesforce Senior Associate Consultant", "url": "https://job-boards.greenhouse.io/harborglobal/jobs/5233872007", "role": "software", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 6.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "6–8 years", "skills": ["Salesforce"], "posted": "2026-09-09", "first_seen": "2026-12-23", "changed": "2026-12-23T17:03:44-05:00"},
 {"id": "4bcbeff2ef86", "board": "ashby:harvey", "company": "Harvey", "title": "Senior Staff Software Engineer, Backend", "url": "https://jobs.ashbyhq.com/harvey/8b16bcf7-9255-4859-8416-a7ff921032e6", "role": "backend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["LLMs", "PostgreSQL", "Python", "FastAPI", "Flask", "Azure", "AWS", "Google Cloud"], "posted": "2026-05-28", "first_seen": "2026-12-23", "changed": "83b83c4656"},
 {"id": "51b01c51a574", "board": "ashby:harvey", "company": "Harvey", "title": "Staff Software Engineer", "url": "https://jobs.ashbyhq.com/harvey/4a82c276-1113-41f6-baf9-a5be27e5c78f", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["Azure", "Google Cloud", "Kubernetes", "System design", "Terraform", "Redis", "Data structures", "CI/CD", "AWS", "Python", "Go", "Machine learning"], "posted": "2026-03-27", "first_seen": "2026-12-23", "changed": "2a0b0cf70e"},
 {"id": "365ffecef926", "board": "ashby:harvey", "company": "Harvey", "title": "Staff Software Engineer, Backend", "url": "https://jobs.ashbyhq.com/harvey/bd54cfd8-933d-46a8-9796-e249b82cef7f", "role": "backend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["LLMs", "PostgreSQL", "Python", "FastAPI", "Flask", "Azure", "AWS", "Google Cloud"], "posted": "2026-05-25", "first_seen": "2026-12-23", "changed": "6859cd0e2e"},
@@ -2471,7 +2469,6 @@
 {"id": "033b3ac8ce7b", "board": "greenhouse:icapitalnetwork", "company": "iCapital", "title": "Senior Pega Developer", "url": "https://job-boards.greenhouse.io/icapitalnetwork/jobs/8963516002", "role": "software", "kind": "fulltime", "cities": ["Jaipur"], "min_years": 6.0, "max_years": 9.0, "years_basis": "stated", "years_quote": "6–9 years", "skills": ["REST APIs", "Kafka", "ETL", "CI/CD", "Test automation", "Snowflake"], "posted": "2026-12-15", "first_seen": "2026-12-23", "changed": "2026-12-15T10:35:00-05:00"},
 {"id": "582b4125dc96", "board": "greenhouse:icapitalnetwork", "company": "iCapital", "title": "Software Engineer II - Analyst", "url": "https://job-boards.greenhouse.io/icapitalnetwork/jobs/8607441002", "role": "software", "kind": "fulltime", "cities": ["Jaipur"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Object-oriented design", "C#", ".NET", "HTML", "CSS", "JavaScript", "Angular", "React", "SQL", "SQL Server", "MySQL", "Git", "CI/CD"], "posted": "2026-09-14", "first_seen": "2026-12-23", "changed": "2026-12-02T09:12:40-05:00"},
 {"id": "3e8aec66d181", "board": "greenhouse:imc", "company": "IMC", "title": "C++ Software Engineer", "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4983375101", "role": "backend", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 4.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "4-8 years", "skills": ["C++", "Test automation", "Linux", "Docker", "Kubernetes", "Kafka", "Spark", "Hadoop", "Python", "Machine learning", "Data structures"], "posted": "2026-09-23", "first_seen": "2026-12-23", "changed": "2026-12-15T02:58:24-05:00"},
-{"id": "597951cbb4b1", "board": "greenhouse:imc", "company": "IMC", "title": "Information Security Engineer", "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4959853101", "role": "security", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["SIEM", "Security testing", "Machine learning", "LLMs", "Data structures"], "posted": "2026-09-08", "first_seen": "2026-12-23", "changed": "2026-12-15T02:58:24-05:00"},
 {"id": "166bc7e07d6a", "board": "greenhouse:imc", "company": "IMC", "title": "Java Software Engineer (Strategy)", "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4986187101", "role": "backend", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 3.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "3-6 years", "skills": ["Java", "C++", "Python", "Kotlin", "Data structures", "Docker", "Kubernetes", "Kafka", "Machine learning"], "posted": "2026-09-25", "first_seen": "2026-12-23", "changed": "2026-12-15T02:58:24-05:00"},
 {"id": "f6692c1b16f4", "board": "greenhouse:imc", "company": "IMC", "title": "Network Engineer", "url": "https://job-boards.eu.greenhouse.io/imc/jobs/5012013101", "role": "devops", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Networking", "Machine learning", "Data structures"], "posted": "2026-10-21", "first_seen": "2026-12-23", "changed": "2026-12-15T02:58:24-05:00"},
 {"id": "dddc8acb6121", "board": "greenhouse:imc", "company": "IMC", "title": "Quantitative Researcher", "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4983672101", "role": "data", "kind": "fulltime", "cities": ["Mumbai"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Statistics", "Python", "Machine learning", "Data structures"], "posted": "2026-09-23", "first_seen": "2026-12-23", "changed": "2026-12-15T02:58:24-05:00"},
@@ -2708,6 +2705,7 @@
 {"id": "7ca2c28759de", "board": "greenhouse:netbrain", "company": "NetBrain", "title": "Senior QA Engineer 1", "url": "https://job-boards.greenhouse.io/netbrain/jobs/5100928007", "role": "qa", "kind": "fulltime", "cities": ["Hyderabad"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Manual testing", "Test automation", "CI/CD", "AWS", "MongoDB", "Oracle Database", "MySQL", "PostgreSQL", "API testing", "Python", "C++", "Java", "Jenkins", "Selenium"], "posted": "2026-04-20", "first_seen": "2026-12-23", "changed": "2026-09-28T08:59:21-04:00"},
 {"id": "052521811a5b", "board": "lever:netomi", "company": "Netomi", "title": "Data Engineer II", "url": "https://jobs.lever.co/netomi/929d62de-1e00-4b54-ba38-3378cc440fb2", "role": "data", "kind": "fulltime", "remote": true, "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["ETL", "Spark", "Databricks", "Airflow", "Snowflake", "Python", "MySQL", "PostgreSQL", "Kafka", "SQL", "AWS", "Google Cloud", "BigQuery", "System design", "CI/CD", "Docker"], "posted": "2026-09-21", "first_seen": "2026-12-23", "changed": "f4a9128e81"},
 {"id": "cd39dfbf4ae1", "board": "lever:netomi", "company": "Netomi", "title": "Data Scientist - II", "url": "https://jobs.lever.co/netomi/f24c0390-c103-4609-b8e4-abab0aca928c", "role": "ml", "kind": "fulltime", "cities": ["Delhi NCR"], "remote": true, "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3-5 years", "skills": ["LLMs", "NLP", "Machine learning", "Object-oriented design", "LangChain", "Statistics", "Python", "Deep learning", "PyTorch", "TensorFlow", "Git", "REST APIs", "AWS", "Google Cloud", "Azure", "Docker"], "posted": "2026-03-02", "first_seen": "2026-12-23", "changed": "cc73a9257d"},
+{"id": "a8c71782a194", "board": "lever:netomi", "company": "Netomi", "title": "SDE II - Backend", "url": "https://jobs.lever.co/netomi/3d500423-7cac-4ef0-9834-5f895f03a00e", "role": "backend", "kind": "fulltime", "remote": true, "min_years": 3.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "3–6 years", "skills": ["System design", "Java", "Spring Boot", "Microservices", "MySQL", "PostgreSQL", "Elasticsearch", "MongoDB", "DynamoDB", "Kafka", "Redis", "REST APIs", "AWS", "Docker", "CI/CD", "Machine learning"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "76faff5632"},
 {"id": "1209766a532f", "board": "lever:netomi", "company": "Netomi", "title": "SDET II", "url": "https://jobs.lever.co/netomi/fafd6f57-0ea3-462f-a1a8-50eb5e100ea5", "role": "qa", "kind": "fulltime", "cities": ["Delhi NCR"], "remote": true, "min_years": 4.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "4-6 years", "skills": ["Test automation", "Manual testing", "API testing", "Java", "Python", "Selenium", "CI/CD", "Jenkins", "Git", "MySQL"], "posted": "2026-12-07", "first_seen": "2026-12-23", "changed": "638b0fcf11"},
 {"id": "a1d322fa8698", "board": "lever:netomi", "company": "Netomi", "title": "Senior Data Scientist (Agentic Solutions)", "url": "https://jobs.lever.co/netomi/fd6df307-38b8-4f0d-81e9-392216edcaa2", "role": "ml", "kind": "fulltime", "remote": true, "min_years": 5.0, "years_basis": "title", "skills": ["Machine learning", "LLMs", "Python", "SQL", "RAG"], "posted": "2026-07-27", "first_seen": "2026-12-23", "changed": "5644e7817d"},
 {"id": "7b7051011497", "board": "greenhouse:netradyne", "company": "Netradyne", "title": "Database Engineer", "url": "https://www.netradyne.com/company/careers?gh_jid=4729961005", "role": "data", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 1.0, "max_years": 2.0, "years_basis": "stated", "years_quote": "1 year to 2 years", "skills": ["AWS", "PostgreSQL", "MongoDB", "Terraform", "Ansible", "Elasticsearch", "DynamoDB", "Grafana", "Linux", "SQL", "Git", "Shell", "Python"], "posted": "2026-09-02", "first_seen": "2026-12-23", "changed": "2026-12-03T06:01:29-05:00"},
@@ -2723,7 +2721,7 @@
 {"id": "11907875d8a1", "board": "greenhouse:netradyne", "company": "Netradyne", "title": "Staff Engineer - Business Systems - Salesforce", "url": "https://www.netradyne.com/company/careers?gh_jid=4745421005", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["Salesforce", "REST APIs", "Git", "Azure"], "posted": "2026-12-16", "first_seen": "2026-12-23", "changed": "2026-12-16T01:41:55-05:00"},
 {"id": "001fc33a9826", "board": "greenhouse:netradyne", "company": "Netradyne", "title": "Staff Engineer - Embedded Software (BSP)", "url": "https://www.netradyne.com/company/careers?gh_jid=4748411005", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "6 to 10 years", "skills": ["Embedded C", "Linux", "C++", "C", "RTOS"], "posted": "2026-10-29", "first_seen": "2026-12-23", "changed": "2026-11-25T04:07:04-05:00"},
 {"id": "d0c8419660bb", "board": "greenhouse:netradyne", "company": "Netradyne", "title": "Staff Engineer Hardware", "url": "https://www.netradyne.com/company/careers?gh_jid=4747476005", "role": "embedded", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "posted": "2026-10-28", "first_seen": "2026-12-23", "changed": "2026-11-28T03:00:27-05:00"},
-{"id": "6eb70f61acf2", "board": "greenhouse:netskope", "company": "Netskope", "title": "Principal Engineer, AI Command Center", "url": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8511324", "role": "ml", "kind": "fulltime", "min_years": 12.0, "years_basis": "stated", "years_quote": "12+ years", "skills": ["System design", "BigQuery", "Kafka", "Spark", "LLMs", "Go", "Java", "Python", "Microservices", "AWS", "CI/CD"], "posted": "2026-12-23", "first_seen": "2026-12-23", "changed": "2026-12-23T09:21:44-05:00"},
+{"id": "6eb70f61acf2", "board": "greenhouse:netskope", "company": "Netskope", "title": "Principal Engineer, AI Command Center", "url": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8511324", "role": "ml", "kind": "fulltime", "min_years": 12.0, "years_basis": "stated", "years_quote": "12+ years", "skills": ["System design", "BigQuery", "Kafka", "Spark", "LLMs", "Go", "Java", "Python", "Microservices", "AWS", "CI/CD"], "posted": "2026-12-23", "first_seen": "2026-12-23", "changed": "2026-12-24T00:42:48-05:00"},
 {"id": "b6a2cfd94e31", "board": "greenhouse:netskope", "company": "Netskope", "title": "Principal Engineer, DLP", "url": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8222507", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 12.0, "years_basis": "stated", "years_quote": "12+ years", "skills": ["Data structures", "Machine learning", "C++", "Go", "Python", "C", "REST APIs", "Docker", "Kubernetes", "Google Cloud", "AWS", "Azure", "CI/CD", "Jenkins", "Linux"], "posted": "2026-09-22", "first_seen": "2026-12-23", "changed": "2026-12-15T15:05:16-05:00"},
 {"id": "bd1b8c0667ea", "board": "greenhouse:netskope", "company": "Netskope", "title": "Sr. Site Reliability Engineer, Engineering Stack Support", "url": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8088811", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Microservices", "Linux", "Networking", "Data structures", "Java", "Python", "Go", "Ansible", "Kubernetes", "SQL", "CI/CD", "AWS", "Google Cloud", "Grafana", "Prometheus", "System design"], "posted": "2026-08-03", "first_seen": "2026-12-23", "changed": "2026-12-15T15:05:16-05:00"},
 {"id": "a4ec0f34024d", "board": "greenhouse:netskope", "company": "Netskope", "title": "Sr. Staff Engineer, Enterprise Browser", "url": "https://www.netskope.com/company/careers/open-positions/?gh_jid=7906191", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["C++", "gRPC", "System design", "Data structures"], "posted": "2026-05-19", "first_seen": "2026-12-23", "changed": "2026-12-15T15:05:16-05:00"},
@@ -2807,7 +2805,6 @@
 {"id": "e73def603323", "board": "greenhouse:okta", "company": "Okta", "title": "Senior Software Engineer Salesforce", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8223817", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Salesforce", "REST APIs", "AWS", "Python", "LangChain", "Manual testing", "Java", "JavaScript", "Machine learning", "LLMs", "CI/CD", "RAG"], "posted": "2026-09-25", "first_seen": "2026-12-23", "changed": "2026-12-11T12:37:26-05:00"},
 {"id": "a607faeaf5df", "board": "greenhouse:okta", "company": "Okta", "title": "Senior Software Engineer in Test", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=7744555", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5 years of hands-on experience", "skills": ["Test automation", "CI/CD", "Java", "Selenium", "Docker", "Jenkins", "Git", "Python", "Shell", "SIEM", "SQL", "AWS", "Google Cloud", "Azure", "Terraform", "Ansible"], "posted": "2026-09-11", "first_seen": "2026-12-23", "changed": "2026-12-11T12:37:26-05:00"},
 {"id": "a91f13bdac38", "board": "greenhouse:okta", "company": "Okta", "title": "Senior Software Engineer – Tooling & Platform (Terraform)", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=7765038", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["Terraform", "Microservices", "AWS", "Kubernetes", "Java", "Python", "Go", "Google Cloud", "CI/CD", "Docker", "Linux", "Networking", "MySQL", "MongoDB", "Machine learning"], "posted": "2026-03-30", "first_seen": "2026-12-23", "changed": "2026-12-11T12:37:26-05:00"},
-{"id": "c2e62524c803", "board": "greenhouse:okta", "company": "Okta", "title": "Senior Software Engineer, Customer Dev Tools (Auth0)", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8113501", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["JavaScript", "TypeScript", "Node.js", "React", "Vue", "Angular", "Next.js", "CI/CD", "Git", "Machine learning"], "posted": "2026-08-12", "first_seen": "2026-12-23", "changed": "2026-12-11T12:37:26-05:00"},
 {"id": "8252c29fc890", "board": "greenhouse:okta", "company": "Okta", "title": "Senior Software Engineer, Security", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505863", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["System design", "Java", "Python", "Go", "Security testing", "AWS", "Google Cloud", "Microservices", "Data structures", "MySQL", "Redis", "Elasticsearch", "Kubernetes", "Terraform", "LLMs", "Machine learning"], "posted": "2026-12-21", "first_seen": "2026-12-23", "changed": "2026-12-21T04:50:34-05:00"},
 {"id": "26e2db031841", "board": "greenhouse:okta", "company": "Okta", "title": "Senior software engineer", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242449", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["Machine learning", "LLMs", "AWS", "Azure", "Kubernetes", "Security testing"], "posted": "2026-11-20", "first_seen": "2026-12-23", "changed": "2026-12-19T04:19:09-05:00"},
 {"id": "3b5098546d81", "board": "greenhouse:okta", "company": "Okta", "title": "Software Architect, Java Backend", "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=7882676", "role": "backend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 15.0, "years_basis": "stated", "years_quote": "15+ years", "skills": ["Java", "System design", "Spring Boot", "Object-oriented design", "AWS", "Google Cloud", "MySQL", "PostgreSQL", "Machine learning"], "posted": "2026-06-09", "first_seen": "2026-12-23", "changed": "2026-12-11T12:37:26-05:00"},
@@ -2862,7 +2859,7 @@
 {"id": "cc3bf492d9c3", "board": "greenhouse:onespan", "company": "OneSpan", "title": "IT Security Engineer", "url": "https://www.onespan.com/about/careers/job/8476733?gh_jid=8476733", "role": "security", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["PowerShell", "Python", "SIEM", "Azure", "AWS", "Linux", "Networking", "Shell", "Kubernetes", "CI/CD"], "posted": "2026-12-14", "first_seen": "2026-12-23", "changed": "2026-12-15T04:39:33-05:00"},
 {"id": "00df93c923cb", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Mobile QA Automation Engineer", "url": "https://www.onespan.com/about/careers/job/8130176?gh_jid=8130176", "role": "qa", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Test automation", "Manual testing", "iOS", "Android", "Git", "Shell", "Swift", "Kotlin", "CI/CD"], "posted": "2026-08-17", "first_seen": "2026-12-23", "changed": "2026-11-18T06:22:33-05:00"},
 {"id": "ed4f80853f0d", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Principal Software Engineer (C++)", "url": "https://www.onespan.com/about/careers/job/8476724?gh_jid=8476724", "role": "backend", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 12.0, "max_years": 15.0, "years_basis": "stated", "years_quote": "12-15 years", "skills": ["C++", "Test automation", "CI/CD", "C", "Selenium", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Java", "Docker", "Kubernetes", "Linux"], "posted": "2026-12-17", "first_seen": "2026-12-23", "changed": "2026-12-17T02:57:23-05:00"},
-{"id": "4a38123c382f", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Security Analyst (Android / iOS)", "url": "https://www.onespan.com/about/careers/job/8009506?gh_jid=8009506", "role": "security", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "max_years": 12.0, "years_basis": "stated", "years_quote": "5-12 years", "skills": ["Android", "iOS", "C", "C++", "Kotlin", "Swift", "Security testing", "Git", "CI/CD", "Linux"], "posted": "2026-06-19", "first_seen": "2026-12-23", "changed": "2026-12-22T22:30:28-05:00"},
+{"id": "4a38123c382f", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Security Analyst (Android / iOS)", "url": "https://www.onespan.com/about/careers/job/8009506?gh_jid=8009506", "role": "security", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "max_years": 12.0, "years_basis": "stated", "years_quote": "5-12 years", "skills": ["Android", "iOS", "C", "C++", "Kotlin", "Swift", "Security testing", "Git", "CI/CD", "Linux"], "posted": "2026-06-19", "first_seen": "2026-12-23", "changed": "2026-12-23T22:30:31-05:00"},
 {"id": "55324d9af48c", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Senior Frontend Developer", "url": "https://www.onespan.com/about/careers/job/8443432?gh_jid=8443432", "role": "frontend", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 7.0, "years_basis": "stated", "years_quote": "7+ years", "skills": ["React", "REST APIs", "JavaScript", "CSS", "Java", "SQL", "Docker", "Kubernetes"], "posted": "2026-12-08", "first_seen": "2026-12-23", "changed": "2026-12-08T05:29:39-05:00"},
 {"id": "da351f91cd1d", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Senior Software Engineer (C++)", "url": "https://www.onespan.com/about/careers/job/8476721?gh_jid=8476721", "role": "backend", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 5.0, "max_years": 7.0, "years_basis": "stated", "years_quote": "5–7 years", "skills": ["C++", "Test automation", "CI/CD", "C", "Selenium", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Java", "Docker", "Kubernetes", "Linux"], "posted": "2026-12-17", "first_seen": "2026-12-23", "changed": "2026-12-17T02:51:57-05:00"},
 {"id": "16aa1634e876", "board": "greenhouse:onespan", "company": "OneSpan", "title": "Senior Systems Engineer", "url": "https://www.onespan.com/about/careers/job/8349520?gh_jid=8349520", "role": "devops", "kind": "fulltime", "cities": ["Delhi NCR"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["PowerShell", "Linux", "Python", "Shell", "Test automation", "Azure", "AWS", "Kubernetes", "Terraform", "Ansible"], "posted": "2026-11-04", "first_seen": "2026-12-23", "changed": "2026-11-04T11:21:10-05:00"},
@@ -2929,6 +2926,7 @@
 {"id": "3bd084d261cb", "board": "lever:pditechnologies", "company": "PDI Technologies", "title": "Software Engineer II (AI-First Engineer)", "url": "https://jobs.lever.co/pditechnologies/5803b1bb-43da-4816-84ae-3cdbce98f7ec", "role": "ml", "kind": "fulltime", "cities": ["Hyderabad", "Chennai"], "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["Git", "LLMs", "RAG", "LangChain", "Java", "C#", "JavaScript", "Python", "React", "AWS", "Docker"], "posted": "2026-12-01", "first_seen": "2026-12-23", "changed": "f23e69f43f"},
 {"id": "08434244057f", "board": "lever:pditechnologies", "company": "PDI Technologies", "title": "Test Automation Engineer", "url": "https://jobs.lever.co/pditechnologies/5fb10596-0b99-407e-b650-cd4cfc3b620f", "role": "qa", "kind": "fulltime", "cities": ["Chennai"], "min_years": 4.0, "max_years": 6.0, "years_basis": "stated", "years_quote": "4–6 years", "skills": ["Test automation", "Playwright", "TypeScript", "REST APIs", "React", "React Native", "Manual testing", "CI/CD", "SQL", "SQL Server", "PostgreSQL", "Cypress", "Selenium", "JavaScript", "C#", "API testing"], "posted": "2026-11-25", "first_seen": "2026-12-23", "changed": "7712081b96"},
 {"id": "3cde84dcc117", "board": "lever:perforce", "company": "Perforce", "title": "Principal Software Engineer, C++ - QAC", "url": "https://jobs.lever.co/perforce/e1a78db9-7c96-43bc-9914-e14a61e9e055", "role": "backend", "kind": "fulltime", "cities": ["Pune"], "min_years": 13.0, "years_basis": "stated", "years_quote": "13+ years", "skills": ["C++", "C", "C#", "Java", "JavaScript", "Python", "Kotlin", "Linux", "Data structures", "System design", "Object-oriented design"], "posted": "2026-11-04", "first_seen": "2026-12-23", "changed": "f362e188f9"},
+{"id": "3ef7cc7d37a4", "board": "lever:perforce", "company": "Perforce", "title": "Senior Software Engineer (C++, Qt)", "url": "https://jobs.lever.co/perforce/0124c85a-630f-41f8-bf37-7e1274a5e70e", "role": "backend", "kind": "fulltime", "cities": ["Pune"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["C++", "SQL", "SQL Server", "PostgreSQL", "Linux", "Object-oriented design", "Git"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "030bce6f2b"},
 {"id": "5710ed52fe60", "board": "lever:perforce", "company": "Perforce", "title": "Senior Software Engineer (Ruby / Clojure)", "url": "https://jobs.lever.co/perforce/303e4b85-f049-4960-ae09-907073eb4d2b", "role": "backend", "kind": "fulltime", "cities": ["Pune"], "min_years": 7.0, "years_basis": "stated", "years_quote": "7+ years", "skills": ["Ruby", "Java", "Angular", "CI/CD", "Jenkins"], "posted": "2026-12-15", "first_seen": "2026-12-23", "changed": "c6f4ff2e5c"},
 {"id": "502b07cfea4f", "board": "lever:perforce", "company": "Perforce", "title": "Senior Software Engineer, (Ruby/Clojure) - Puppet (PS)", "url": "https://jobs.lever.co/perforce/c5106301-8cd2-4386-a46b-25e1d693c1ae", "role": "backend", "kind": "fulltime", "cities": ["Pune"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Ruby", "Angular", "CI/CD", "Jenkins"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "e8dd61ea5b"},
 {"id": "32f91e4778b1", "board": "lever:perforce", "company": "Perforce", "title": "Technical Support Engineer (Akana) - US Shift", "url": "https://jobs.lever.co/perforce/1d7ad614-7770-44b8-8043-6d0ae0a34f0e", "role": "support", "kind": "fulltime", "cities": ["Pune"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years’", "skills": ["MySQL", "Oracle Database", "SQL", "MongoDB", "Git", "CI/CD", "Microservices", "REST APIs", "Linux", "Python", "Java", "JavaScript", "Salesforce"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "5f7f5e2d16"},
@@ -2962,6 +2960,7 @@
 {"id": "d11d7c9c1c89", "board": "greenhouse:point72", "company": "Point72", "title": "Service Desk Engineer, Technology", "url": "https://boards.greenhouse.io/point72/jobs/8746699002?gh_jid=8746699002", "role": "support", "kind": "fulltime", "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["ServiceNow"], "posted": "2026-11-02", "first_seen": "2026-12-23", "changed": "2026-12-18T11:28:53-05:00"},
 {"id": "60a6e348f722", "board": "greenhouse:point72", "company": "Point72", "title": "Site Reliability Engineer", "url": "https://boards.greenhouse.io/point72/jobs/8525045002?gh_jid=8525045002", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 7.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "7 to 10 years", "skills": ["Python", "PowerShell", "C#", "Linux", "AWS", "Terraform", "Ansible", "Docker", "Kubernetes"], "posted": "2026-09-18", "first_seen": "2026-12-23", "changed": "2026-12-18T11:28:50-05:00"},
 {"id": "09e2c832f5af", "board": "greenhouse:point72", "company": "Point72", "title": "Software Engineer - Data & AI", "url": "https://boards.greenhouse.io/point72/jobs/8864085002?gh_jid=8864085002", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["ETL", "System design", "LLMs", "Python", "Spark", "AWS", "Google Cloud", "Azure", "Airflow", "LangChain"], "posted": "2026-10-05", "first_seen": "2026-12-23", "changed": "2026-12-18T11:28:55-05:00"},
+{"id": "3399e947164d", "board": "greenhouse:point72", "company": "Point72", "title": "Software Engineer, BPA", "url": "https://boards.greenhouse.io/point72/jobs/8985348002?gh_jid=8985348002", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Python", "Machine learning", "PowerShell", "Manual testing", "REST APIs", "Databricks", "SQL", "SQL Server", "Oracle Database", "Snowflake", "CI/CD"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "2026-12-24T00:43:25-05:00"},
 {"id": "1f7f1904c4e5", "board": "greenhouse:point72", "company": "Point72", "title": "Software Engineer, Bpm", "url": "https://boards.greenhouse.io/point72/jobs/8389781002?gh_jid=8389781002", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "posted": "2026-02-03", "first_seen": "2026-12-23", "changed": "2026-12-18T11:28:49-05:00"},
 {"id": "08197fe858b5", "board": "greenhouse:point72", "company": "Point72", "title": "Software Engineer, Corporate Systems Technology", "url": "https://boards.greenhouse.io/point72/jobs/8783744002?gh_jid=8783744002", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 4.0, "years_basis": "stated", "years_quote": "4+ years", "skills": ["CI/CD", "Python", "Java", "Go", ".NET", "Salesforce", "Test automation", "System design"], "posted": "2026-09-17", "first_seen": "2026-12-23", "changed": "2026-12-18T11:28:54-05:00"},
 {"id": "57cd50519ded", "board": "greenhouse:point72", "company": "Point72", "title": "Software Engineer, Macro Middle Office", "url": "https://boards.greenhouse.io/point72/jobs/8605296002?gh_jid=8605296002", "role": "software", "kind": "fulltime", "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["C#", ".NET", "SQL", "CI/CD"], "posted": "2026-08-21", "first_seen": "2026-12-23", "changed": "2026-12-22T05:03:31-05:00"},
@@ -3032,6 +3031,7 @@
 {"id": "46f90fcb98ed", "board": "greenhouse:razorpaysoftwareprivatelimited", "company": "Razorpay", "title": "Lead Database Administrator", "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4744101005", "role": "data", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["MySQL", "PostgreSQL", "AWS", "Google Cloud", "Redis", "Python", "Terraform", "Ansible", "CI/CD"], "posted": "2026-10-19", "first_seen": "2026-12-23", "changed": "2026-10-19T05:20:50-04:00"},
 {"id": "c38e6b8ab96a", "board": "greenhouse:razorpaysoftwareprivatelimited", "company": "Razorpay", "title": "Lead Software Development Engineer", "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4746961005", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "title", "skills": ["Salesforce"], "posted": "2026-10-23", "first_seen": "2026-12-23", "changed": "2026-12-15T01:53:02-05:00"},
 {"id": "711fddc79ecf", "board": "ashby:refoldai", "company": "Refold AI", "title": "Forward Deployed Engineer", "url": "https://jobs.ashbyhq.com/refoldai/c37ea990-850c-4cc2-a4fb-d3066f08d952", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 2.0, "max_years": 4.0, "years_basis": "stated", "years_quote": "2-4 years", "skills": ["LLMs", "System design", "Python", "JavaScript", "TypeScript", "Node.js", "Salesforce", "SAP", "Oracle Database", "ServiceNow", "AWS", "Google Cloud", "Azure", "Docker", "Kubernetes"], "posted": "2026-11-19", "first_seen": "2026-12-23", "changed": "0bed0f0208"},
+{"id": "724e77d12922", "board": "ashby:refoldai", "company": "Refold AI", "title": "SDET - Automation", "url": "https://jobs.ashbyhq.com/refoldai/2db31504-41c3-49dd-9749-e0633fb63152", "role": "qa", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Test automation", "Playwright", "Selenium", "CI/CD", "Manual testing", "Cypress", "JavaScript", "TypeScript", "Python", "Java", "API testing"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "6001a16a68"},
 {"id": "b7af1fb2440c", "board": "ashby:refoldai", "company": "Refold AI", "title": "Senior AI Engineer", "url": "https://jobs.ashbyhq.com/refoldai/d8a285c0-2d4c-487e-9d5a-31178e35ad61", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "college": "Prefers tier-1 college graduates", "skills": ["RAG", "LLMs", "LangChain", "AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Machine learning"], "posted": "2026-12-21", "first_seen": "2026-12-23", "changed": "a6a73025b2"},
 {"id": "97b42fbc513c", "board": "ashby:refoldai", "company": "Refold AI", "title": "Senior Backend Engineer", "url": "https://jobs.ashbyhq.com/refoldai/42e7631a-31f4-4812-8c6e-2483c7b71008", "role": "backend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3-5 yrs", "skills": ["Node.js", "Go", "Java", "ETL", "Airflow", "MongoDB", "SQL", "Kafka", "Kubernetes", "CI/CD", "Data structures", "System design"], "posted": "2026-12-21", "first_seen": "2026-12-23", "changed": "69ed4aae23"},
 {"id": "c38ba73212c4", "board": "greenhouse:reltio", "company": "Reltio", "title": "Advanced Customer Engineer-Level 1", "url": "https://job-boards.greenhouse.io/reltio/jobs/6237312004", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Data structures", "System design", "AWS", "Azure", "Object-oriented design", "JavaScript", "Java", "Google Cloud", "Git"], "posted": "2026-11-03", "first_seen": "2026-12-23", "changed": "2026-11-03T01:18:43-05:00"},
@@ -3060,12 +3060,12 @@
 {"id": "11b9251449ca", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Senior AI Engineer - Enterprise Agentic Systems", "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["System design", "LLMs", "Machine learning", "CI/CD", "REST APIs", "GraphQL", "gRPC", "React", "Next.js", "RAG", "LangChain", "JavaScript", "Python", "FastAPI", "Flask", "PostgreSQL"], "posted": "2026-10-15", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:40-05:00"},
 {"id": "11e05475f872", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Senior Information Security Analyst - Customer Trust", "url": "https://www.rubrik.com/company/careers/departments/job.8370650?gh_jid=8370650", "role": "security", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "posted": "2026-11-10", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:42-05:00"},
 {"id": "2375455c6680", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Senior Software Engineer - CPD", "url": "https://www.rubrik.com/company/careers/departments/job.8349850?gh_jid=8349850", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 14.0, "years_basis": "stated", "years_quote": "at least 14 Years", "skills": ["Go", "System design", "Linux", "C#", ".NET", "Shell", "Redis"], "posted": "2026-11-16", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:41-05:00"},
-{"id": "fd132cc9dd67", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Senior Software Engineer - Systems Engineering", "url": "https://www.rubrik.com/company/careers/departments/job.8405194?gh_jid=8405194", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "5-10 years", "skills": ["LLMs", "System design", "C++", "Java", "Go", "Scala", "Python"], "posted": "2026-12-04", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:44-05:00"},
+{"id": "fd132cc9dd67", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Senior Software Engineer - Systems Engineering", "url": "https://www.rubrik.com/company/careers/departments/job.8405194?gh_jid=8405194", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 10.0, "years_basis": "stated", "years_quote": "5-10 years", "skills": ["LLMs", "System design", "C++", "Java", "Go", "Scala", "Python"], "posted": "2026-12-04", "first_seen": "2026-12-23", "changed": "2026-12-23T23:11:32-05:00"},
 {"id": "5e30a6e5e6c5", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Software Engineer", "url": "https://www.rubrik.com/company/careers/departments/job.8349847?gh_jid=8349847", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "skills": ["Go", "System design", "Linux", "C#", ".NET", "Shell", "Redis"], "posted": "2026-11-16", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:42-05:00"},
 {"id": "08ae513249dd", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Software Engineer (CPD) - Winter Intern", "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537", "role": "software", "kind": "internship", "cities": ["Bengaluru"], "min_years": 0.0, "years_basis": "fresher", "batches": [2027], "cgpa": 8.0, "marks_quote": "CGPA 8", "skills": ["Object-oriented design", "Java", "C++", "C", "Scala", "Python"], "posted": "2026-09-06", "first_seen": "2026-12-23", "changed": "2026-12-18T11:52:42-05:00"},
 {"id": "57ff4f8ac425", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Software Engineer - Enterprise Apps", "url": "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 2.0, "years_basis": "stated", "years_quote": "2+ years", "skills": ["System design", "Go", "Java", "C++", "C", "Scala", "Python", "AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Microservices", "Object-oriented design"], "posted": "2026-12-03", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:44-05:00"},
 {"id": "af55cf4298f8", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Software Engineer - IAM", "url": "https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918", "role": "software", "kind": "fulltime", "cities": ["Pune"], "skills": ["Go", "System design", "Linux", "C#", ".NET", "Shell", "Redis"], "posted": "2026-08-31", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:38-05:00"},
-{"id": "83daf2141ae0", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Software Engineer - UI Test", "url": "https://www.rubrik.com/company/careers/departments/job.8377184?gh_jid=8377184", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5-8 years", "skills": ["Manual testing", "Playwright", "Python", "CI/CD", "Kubernetes", "Microservices", "AWS", "Google Cloud", "Azure", "Selenium", "JavaScript", "TypeScript", "Jenkins", "Git", "SQL", "Oracle Database"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "2026-12-14T11:24:43-05:00"},
+{"id": "83daf2141ae0", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Software Engineer - UI Test", "url": "https://www.rubrik.com/company/careers/departments/job.8377184?gh_jid=8377184", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5-8 years", "skills": ["Manual testing", "Playwright", "Python", "CI/CD", "Kubernetes", "Microservices", "AWS", "Google Cloud", "Azure", "Selenium", "JavaScript", "TypeScript", "Jenkins", "Git", "SQL", "Oracle Database"], "posted": "2026-11-12", "first_seen": "2026-12-23", "changed": "2026-12-23T23:12:48-05:00"},
 {"id": "f4695892d677", "board": "greenhouse:rubrik", "company": "Rubrik", "title": "Staff Cloud Security Architect", "url": "https://www.rubrik.com/company/careers/departments/job.7715043?gh_jid=7715043", "role": "security", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 15.0, "years_basis": "stated", "years_quote": "15+ Years", "skills": ["AWS", "Google Cloud", "Azure", "Python", "Go", "Java", "Kubernetes", "Docker", "CI/CD", "Microservices", "Terraform", "Ansible"], "posted": "2026-03-18", "first_seen": "2026-12-23", "changed": "2026-12-17T14:19:50-05:00"},
 {"id": "49e19460c0ca", "board": "greenhouse:rzr", "company": "RZR", "title": "Devops Engineer-On-prem", "url": "https://job-boards.greenhouse.io/rzr/jobs/4254732009", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "years_basis": "stated", "years_quote": "3+ years", "skills": ["Kubernetes", "Docker", "Terraform", "CI/CD", "Prometheus", "Grafana", "Microservices", "Linux", "Shell", "Python"], "posted": "2026-05-21", "first_seen": "2026-12-23", "changed": "2026-09-08T07:21:08-04:00"},
 {"id": "791ff8353603", "board": "greenhouse:rzr", "company": "RZR", "title": "Solution Engineer", "url": "https://job-boards.greenhouse.io/rzr/jobs/4520315009", "role": "solutions", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 14.0, "years_basis": "stated", "years_quote": "over 14 years", "skills": ["Python", "Java", "JavaScript", "SQL", "PostgreSQL", "MySQL", "ETL"], "posted": "2026-11-24", "first_seen": "2026-12-23", "changed": "2026-11-24T09:46:37-05:00"},
@@ -3382,6 +3382,8 @@
 {"id": "20a092d59626", "board": "greenhouse:verve", "company": "Verve", "title": "Data Engineer", "url": "https://job-boards.greenhouse.io/verve/jobs/8973793002", "role": "data", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3-5+ years", "skills": ["Spark", "Kafka", "CI/CD", "ETL", "Terraform", "Docker", "Kubernetes", "Python", "SQL", "Data structures", "System design", "Google Cloud", "BigQuery", "Airflow", "AWS", "Java"], "posted": "2026-12-09", "first_seen": "2026-12-23", "changed": "2026-12-22T09:23:52-05:00"},
 {"id": "b78a254af1a0", "board": "greenhouse:verve", "company": "Verve", "title": "iOS SDK Engineer, Objective-C", "url": "https://job-boards.greenhouse.io/verve/jobs/8883354002", "role": "mobile", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 6.0, "years_basis": "stated", "years_quote": "6+ years", "skills": ["iOS", "Swift", "Android", "Test automation"], "posted": "2026-10-14", "first_seen": "2026-12-23", "changed": "2026-12-22T09:23:52-05:00"},
 {"id": "07f854ede84b", "board": "greenhouse:vonage", "company": "Vonage", "title": "AI Architect (Agentic AI & LLM Platforms)", "url": "https://job-boards.greenhouse.io/vonage/jobs/8940899002", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["LLMs", "System design", "Python", "LangChain", "RAG", "Machine learning", "Git", "Kubernetes", "Kafka", "Terraform"], "posted": "2026-12-01", "first_seen": "2026-12-23", "changed": "2026-12-21T08:10:04-05:00"},
+{"id": "222abc916634", "board": "greenhouse:vonage", "company": "Vonage", "title": "Full Stack Developer III (C# and React/Vue.Js)", "url": "https://job-boards.greenhouse.io/vonage/jobs/8996699002", "role": "fullstack", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 7.0, "years_basis": "stated", "years_quote": "07+ years", "skills": ["C#", "React", "Vue", "JavaScript", "AWS", "System design", "Kafka", "Redis", "Grafana", "CI/CD", "Terraform"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "2026-12-24T01:13:44-05:00"},
+{"id": "89ba4993c926", "board": "greenhouse:vonage", "company": "Vonage", "title": "Full Stack Developer III (Vue.js, Node.js, AWS)", "url": "https://job-boards.greenhouse.io/vonage/jobs/8940922002", "role": "fullstack", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "Minimum 8 years", "skills": ["Vue", "Node.js", "AWS", "JavaScript", "TypeScript", "Angular", "React", "Microservices", "CI/CD", "Test automation", "System design"], "posted": "2026-11-20", "first_seen": "2026-12-24", "changed": "2026-12-23T23:38:04-05:00"},
 {"id": "2e9c69822e50", "board": "ashby:vultr", "company": "Vultr", "title": "Corporate IT Support Specialist", "url": "https://jobs.ashbyhq.com/vultr/ce2c1546-7030-4c2d-bdca-590aacf17754", "role": "support", "kind": "fulltime", "cities": ["Chennai"], "min_years": 5.0, "years_basis": "stated", "years_quote": "5+ years", "skills": ["Azure"], "posted": "2026-12-21", "first_seen": "2026-12-23", "changed": "fd6a0fda5f"},
 {"id": "ec40b04e5864", "board": "ashby:vultr", "company": "Vultr", "title": "RMA Systems Engineer, India", "url": "https://jobs.ashbyhq.com/vultr/06c769c8-ca3f-49a2-beed-841cddd43fbe", "role": "devops", "kind": "fulltime", "cities": ["Chennai"], "min_years": 3.0, "max_years": 5.0, "years_basis": "stated", "years_quote": "3–5 years", "posted": "2026-10-26", "first_seen": "2026-12-23", "changed": "f00031471d"},
 {"id": "e5248ac8923a", "board": "ashby:vultr", "company": "Vultr", "title": "Senior Software Engineer - Tooling & Automation", "url": "https://jobs.ashbyhq.com/vultr/5fd8d879-13a3-49d9-96ea-8ae8574a5b9d", "role": "software", "kind": "fulltime", "cities": ["Chennai"], "min_years": 5.0, "max_years": 8.0, "years_basis": "stated", "years_quote": "5–8 years", "skills": ["SIEM", "Grafana", "Python", "REST APIs", "Power BI"], "posted": "2026-12-14", "first_seen": "2026-12-23", "changed": "e4809d2cbd"},
@@ -3488,7 +3490,7 @@
 {"id": "f212947f1df9", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Escalation Engineer - ZIA/ZPA", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5123489007", "role": "support", "kind": "fulltime", "cities": ["Bengaluru", "Chandigarh"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8 plus years", "posted": "2026-05-01", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
 {"id": "46280f8410b3", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Escalation Engineer - ZTB", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5085027007", "role": "support", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 8.0, "years_basis": "stated", "years_quote": "8+ years", "skills": ["Machine learning", "Python"], "posted": "2026-11-18", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
 {"id": "16a70edcb2c8", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Principal Adversary Emulation Specialist (Offensive Security)", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5297757007", "role": "security", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 9.0, "max_years": 14.0, "years_basis": "stated", "years_quote": "9–14 years", "skills": ["AWS", "Azure", "Google Cloud", "SIEM", "Python", "Shell", "PowerShell", "Linux", "LLMs"], "posted": "2026-11-19", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
-{"id": "667e0f506426", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Principal DevOps Engineer", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5298619007", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["Kubernetes", "LLMs", "Machine learning", "Terraform", "CI/CD", "Microservices", "Kafka", "Python", "AWS", "Linux"], "posted": "2026-11-30", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
+{"id": "a4bb9b47c203", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Principal DevOps Engineer", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5298621007", "role": "devops", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["Kubernetes", "LLMs", "Machine learning", "Terraform", "CI/CD", "Microservices", "Kafka", "Python", "AWS", "Linux"], "posted": "2026-12-24", "first_seen": "2026-12-24", "changed": "2026-12-24T00:58:23-05:00"},
 {"id": "215f3f5c9831", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Principal Machine Learning Engineer", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5267225007", "role": "ml", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 12.0, "years_basis": "stated", "years_quote": "12+ years", "skills": ["Machine learning", "Python", "Pandas", "scikit-learn", "PyTorch", "SQL", "LLMs", "Spark", "AWS", "Azure", "Google Cloud"], "posted": "2026-11-02", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
 {"id": "2747af624bca", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Principal Software Development Engineer (Backend Dev - C/Linux)", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271579007", "role": "backend", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "stated", "years_quote": "10+ years", "skills": ["C", "Linux", "Machine learning", "AWS", "Azure"], "posted": "2026-10-29", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
 {"id": "ebfce95b0a43", "board": "greenhouse:zscaler", "company": "Zscaler", "title": "Principal Software Development Engineer - Agentic Systems", "url": "https://job-boards.greenhouse.io/zscaler/jobs/5233066007", "role": "software", "kind": "fulltime", "cities": ["Bengaluru"], "min_years": 10.0, "years_basis": "title", "skills": ["Machine learning", "LLMs", "System design", "Microservices", "AWS", "Google Cloud", "Azure"], "posted": "2026-09-17", "first_seen": "2026-12-23", "changed": "2026-12-14T16:21:56-05:00"},
