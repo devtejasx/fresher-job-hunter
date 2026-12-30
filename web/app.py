@@ -35,7 +35,8 @@ for part in (home, quick, account, profile_pages, browse, world_pages):
     app.include_router(part.router)
 
 SECURITY_HEADERS = {
-    # Only this site's own files may run or load; nothing third-party, ever.
+    # Only files from this address may run or load. The one script that is not ours is
+    # Vercel's visit counter, which Vercel serves from this same address.
     "Content-Security-Policy": (
         "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; "
         "img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; "

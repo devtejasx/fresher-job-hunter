@@ -84,7 +84,7 @@ def tone(company: str) -> int:
 
 
 templates.env.globals.update(site_name=SITE_NAME, site_url=SITE_URL, source_code=SOURCE_CODE, tone=tone, logo=logo, ago=ago,
-                             kind_labels=KIND_LABELS, version=ASSET_VERSION)
+                             kind_labels=KIND_LABELS, version=ASSET_VERSION, online=ONLINE)
 
 
 # ------------------------------------------------------- who is visiting

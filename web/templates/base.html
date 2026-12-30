@@ -24,6 +24,10 @@
 <script src="/static/early.js?v={{ version }}"></script>
 <script src="/static/portal.js?v={{ version }}" defer></script>
 {% block scripts %}{% endblock %}
+{% if online %}
+<script src="/static/visits.js?v={{ version }}" defer></script>
+<script src="/_vercel/insights/script.js" defer></script>
+{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
